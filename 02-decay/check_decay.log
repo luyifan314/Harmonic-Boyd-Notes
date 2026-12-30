@@ -1,0 +1,25 @@
+p k inputs collisions positive_length higher_derivative
+3 1 9 3 0 0
+3 2 81 54 27 0
+3 3 729 729 243 0
+3 4 6561 8748 4374 0
+3 5 59049 98415 39366 0
+5 1 25 10 0 0
+5 2 625 600 125 0
+5 3 15625 23750 8750 0
+5 4 390625 812500 296875 0
+7 1 49 21 0 0
+7 2 2401 2352 686 0
+7 3 117649 180075 64827 0
+11 1 121 121 0 0
+11 2 14641 31944 13310 0
+13 1 169 130 0 0
+13 2 28561 47320 19773 0
+collisions 1206772
+groups_with_multiple_roots 0
+nonempty_root_groups 39208
+positive_length 448356
+prefix_suffix_inputs 636920
+linearization_checks 1500
+second_order_p29: z mod 29 = [9] jet mod 29^3 = (0, 0, 19343)
+All checks passed.

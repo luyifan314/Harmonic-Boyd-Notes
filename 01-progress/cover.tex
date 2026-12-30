@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{112D41}
+\definecolor{sea}{HTML}{046A70}
+\definecolor{mut}{HTML}{456376}
+\hypersetup{colorlinks=true,urlcolor=sea}
+\pagestyle{empty}
+\linespread{1.19}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\partline}[3]{\par\vspace{1.25em}{\sffamily\bfseries\large\color{ink}\textcolor{sea}{#1}\quad #2\hfill{\small\color{mut}#3}}\par\smallskip}
+\newcommand{\repo}{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d}
+\begin{document}
+{\sffamily\bfseries\color{sea}数论研究稿\quad / \quad 三篇合订\hfill 2026 年 12 月 30 日}\par
+\vspace{1.15em}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont\color{ink}调和数分子的素数整除问题}\par
+\smallskip
+{\sffamily\large\color{mut}一致计数界、固定素数的渐近常数与端点分支}\par
+\medskip{\color{sea}\rule{\linewidth}{1pt}}\par
+\medskip
+设 $p$ 是素数，$H_n=\sum_{j=1}^n 1/j$。把 $H_n$ 写成最简分数，用 $J_p(X)$ 统计 $1\le n\le X$ 中分子被 $p$ 整除的下标个数。原题要求每个固定的 $p$ 都有 $J_p(X)\le X^{o(1)}$。本文考察允许 $p$ 增长时的同一问题，以及稀疏的解集还能具有怎样的结构。全文 $\log$ 为自然对数。
+\partline{01}{允许素数随 $X$ 增长}{合订页 2–13}
+记 $L=\log\log X$。第一篇推导出
+\[
+ \sup_{p\le\log X}\frac{\log(1+J_p(X))}{\log X}
+ \ \ll\ \left(\frac{\log L}{L}\right)^{1/3}.
+\]
+这把 $p\le\log X$ 时原稿给出的固定正指数 $0.294895313+o(1)$ 降至趋于零。一致次幂界还延伸到 $p\le(\log X)^{1+o(1)}$。最短的独立切入点是第 1 节的平方间距引理。完整区间的特例在第 3 节用模 $p^2$ 的倍增同余处理。
+\partline{02}{固定素数的渐近常数}{合订页 14–22}
+第二篇进一步给出对每个固定素数 $p$ 的估计
+\[
+ \limsup_{X\to\infty}\frac{\log(1+J_p(X))\,\log\log X}{\log X}
+ \ \le\ 2\log 2=1.38629436\ldots .
+\]
+作为比较，原稿定理 C 在 $5\le p\le10^6$ 内给出 $\log 32+1/2=3.96573590\ldots$。新推导由三条分支产生许多不同斜率，再用有限循环群的加法能量限制分支。这里先固定 $p$ 再取极限，收敛速度可能依赖于 $p$。
+\partline{03}{端点分支与同时逼近}{合订页 23–28}
+对 $p\ge5$，第三篇将两件事联系起来。满足 $v_p(H_n)\ge1$ 的下标 $n$ 的 $p$ 进制末尾能出现任意长的连续 $0$ 或连续 $p-1$，当且仅当 $\{(n,H_n):n\ge1\}$ 在 $\mathbb Z_p\times\mathbb Q_p$ 中稠密。更强的固定分支假设还给出定量下界。这一等价关系本身没有判定哪一种情形成立。
+\partline{附}{建议先核查的引理}{合订页 3}
+若 $0\le a<a+h<p$，$h<p-1$，且 $\sum_{a<i\le a+h}i^{-j}\equiv0\pmod p$ 对所有 $1\le j\le R\le p-2$ 成立，则 $h\ge1+\lfloor(R+1)^2/4\rfloor$。证明只用一个连续乘积的高阶导数。合订页 5 讨论被排除的端点对，合订页 9 将估计转化为计数界。
+\vfill
+{\color{mut}\rule{\linewidth}{.5pt}}\par\smallskip
+{\small\color{mut}%
+起点为 \href{\repo/boyd.tex}{luyifan314 的 Boyd-Rigidity 研究稿 03} 及其 \href{\repo/rigidity.tex}{分支研究稿}，版本 \texttt{b4b67c7}。三篇的公式和页脚各自编号，可用书签跳转。推导尚未经同行评议或形式化验证。随附计算仅检验若干有限代数实例。本文没有证明对每个固定素数都只有有限多个解。}
+\end{document}

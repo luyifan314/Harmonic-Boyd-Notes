@@ -1,0 +1,5 @@
+joint gap, reflection, lifting checks: 167 primes (5 to 1000 and 16843)
+exact repetition and reflection checks: 342471 suffixes
+unique mixed minima with predicted valuation: 3 12 2734
+unique mixed minima with predicted valuation: 5 14 974
+All assertions passed.

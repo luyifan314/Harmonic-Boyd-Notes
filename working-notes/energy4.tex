@@ -1,0 +1,143 @@
+\section{三条分支的局部排除}
+\begin{lem}[不使用较短等值集的基数上界]\label{lem:localpolar}
+固定 $p\ge3$，存在仅依赖 $p$ 的常数 $0<\epsilon<1/100$，使下述结论对充分大的 $k\in16\mathbb N$ 成立。取三个样本，其与切口各自的联合分布和原始分布相同，且切口和切口前全部数字相同。三样本之间无须条件独立。记切口右边的后缀为 $W,V_1,V_2$，共同前缀整数为 $z$，$W,V_i$ 的首个分歧位置为 $\lambda_i$。写
+\[
+ F_i^*=F_{W,V_i},\quad d_i=(F_i^*)',\quad
+ \mathcal D=d_1'd_2-d_2'd_1,\quad
+ r=R_k=\sg(W_k)/k,\quad d(r)=\min(r,1-r).
+\]
+以下条件同时成立的概率小于 $k^{-2}$。
+\begin{enumerate}
+\item 切口左右各有至少 $2k$ 位，$d(r)k\ge\log_p^2(2k)$，且对 $B=W,V_1,V_2$ 同时有
+\begin{equation}\label{eq:qtyp}
+ |\sg(Z_m,B_l)-(m+l)r|\le\epsilon d(r)k\qquad(0\le m,l\le2k).
+\end{equation}
+这里 $B_l$ 为后缀 $B$ 的前 $l$ 位，联合信息量按该样本自身的循环过去及将来计算。
+\item 置 $t=\epsilon d(r)k/r$。有 $\lambda_i<t$，$\lambda_1\ne\lambda_2$。对 $i=1,2$ 及 $0\le j\le2p+2$，以下各赋值或者小于 $t$，或者至少为 $2k$：
+\[
+ \vp((F_i^*)^{[j]}(z)),\qquad \vp(\mathcal D^{[j]}(z)).
+\]
+\end{enumerate}
+当 $r\le1/2$ 时，小赋值的门槛就是 $\epsilon k$。
+\end{lem}
+\begin{proof}
+反设概率至少为 $k^{-2}$。将 $r$ 分入宽度 $1/k$ 的小区间，取一格使概率至少为 $1/(2k^3)$，取该格内一个实际值 $h$。记
+\[
+ \rho=\min(h,1-h),\quad H=hk,\quad n=p^H,\quad
+ \Delta=\epsilon\rho k+\log_p(2k),\qquad t_0=2\epsilon\rho k/h .
+\]
+对充分大的 $k$，有 $t\le t_0\le2\epsilon k$，$\Delta\le2\epsilon\rho k$。本节用 $A\lesssim B$ 表示 $A\le Bp^{O_p(\Delta)}$，反向记作 $\gtrsim$。所有指数误差中的常数都与 $k,h,\epsilon$ 无关。有限次相乘或吸收 $k$ 的固定幂仍服从这一约定。
+
+由 \eqref{eq:qtyp}，每个出现的 $(Z_m,B_l)$ 在原边际分布中的概率为 $p^{-h(m+l)+O_p(\Delta)}$，共有 $\lesssim p^{h(m+l)}$ 种。固定 $B_a$ 后，$B_{a+b}$ 至多有 $\lesssim p^{hb}$ 种，用初段的概率上界除以延伸的概率下界即可。对已固定低位 $Z_a$ 的 $Z_{a+b}$ 也有同样结论。以下所有候选均只取自当前事件，概率上界则始终取自未经条件化的原边际分布。
+
+\paragraph{从两个后缀反解过去。}
+下文每次求根所用的函数 $f$ 都是截断差函数的平移展开系数、其导数，或这些函数的整系数多项式组合。其在零点展开的第 $a$ 项系数赋值至少为 $a$。这对差函数由几何级数可见，提取平移展开系数只多出整的二项式因子，取导数与相乘也保持该性质。故求模 $p^m$ 的根并计算导数模 $p^m$ 时，可将 $f$ 截到次数 $m-1$。若
+\[
+ \vp(f(z))\ge m,\qquad \vp(f'(z))=e\le t_0+O_p(1),\qquad k/2\le m\le2k,
+\]
+由前述多项式根计数，$z\bmod p^{m-e}$ 至多有 $m$ 种选择。给定这些低位后，用典型延伸数估计恢复 $Z_m$，仅需 $\lesssim p^{he}\lesssim1$ 种选择。枚举 $e$ 至多再付出 $O(k)$ 倍。这里保留 $he$ 而不用 $e$，对 $h$ 趋近于零很重要。
+
+取 $l=k/2,3k/4,k$ 之一，固定 $W_l,V_{i,l}$。由 \eqref{eq:jet}，存在最小的 $1\le j\le p-2$ 使 $\vp((F_i^*)^{[j]}(z))<t$，因为第 $p-2$ 阶的赋值小于 $(p-1)t_0<2k$。第 $j-1$ 阶系数在 $z$ 处模 $p^l$ 为零，导数赋值小于 $t$。这两项模 $p^l$ 均由前 $l$ 层确定。因此每对 $W_l,V_{i,l}$ 至多对应 $\lesssim1$ 个 $Z_l$，从而
+\[
+ \#\{(Z_l,W_l,V_{i,l})\}\lesssim p^{2hl}.
+\]
+选取仅依赖 $p$ 的充分大常数 $C_1$。删去那些为给定 $(Z_l,W_l)$ 提供超过 $p^{C_1\Delta}$ 个 $V_{i,l}$ 候选的整组样本。这样的 $(Z_l,W_l)$ 至多有 $p^{2hl-C_1\Delta+O_p(\Delta)}$ 种，每种在原分布中概率至多 $p^{-2hl+O_p(\Delta)}$。对上述全部 $i,l$，删去概率合计可限为 $k^{-8}$。以后给定 $Z_l,W_l$ 时，$V_{i,l}$ 至多有 $\lesssim1$ 种可能。这一步将反向的根计数转成了正向的候选数界。
+
+\paragraph{排除一阶导数和导数比的退化。}
+若 $\vp(d_i(z))\ge2k$，上述最小的 $j$ 至少为 $2$。此时仅凭 $W_k,V_{i,k}$ 就能将第 $j-1$ 阶系数及其导数算到模 $p^{2k}$，因为截断误差赋值至少 $j(k+1)-1$。故每对 $W_k,V_{i,k}$ 至多对应 $\lesssim1$ 个 $Z_{2k}$。这样 $(Z_{2k},W_k)$ 至多有 $\lesssim n^2$ 种，每种概率 $\lesssim n^{-3}$，总概率 $\lesssim n^{-1}$。
+
+此后 $\vp(d_i(z))<t$。取 $n_1=p-2,n_2=2p-3$，依 \eqref{eq:jet} 有
+\[
+ \vp(d_i^{[a-1]}(z))=(a+1)\lambda_i-1+\vp(a)
+ \qquad (i=1,2,\ a=n_1,n_2).
+\]
+这四个系数构成的二阶行列式中，两项的赋值不同，因为 $\lambda_1\ne\lambda_2$，故行列式赋值为 $O_p(t_0+1)$。若 $\mathcal D$ 在 $z$ 的第 $0$ 至 $2p$ 阶系数赋值均至少为 $2k$，由 $(d_1/d_2)'=\mathcal D/d_2^2$，$d_1/d_2$ 的第 $1$ 至 $2p$ 阶系数赋值均至少为 $2k-O_p(t_0+1)$。这是因为 $1/d_2^2$ 的第 $j$ 阶系数赋值至少为 $-(j+2)\vp(d_2(z))$。乘回 $d_2$ 即与上述行列式矛盾。
+
+若 $\vp(\mathcal D(z))\ge2k$，取最小的 $j\ge1$ 使 $\vp(\mathcal D^{[j]}(z))<t$。于是 $\mathcal D^{[j-1]}(z)$ 模 $p^k$ 为零，导数赋值小于 $t+O_p(1)$。$\mathcal D$ 各因子至少含一个导数，故只需 $W_{k/2},V_{1,k/2},V_{2,k/2}$ 即可计算此同余。给定 $Z_{k/2},W_{k/2}$，两个 $V$ 块至多有 $\lesssim1$ 种选择，由根计数及典型延伸数，$Z_k$ 也至多有 $\lesssim1$ 种选择。于是 $(Z_k,W_{k/2})$ 至多有 $\lesssim n$ 种，每种概率 $\lesssim n^{-3/2}$。总概率 $\lesssim n^{-1/2}$。取 $\epsilon$ 充分小，以上两类例外合计可限为 $k^{-8}$，余下均满足
+\begin{equation}\label{eq:qwr}
+ \vp(d_1(z)),\ \vp(d_2(z)),\ \vp(\mathcal D(z))<t .
+\end{equation}
+
+\paragraph{第二段的线性同余。}
+称
+\[
+ (W_k,Z_k,V_{1,k},V_{2,k})
+\]
+为首段记录，共有 $\lesssim n^2$ 种。写 $w=[W_k],z_0=[Z_k],v_i=[V_{i,k}]$。记 $f_i$ 为 $F_i^*$ 截至 $k$ 层的差函数，置 $u_i=f_i'(z_0)$，$e_i=\vp(u_i)<t_0$。对整数前缀 $a\ge0$ 及 $0\le x<p^k$，写
+\[
+ T_a(x)=p^{k-1}H_{ap^k+x}-H_a/p\pmod {p^k}.
+\]
+减去 $H_a/p$ 后为 $p$ 进整数。逐层展开表明 $T_a(x)\bmod p^j$ 仅依赖 $x$ 的前 $j$ 位。令 $x$ 为 $W$ 的第 $k+1$ 至 $2k$ 位的整数，$y_i$ 为两个 $V_i$ 对应的整数，$z\equiv z_0+p^kb\bmod p^{2k}$。则
+\begin{equation}\label{eq:en4lin}
+ T_{v_i}(y_i)\equiv T_w(x)+u_i b+c_i\pmod {p^k},\qquad
+ c_i=f_i(z_0)/p^k\bmod p^k .
+\end{equation}
+事实上 $F_i^*(z)$ 模 $p^{2k}$ 为零，前 $k$ 层等于 $f_i(z_0)+p^kbu_i$ 模 $p^{2k}$，故 $c_i$ 有定义。第 $k+1$ 至 $2k$ 层除以 $p^k$ 后，在分母中丢掉 $p^l z$ 不影响模 $p^k$ 的值，恰得到 $T_w(x)-T_{v_i}(y_i)$。更后各层模 $p^{2k}$ 消失。
+
+\paragraph{用另一条样本排除重纤维。}
+对固定的 $w$，令 $\mathcal X_w$ 为全部相应记录内出现的 $x$，故 $|\mathcal X_w|\lesssim n$。取仅依赖于 $p$ 的充分大常数 $C_2$。对 $0\le j\le k$，称模 $p^j$ 的一个剩余类为重类，如果其中落入的 $T_w(x)$ 按 $x\in\mathcal X_w$ 计数超过
+$p^{H-hj+C_2\Delta}$。重类至多有 $p^{hj-C_2\Delta+O_p(\Delta)}$ 个。
+
+固定首段记录和 $y_1$。由 \eqref{eq:en4lin}，每个重类都要求 $b$ 落在模 $p^{(j-e_1)_+}$ 的一个指定类中，或根本无解。$b$ 是 $Z_{2k}$ 除去已经固定的低 $k$ 位后的数字，每个这样的类至多对应 $\lesssim p^{H-h(j-e_1)_+}\lesssim p^{H-hj}$ 个候选，因为 $he_1\le 2\epsilon\rho k$。给定记录后 $y_1$ 有 $\lesssim n$ 个选择，记录总数 $\lesssim n^2$，所以有重类命中的样本，其
+$(Z_{2k},V_{1,2k})$ 总共至多有
+\[
+ p^{4H-C_2\Delta+O_p(\Delta)}
+\]
+种。每种在该样本原边际中的概率至多 $p^{-4H+O_p(\Delta)}$。选 $C_2$ 充分大，遍历全部 $j$ 并删去这些样本，所损概率至多为 $k^{-8}$。
+
+余下的集合仍有至少 $1/(4k^3)$ 的概率。令 $A_w$ 为当前出现的 $T_w(x)$ 的集合，仍跨越所有具有这一 $w$ 的记录。由初段投影及重类的排除，
+\begin{equation}\label{eq:en4projection}
+ |A_w\bmod p^j|\lesssim p^{hj},\qquad
+ \max_{a\bmod p^j}\#\{x\text{ 仍出现}:T_w(x)\equiv a\bmod p^j\}
+ \lesssim p^{H-hj}.
+\end{equation}
+特别是 $j=k$ 给出每个像的原像数至多为 $\lesssim1$。这里没有使用其他长度的等值集计数上界。
+
+\paragraph{在稍低精度上分离斜率。}
+由余下概率及单个概率上界，有 $\gtrsim n^4$ 对不同的 $(W_{2k},Z_{2k})$。每对取一个实现它的样本。首段记录至多 $\lesssim n^2$ 个，每个记录的延伸对也至多 $\lesssim n^2$ 个。因此至少有 $\gtrsim n^2$ 个记录各自拥有 $\gtrsim n^2$ 个延伸对。此处用到的初等事实是，若总和至少为 $L$，项数至多为 $m$，每项至多为 $u$，则至少 $L/(2u)$ 项不小于 $L/(2m)$。
+
+固定 $W_k=w$，使仍有 $\gtrsim n$ 个这样的记录。再固定
+$(Z_{3k/4},V_{1,3k/4},V_{2,3k/4})$，由前面的选择数界，仍可保留 $\gtrsim n^{1/4}$ 个记录。每个 $Z_{7k/8}$ 值对应 $\lesssim n^{1/8}$ 个记录，因为 $Z_k$ 可按低位延伸来计数，两个 $V$ 块的选择数均至多为 $\lesssim1$。故可保留 $\gtrsim n^{1/8}$ 个记录，其 $Z_{7k/8}$ 两两不同。
+
+令 $q_i$ 为 $F_i^*$ 截至 $3k/4$ 层后的导数，故 $q_i$ 在所有记录上是同一个函数。由截断界，
+\[
+ u_i\equiv q_i(z_0)\pmod {p^{3k/2}},\qquad
+ \vp((q_1'q_2-q_2'q_1)(z_0))<t_0,
+\]
+第二式用到 \eqref{eq:qwr} 以及 $z\equiv z_0\bmod p^k$。故 $e_i=\vp(u_i)<t_0$ 对所有记录有同一取值，因为低 $3k/4$ 位已经固定。置 $m=k-\max(e_1,e_2)$，定义单位斜率
+\[
+ r_*=\frac{u_1/p^{e_1}}{u_2/p^{e_2}}\pmod {p^m}.
+\]
+对两个记录有 $3k/4\le s=\vp(z'_0-z_0)<7k/8$。将 $q_i(z'_0)$ 在 $z_0$ 展开，得
+\[
+ \vp(q_1(z'_0)q_2(z_0)-q_2(z'_0)q_1(z_0))<s+t_0 .
+\]
+确实，一阶项的赋值小于 $s+t_0$，其余项赋值至少为 $2s$。改回各自的 $u_i$ 不影响该估计。除以相应的 $p$ 幂及单位得到 $\vp(r_*'-r_*)<7k/8+t_0<\lfloor15m/16\rfloor$。因此有至少 $p^{hm/16}$ 个单位斜率在模 $p^{\lfloor15m/16\rfloor}$ 下两两不同。
+
+\paragraph{在较短的循环群上比较能量。}
+记 $A=A_w$。对一个记录，令 $B_i$ 为 $T_{v_i}(y_i)$ 的集合，$C_0$ 为 $b$ 的集合。各集合的大小均 $\lesssim n$。由 \eqref{eq:en4lin}、\eqref{eq:en4projection} 及延伸对数的下界，每个记录都有 $\gtrsim n^2$ 个不同的 $(s,b)\in A\times C_0$ 满足
+\[
+ s+u_i b+c_i\in B_i\qquad (i=1,2).
+\]
+尤其 $|A|\gtrsim n$。先按 $b$ 用柯西不等式，得到 $\gtrsim n^3$ 个三元组 $(s_1,s_2,b)\in A^2\times C_0$，使 $s_i+u_i b+c_i\in B_i$。再按两个像在 $B_1\times B_2$ 中的位置求平方和，得到 $\gtrsim n^4$ 个解满足
+\[
+ s_i-s'_i\equiv u_i(b'-b)\pmod {p^k}\qquad(i=1,2).
+\]
+给定四元组 $(s_1,s_1',s_2,s_2')$ 和 $b$，则 $b'$ 被限制在模 $p^{k-e_1}$ 的一个类中，至多有 $\lesssim p^{he_1}\lesssim1$ 个候选。这再次用到 $Z_{2k}$ 的典型延伸数。因而有 $\gtrsim n^3$ 个不同四元组满足
+\[
+ (s_1-s_1')/p^{e_1}\equiv r_*(s_2-s_2')/p^{e_2}\pmod {p^m}.
+\]
+
+取模 $p^k$ 的最小非负代表，令 $\pi_i(s)=\lfloor s/p^{e_i}\rfloor\bmod p^m$。所计两对数的低位分别相同，故上式正是取整后的差同余。对 $0\le j\le m$，由 \eqref{eq:en4projection} 知
+\begin{align*}
+ |\pi_i(A)\bmod p^j|&\lesssim p^{h(j+e_i)}\lesssim p^{hj},\\
+ \max_{a\bmod p^j}\#\{s\in A:\pi_i(s)\equiv a\bmod p^j\}
+ &\lesssim p^{he_i}p^{H-h(j+e_i)}\lesssim p^{h(m-j)}.
+\end{align*}
+第二个界先枚举 $s$ 的低 $e_i$ 位，再用原投影在 $j+e_i$ 位的纤维界，并注意 $H-hm=O(\Delta)$。于是 $j=m$ 时每个投影的原像至多有 $\lesssim1$ 个元素。对与记录无关的并集 $A^*=\pi_1(A)\cup\pi_2(A)$，两个投影界均成立，$|A^*|\gtrsim p^{hm}$，且在模 $p^m$ 下
+\[
+ E(A^*,r_*A^*)\gtrsim p^{3hm}.
+\]
+这些估计对至少 $p^{hm/16}$ 个模 $p^{\lfloor15m/16\rfloor}$ 互异的单位 $r_*$ 成立。整个论证中所有计数界的指数误差至多为 $C'_p\Delta$，常数 $C'_p$ 与 $\epsilon,h$ 无关。因 $m\ge(1-2\epsilon)k$，所以
+$C'_p\Delta\le 4C'_p\epsilon\min(hm,m-hm)$。取 $\epsilon$ 充分小，便满足引理 \ref{lem:quantenergy} 在 $c_0=1/16,\sigma=15/16$ 下的误差要求，矛盾。
+\end{proof}

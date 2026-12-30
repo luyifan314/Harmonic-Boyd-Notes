@@ -1,0 +1,22 @@
+\section{反例的矛盾与原题}
+记 $G_k=\min(2,\sg(W_k\mid P)/(Uk))$。对于 $k\in\mathcal K$，由引理 \ref{lem:right} 的 \eqref{eq:end}，取 $K=C_p$，两个端点区域的 $\E G_k$ 之和为 $O_p(L)=o(S)$。在余下区域有 $d(R_k)>C_pU$。若 $A_k=0$ 则 $G_k\le D^9/(Uk)$，若 $A_k=1$ 则应用引理 \ref{lem:polar}，得到
+\[
+ \sum_{k\in\mathcal K}\E G_k=o(S).
+\]
+另一方面，令 $\alpha_i$ 为第 $i$ 位给定全部更早数字的条件信息量。逐样本有 $\sum_i\alpha_i=\log_p|\cS|=N\delta_N$，且 $\E\alpha_i\le1$。在不回绕的切口上，$\sg(W_k\mid P)$ 是相应的 $k$ 个 $\alpha_i$ 之和。对所有不回绕起点求平均，每个位置应出现 $k$ 次，边界总计少于 $2k^2$ 次。因此
+\[
+ \E[\ind_{\{I\le N-k\}}\sg(W_k\mid P)]\ge k\delta_N-2k^2/N.
+\]
+给定前缀后支撑至多为 $p^{Uk}$，所以信息量超过 $Uk+t$ 的条件概率至多为 $p^{-t}$。除以 $Uk$ 并截到 $2$ 只损失 $O_p(1/(Uk))$ 的期望。由 $k/(NU)=o(1)$ 得
+\[
+ \E G_k\ge\delta_N/U-o(1)\ge 1/2-o(1)
+\]
+对 $k\in\mathcal K$ 一致。这与 $|\mathcal K|\asymp S$ 及前面的总和上界矛盾，证明了 \eqref{eq:goal}。
+
+取 $b=0$，$N=\lfloor\log_p X\rfloor+1$，将 $0$ 及全部满足条件的正整数下标写成 $N$ 位串，就得到一个大小为 $1+J_p(X)$ 的等值集。用 $N\log p=\log X+O_p(1)$ 和 $\log N=\log\log X+O_p(1)$ 即得定理 \ref{th:main}。对于任意固定 $A>0$，$A\log y=o(\sqrt y)$，取 $y=\log\log X$ 便得到所述的小 $o$ 推论。\hfill$\square$
+
+\paragraph{结论的边界。}
+这里的 $c_p$ 是存在性常数。论证没有给出对特定 $p$ 有效的数值或起始 $X$。即使具有这样的上界，仍可能有无限个很稀疏的下标。消除所有无限分支需要额外的约束。
+
+\paragraph{起点与核查。}
+本稿沿用 \href{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d/boyd.tex}{luyifan314，调和数的模素数等值集与 Boyd 猜想，研究稿 03，提交 \texttt{b4b67c7}} 的差函数与随机切口框架，并发展上轮研究稿《调和数等值集的分支限制与计数常数》中的三分支方法。本文重证所需的辅助结果。建议重点核查式 \eqref{eq:part} 的变长恢复、式 \eqref{eq:oneside} 的尺度求和、引理 \ref{lem:quantenergy} 在 $h$ 趋近两端时的误差，以及最后的斜率分离。

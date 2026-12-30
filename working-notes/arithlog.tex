@@ -1,0 +1,79 @@
+\section{对数变换与带权漂移}
+设 $D=\log N$，$e^{-(\log D)^2}\le U\le1$，$L=1+\log(1/U)$。假设每个 $m\ge N^{1/8}$ 的 $m$ 位等值集基数均至多为 $p^{Um}$。对均匀循环起点读取的非空块 $B$，记
+\[
+ r(B)=\min\{1,\sg(B)/|B|\},\qquad
+ F_B=\log\frac{r(B)+U}{1-r(B)+U},\qquad
+ G_B=\min\left\{2,\frac{\sg(B\mid P_B)}{U|B|}\right\}.
+\]
+这里 $P_B$ 为切口位置和切口以前的完整前缀，$\sg(B)$ 仍在全体样本及均匀切口上计算。切口后长 $k$ 的块记作 $W_k$，其权重写作 $G_k$。对任一切口，取长 $k$ 的左右子块 $B_-,B_+$ 和长 $2k$ 的父块 $B=B_-B_+$，用下标 $-,+,0$ 分别表示对应量。
+
+\begin{lem}[带权漂移]\label{lem:log}
+在 $N^{1/5}\le k\le N^{3/5}$ 的所有二进尺度上有
+\begin{align}
+ \sum_k\E (G_+-G_-)^2&\ll_p1,\label{eq:gedge}\\
+ \sum_k\E\!\left[G_+\big(|F_+-F_0|+|F_--F_0|\big)\right]
+ &\ll_p L^2\sqrt D+L^3 .\label{eq:fedge}
+\end{align}
+此外，对任一固定 $K\ge1$，
+\begin{equation}\label{eq:gendpoint}
+ \sum_k\E\!\left[G_+^2\ind_{\{\min(r_+,1-r_+)\le KU\}}\right]
+ \ll_{p,K} L\sqrt D+L^2.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+只需考虑 $k\le I\le N-k$ 的内部切口。各尺度的边界概率总和为 $O(N^{-2/5})$，所涉变量均为 $O(L)$ 以内。对给定完整前缀后长 $s$ 的块，等值集支撑上界给出
+$\pr(\sg(B\mid P_B)>Us+t\mid P_B)\le p^{-t}$。因此除去总概率 $O_p(N^{-10})$ 的例外，三块权重均未截断。由链式法则 $G_0=(G_-+G_+)/2$。于是
+\[
+ \tfrac14(G_+-G_-)^2=\tfrac12(G_-^2+G_+^2)-G_0^2 .
+\]
+取期望时加回边界和例外只造成可忽略误差，右边按尺度望远镜求和即得 \eqref{eq:gedge}。
+
+\paragraph{右子块的单边估计。}
+条件于切口和前缀 $P$，并同时记录全部所选尺度的 $r_+,G_+$ 向下取整至 $N^{-1/10}$ 的值，允许再加额外标志，记总记录为 $C$，总位数为 $O(D^2)$。给定 $(P,C)$ 后独立重抽一次，得到全部尺度共用的另一条后缀。记 $W=B_+$，$Z=B_-$，重抽样本的右块记为 $V$。舍去 $\pr(C\mid P)<p^{-D^3}$ 的情形，总概率至多 $p^{-D^3/2}$。只考虑 $G_+>N^{-1/20}$ 的尺度，其余尺度对带权结论的总贡献为 $O(D L N^{-1/20})$。此时
+\[
+ \sg(V\mid P,C)\ge\sg(V\mid P)-D^3
+ \ge Uk(G_+-N^{-1/10})-D^3 .
+\]
+给定 $(P,C)$ 后，两样本前 $k$ 位相等的概率也可忽略，因为记录的 $G_+$ 下界对所有候选都成立，使每个条件原子的概率至多 $p^{-UkN^{-1/20}/2}$。
+
+用 \eqref{eq:code} 的恢复计数，将重抽的条件改为 $(P,C)$，仍可得
+\[
+ \sg(V\mid P,C)\le\sg(V)+\sg(W)-\sg(Z,W)+L_k+O_p(D^3).
+\]
+这里 $L_k$ 是恢复所支付的位数。为明确误差，把
+$p^{-L_k}\pr(V=v)/(\pr(V=v\mid P,C)\pr(Z=z\mid W=w))$
+置于内部且两块不同的事件上，事件外置零。给定 $(P,C,W)$ 对 $v$ 求和约去第一个条件概率，再按恢复标签和候选 $z$ 求和，利用原始边际分布约去第二个条件概率，期望至多为 $k^{O_p(1)}$。取对数并舍弃总概率 $O_p(N^{-10})$ 即得。
+
+对固定的一对后缀，$W\ne V$ 且 $L_k>U^2 k/D^4$ 的尺度至多 $O_p(L+\log D)$ 个。事实上无可用导数时 $k$ 与首次分歧位置相差有界倍数，其余按有限多个导数赋值 $b_j<k$ 分组，支付至多 $2b_j+1$。下文采用更精确的求和
+\[
+ \sum_{k:W\ne V}\min\{L,L_k/(Uk)\}\ll_p L^2.
+\]
+对每个 $j$，在 $b_j<k\le(2b_j+1)/U$ 内至多 $O(L)$ 个尺度，每项至多 $L$，其余为几何尾和。
+
+由支撑尾界，两右块的边际信息率超过 $1$ 的部分可同时限为 $O(D^3/k)$。二者截断信息率又相差至多 $N^{-1/10}$，所以
+\begin{equation}\label{eq:logstep}
+ UG_+\le2(r_+-r_0)+L_k/k+O_p(N^{-1/10}+D^3/k).
+\end{equation}
+函数 $F(r)=\log((r+U)/(1-r+U))$ 递增，导数至多 $2/U$，绝对值至多 $L$。由 \eqref{eq:logstep} 和恢复位数的求和界得到
+\[
+ \sum_k\E[G_+(F_0-F_+)_+]\ll_p L^2.
+\]
+对正负部之差，在 $G_+F_0$ 中将 $G_+$ 换成 $G_0$。由 \eqref{eq:gedge} 和柯西不等式，总代价 $O_p(L\sqrt D)$。余下 $G_+F_+-G_0F_0$ 的期望望远镜求和，端项为 $O(L)$。故
+\begin{equation}\label{eq:rightedge}
+ \sum_k\E[G_+|F_+-F_0|]\ll_p L\sqrt D+L^2.
+\end{equation}
+
+若 $\min(r_+,1-r_+)\le KU$，则
+$(r_+-r_0)_+\le U\,O_K(|F_+-F_0|)$ 在 $|F_+-F_0|\le1$ 时成立，因为 $r+U$ 和 $1-r+U$ 各自的对数改变量不超过 $|F_+-F_0|$。差较大时直接用 $G_+\le2$。故在 \eqref{eq:logstep} 中先除以 $U$，再用 $G_+\le2$ 截断误差，乘以 $G_+$ 后求和即得 \eqref{eq:gendpoint}。
+
+\paragraph{左子块。}
+除去可忽略的例外，$2r_0\le r_-+r_++O(D^3/k)$。这是因为两边际概率之积除以联合概率的期望至多为 $1$，截断误差仍由支撑尾界控制。若 $|F_+-F_0|\le1/10$，则
+\[
+ (r_+-r_-)_+\le 2(e^{|F_+-F_0|}-1)\big(\min(r_+,1-r_+)+U\big)+O(D^3/k).
+\]
+因此 $(F_+-F_-)_+\ll |F_+-F_0|+D^3/(Uk)$，用到右端第一项的系数小于 $1/2$。当 $|F_+-F_0|>1/10$ 时用 $(F_+-F_-)_+\le 2L$。由 \eqref{eq:rightedge} 得
+$\sum_k\E[G_+(F_+-F_-)_+]\ll_p L^2\sqrt D+L^3$。
+另一方面 $G_+F_+$ 和 $G_-F_-$ 同分布，故有符号和的绝对值至多
+$L\sum_k\E|G_+-G_-|\ll_p L\sqrt D$。再用三角不等式即得 \eqref{eq:fedge}。
+\end{proof}

@@ -1,0 +1,261 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.2pt
+\geometry{left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=17pt}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{teal}{HTML}{00685C}
+\definecolor{line}{HTML}{9CBDC5}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={调和数图像的 p 进稠密性与端点分支}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}调和数图像的 $p$ 进稠密性}
+\fancyhead[R]{\sffamily\small\color{teal}数论研究札记\quad / \quad 2026 年 12 月 30 日}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[2]{\par\noindent{\sffamily\bfseries\Large\color{ink}\textcolor{teal}{#1}\enspace #2}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\GG}{\mathcal G_p}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.30em plus .06em minus .05em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.20}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\noindent{\sffamily\bfseries\fontsize{20.74}{29}\selectfont\color{ink}调和数图像的 $p$ 进稠密性与端点分支}\par
+\noindent{\sffamily\color{teal}有界端点长度与稠密性的二分法，以及固定升高分支给出的计数下界}\par
+\smallskip\noindent{\color{line}\rule{\linewidth}{.8pt}}\par
+固定素数 $p\ge5$，记 $v=v_p$，约定 $v(0)=+\infty$。令
+\[
+ H_n=\sum_{i=1}^n\frac1i,\quad H_0=0,\quad
+ J_p=\{n\ge1:v(H_n)\ge1\},\quad
+ \GG=\{(n,H_n):n\ge1\}\subset\Zp\times\Qp .
+\]
+令 $j(n)=v(n(n+1))$。它是 $n$ 的 $p$ 进制表示末尾连续 $0$ 或连续 $p-1$ 的位数，末位为内部数字时取零。
+
+\topic{定理 A\quad 端点长度与稠密性}下列五个断言等价。
+\begin{enumerate}
+\item $\GG$ 在 $\Zp\times\Qp$ 中稠密。换言之，可以同时指定 $n$ 的任意有限段末位，以及 $H_n$ 对任意 $p$ 进数的任意精度逼近。
+\item $j(n)$ 在 $n\in J_p$ 上无界。
+\item 存在普通整数 $d\in\ZZ$ 和正整数列 $n_i\ne d$，使 $n_i\to d$ 且
+\[
+ v(H_{n_i})+v(n_i-d)\to+\infty.
+\]
+\item $\GG$ 至少有一个点在 $\GG$ 中不孤立。
+\item $J_p$ 的闭包在 $\Zp$ 中具有满 Hausdorff 维数 $1$。
+\end{enumerate}
+若以上断言不成立，则存在只依赖 $p$ 的常数 $C_p$，对每个普通整数 $d$，在它的某个去心 $p$ 进邻域中有
+\[
+ v(H_n)\le C_p-v(n-d)\qquad (n\ge1).
+\]
+\topic{直接推论}若在某个模 $p^L$ 的剩余类中，调和数避开了一个非空 $p$ 进球，则正赋值下标的同种端点末位长度有统一上界。反之，若该长度无界，则在每个这样的剩余类中可以取得每个整数赋值，且各有无穷多次。
+
+\topic{范围与来源}定理 A 不要求存在无限升高的端点分支。若进一步有一条固定端点分支无限升高，第 4、5 节给出每个球的定量覆盖及各位数层的下界。本文不证明存在这样的分支，亦未排除末尾端点长度有界的无限树，故没有解决 Eswarathasan--Levine 有限性猜想或 Boyd 猜想。
+
+\noindent{\small 本文从 \href{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d/rigidity.tex}{luyifan314，《调和数的高赋值与数字分支》，rigidity.tex，第 7、8 节}的复制构造、广义调和数极限与两下标展开出发。以下重证所需引理，并将两下标展开推广到可变中心的有限次叠加。}
+\clearpage
+
+\begingroup\linespread{1.11}\selectfont
+\sect{1}{端点分支的矩与局部行为}
+
+固定 $\epsilon\in\{0,1\}$，置 $\sigma=(-1)^\epsilon$。以下中心参数 $m$ 总是与 $p$ 互素的正整数。定义
+\[
+ n_j(m)=mp^j-\epsilon,\qquad H_n^{(k)}=\sum_{i=1}^n i^{-k},\qquad
+ L_k(m)=\lim_{j\to\infty}p^{kj}H_{n_j(m)}^{(k)}
+ \quad (k\ge1).
+\]
+这些极限依赖所选端点 $\epsilon$。令 $\lambda_\epsilon(m)=v(L_1(m))$，可取无穷。
+
+\topic{极限与误差}分离 $p$ 的倍数，极限定义中从 $j$ 到 $j+1$ 的增量为
+\[
+ p^{k(j+1)}\sum_{\substack{1\le i\le mp^{j+1}-\epsilon\\p\nmid i}}i^{-k}.
+\]
+故极限存在。当 $k=1$ 时，和式由 $m$ 个模 $p^{j+1}$ 的完整单位系组成，是否删去最末一个 $p$ 的倍数不影响它。按相反数配对，每块倒数和模 $p^{j+1}$ 为零。加总增量可得
+\begin{align}
+ v(H_{n_j(m)}^{(k)}-p^{-kj}L_k(m))&\ge k,\label{eq:mom}\\
+ v(p^jH_{n_j(m)}-L_1(m))&\ge 2j+2.\label{eq:ray}
+\end{align}
+尤其 $L_1(m)=0$ 等价于 $v(H_{n_j(m)})\to+\infty$。以下称这种情况为固定端点分支无限升高。
+
+\topic{一个必不消失的矩}记 $D(m)=\fl{\log_p m}$，这里 $\log_p$ 是以 $p$ 为底的实对数。对 $m>1$ 有 $D'=\fl{\log_p n_1(m)}=1+D(m)$，对 $m=1$ 则 $D'\ge0$。在 $p^{(p-1)D'}H_{n_1(m)}^{(p-1)}$ 中，只有 $i$ 为 $p^{D'}$ 倍数的项模 $p$ 不为零，各等于 1，共有 1 至 $p-1$ 项。其后增量估值至少为 $2(p-1)$。故
+\begin{equation}
+ v(L_{p-1}(m))=(p-1)(1-D'),\qquad
+ v(L_{p-1}(m))=-(p-1)D(m)\quad(m>1).\label{eq:last}
+\end{equation}
+
+\topic{定理 A 的初步归约}稠密性蕴含其余各条，特别地 $J_p$ 在 $\Zp$ 中稠密。由条件 2 取子列使 $n_i\to0$ 或 $n_i\to-1$，便有条件 3。条件 4 取不孤立点的第一坐标为 $d$，也有条件 3。设两种 $\epsilon$ 的 $\lambda_\epsilon(m)$ 均有共同上界 $C_p\ge0$。由 \eqref{eq:ray}，若 $j=j(n)$ 充分大，写 $n=mp^j-\epsilon$，则 $v(H_n)=\lambda_\epsilon(m)-j\le C_p-j$。
+
+对固定 $d\ge0$，当 $n\ne d$ 足够接近 $d$ 时，$n-d>0$，且 $H_n-H_{n-d}$ 有界于 $p$ 进范数，因为有限个分母趋于 $1,\ldots,d$。故 $v(H_n)=v(H_{n-d})\le C_p-v(n-d)$。对 $d<0$，用 $n-d-1$ 代替 $n-d$，额外的分母趋于 $d+1,\ldots,-1$，结论相同。所以只须证明
+\[
+ \sup_{p\nmid m}\lambda_\epsilon(m)=+\infty\text{ 对某个 }\epsilon\text{ 成立}
+ \quad\Longrightarrow\quad\overline{\GG}=\Zp\times\Qp .
+\]
+
+\topic{维数的二分}若条件 2 不成立，取 $K$ 使 $j(n)<K$ 对全部 $n\in J_p$ 成立。由 $H_n-p^{-1}H_{\fl{n/p}}\in\Zp$，正赋值下标的每个非空前缀都属于 $J_p$。故其数字串内也无 $K$ 个连续的 $0$ 或 $p-1$。在模 $p^u$ 下按每 $K$ 位一组，允许一个从首位开始的补零区间，所占剩余类数至多
+\[
+ (u+1)p^K(p^K-2)^{\fl{u/K}} .
+\]
+闭包与原集所占剩余类相同。以半径 $p^{-u}$ 的这些球覆盖，得 $\dim_{\rm H}\overline{J_p}\le K^{-1}\log_p(p^K-2)<1$。所以条件 5 蕴含条件 2。
+\clearpage
+\endgroup
+\sect{2}{有限次平移与反射}
+
+我们将从较小的中心向较大的中心递推。每添一个中心，就为 $H_n$ 指定一个可控的求和项。允许各中心的 $m$ 不同，是把固定分支的结论推广到所有正赋值下标的关键。\par
+先给出同时控制多个中心的精确公式。取有限列 $(m_i,j_i)_{0\le i\le h}$，其中 $j_i\ge1$，记 $D_i=D(m_i)$，并要求 $j_{i+1}\ge j_i+D_i+2$。置
+\[
+ A_0=n_{j_0}(m_0),\qquad
+ A_i=n_{j_i}(m_i)+\sigma A_{i-1}\quad(1\le i\le h).
+\]
+由间距条件可归纳得 $\frac12 m_i p^{j_i}\le A_i\le\frac32m_i p^{j_i}$。对 $h_u(Z)=\sum_{k=1}^u(k+Z)^{-1}$ 有
+\[
+ h_{n_j(m)+\sigma u}(Z)
+ =h_{n_j(m)}(Z)+h_u\big(\sigma(mp^j+Z)\big).
+\]
+当 $\epsilon=1$ 时，删去的各项带上负号后恰为 $1/(k-mp^j-Z)$。令 $Z_h=0$，从右向左定义 $Z_i=\sigma(m_{i+1}p^{j_{i+1}}+Z_{i+1})$。反复代入即得
+\begin{equation}
+ H_{A_h}=\sum_{i=0}^h h_{n_{j_i}(m_i)}(Z_i),\qquad
+ h_{n_j(m)}(Z)=H_{n_j(m)}+\sum_{\ell\ge1}(-Z)^\ell H_{n_j(m)}^{(\ell+1)} .
+ \label{eq:sum}
+\end{equation}
+对第 $i<h$ 块，$v(Z_i)=j_{i+1}>j_i+D_i$，故几何展开收敛。若每一相邻间距还至少为 $G\ge1$，则
+\[
+ Z_i/(\sigma m_{i+1}p^{j_{i+1}})\equiv1\pmod{p^G}.
+\]
+
+\topic{逼近目标}给定 $L,T\ge1$，取 $0\le d<p^L$ 和 $z\in\Qp$。取非负整数 $U$ 使 $v(z)\ge-U$，置 $M=\max(L,U)$，$G=T+M+2$。对任意 $x,y\in\Qp$，写 $x\equiv y\pmod{p^T}$ 表示 $v(x-y)\ge T$。下文构造
+\[
+ A_h\equiv0\pmod{p^{j_0}},\qquad H_{A_h}\equiv z-H_d\pmod{p^T},
+ \qquad j_0\ge T+2L .
+\]
+这样 $n=A_h+d\equiv d\pmod{p^L}$，且 $H_n\equiv z\pmod{p^T}$，因为
+\[
+ H_{A_h+d}-H_{A_h}-H_d=-\sum_{k=1}^d\frac{A_h}{k(A_h+k)}\equiv0\pmod{p^T}.
+\]
+
+\topic{选取贡献的指数}对任意固定单位 $c\in\Zp^\times$，由 $(z-H_d)/c$ 的 $p$ 进数字可取列表 $e_1,\ldots,e_h$，使
+\begin{equation}
+ c\sum_{i=1}^h p^{e_i}\equiv z-H_d\pmod {p^T},
+ \qquad -M\le e_i\le T,\qquad h\le(p-1)(T+M)+1. \label{eq:target}
+\end{equation}
+每个数字给出该指数重复的次数。允许空列。若 $\epsilon=1$，要求 $h$ 为奇数，必要时补一项 $e_i=T$。由 $A_i$ 的递推，这保证 $A_h\equiv0\pmod{p^{j_0}}$，另一符号自动满足。下一页选择单位 $c$，使每块分别给出所需的 $c p^{e_i}$。
+\clearpage
+
+\sect{3}{可变中心与定理 A 的证明}
+
+取一列 $m$ 使 $\lambda_\epsilon(m)\to+\infty$。取子列后，或 $m\to\infty$（通常意义下），或 $m$ 固定且 $L_1(m)=0$。为统一处理这两种情况，令
+\[
+ B_\ell(m)=v(L_{\ell+1}(m)),\quad
+ Q(m)=\max_{1\le\ell\le p-2}\frac{-B_\ell(m)}{\ell},\quad
+ U_\ell(m)=Q(m)+\frac{B_\ell(m)}{\ell}\ge0 .
+\]
+由 \eqref{eq:last}，$Q$ 有限，且 $Q\ge\frac{p-1}{p-2}D(m)-2$。取子列使每个 $U_\ell$ 有界或趋于无穷。因每次至少一个为零，有界者非空。令 $r$ 为其中最小的下标，记 $U_r\le C$，$b(m)=B_r(m)$。再取子列使
+\[
+ m\to m_*\in\Zp^\times,\qquad p^{-b(m)}L_{r+1}(m)\to u_*\in\Zp^\times
+ \quad\text{（均按 $p$ 进拓扑）}.
+\]
+取 $c=(-\sigma m_*)^r u_*$，按 \eqref{eq:target} 选列表。再取子列使 $b(m)$ 模 $r^h$ 恒定，记其代表为 $b_*$。舍去有限项，使上述单位的收敛在模 $p^G$ 下均已达到。
+
+\topic{从内到外选中心}令 $j_0$ 足够大，递推
+\begin{equation}
+ rj_{i+1}=(r+1)j_i-b(m_i)+e_{i+1}\qquad(0\le i<h). \label{eq:exp}
+\end{equation}
+可预先让所有指数为整数。先把 $b(m_i)$ 都换成 $b_*$。若前 $i$ 步已满足整除性，将 $j_0$ 增加 $r^i t$，则 $j_i$ 增加 $(r+1)^i t$，下一步总能指定 $t\bmod r$。恢复实际的 $b(m_i)$ 后，第 $i$ 步指数的变化是 $r^{h-i}$ 的整数倍。$r=1$ 时自动成立。
+
+在已知 $j=j_i$ 后才选 $m=m_i$。取该列充分靠后的项，令 $\lambda_\epsilon(m)\ge j+T$，且对 $\ell<r$ 使 $U_\ell(m)$ 足够大。由 \eqref{eq:ray} 常数项估值至少为 $T$。若 $i=h$，至此结束。否则记 $q=j_{i+1}$，$e=e_{i+1}$，$D=D(m)$。由
+\[
+ q=(1+1/r)j+Q-U_r+e/r
+\]
+可令 $q\ge j+D+G$，只需 $j_0$ 充分大，与本步选的 $m$ 无关。在 \eqref{eq:sum} 中以 \eqref{eq:mom} 代替各矩，误差估值至少 $\ell q+\ell+1$。对 $1\le\ell\le p-2$，替换后第 $\ell$ 项的估值为
+\[
+ \ell q-(\ell+1)j+B_\ell
+ =(\ell/r-1)j+\ell(U_\ell-U_r+e/r).
+\]
+当 $\ell<r$，可在选择 $m$ 时令上式至少为 $T$，因 $j$ 已定。$\ell>r$ 时仅需 $j_0$ 充分大。$\ell=r$ 项模 $p^T$ 恰为 $c p^e$，由 $G+e\ge T$ 及单位同余可知。对 $\ell\ge p-1$，直接用原和估计，赋值至少
+\[
+ (p-1)q-p(j+D)
+ \ge\big((p-1)/r-1\big)j+D/(p-2)-(p-1)(2+C+M).
+\]
+首项系数为正，故仍足够。于是每块均满足要求，代回 \eqref{eq:sum} 即证定理 A。\hfill$\square$
+\clearpage
+\sect{4}{固定升高分支下的定量结论}
+
+以下增加假设，对固定的 $(m,\epsilon)$ 有 $L_1(m)=0$。置
+\[
+ r=\min\{\ell\ge1:L_{\ell+1}(m)\ne0\},\quad
+ b=v(L_{r+1}(m)),\; D=D(m),\; \lambda=1+1/r,\; a=\log\lambda.
+\]
+由 \eqref{eq:last} 有 $1\le r\le p-2$。沿用第 2 节的 $d,L,T,z,U,M$。令
+\[
+ B=\{n\ge1:v(n-d)\ge L,\ v(H_n-z)\ge T\}.
+\]
+
+\topic{定理 B\quad 同时指定下标与取值}对上述球的所有中心 $d,z$，均有
+\begin{equation}
+ B\cap[1,p^{N_*})\ne\varnothing,\qquad
+ N_*\ll_{p,m}(1+L+T+U)(r+1)^{(p-1)(T+M)} .\label{eq:cover}
+\end{equation}
+以下 $\log$ 取自然对数。记 $Y=\log N,\ y=\log\log N,\ W=(Y-y+\log a)^2/(2a)$。对一切充分大的 $N$，
+\begin{align}
+ \log\#(B\cap[1,p^N)) &\ge W+(1/a+1/2)Y-y-O(1),\label{eq:all}\\
+ \log\#(B\cap[p^{N-1},p^N)) &\ge W+(1/a-1/2)Y-O(1).\label{eq:layer}
+\end{align}
+后两式常数可依赖固定参数和球。取 $z=p^t,\ T>\max(t,0)$，就得到指定任意整数赋值 $t$ 的下界。若 $r>1$，平方项系数严格大于原稿第 7 节中的 $1/(2\log 2)$。若 $r=1$，这里仍保留原系数，适用范围则扩至任意乘积开球和每一个充分大的位数层。
+
+\topic{覆盖的证明}令 $c=(-\sigma m)^r p^{-b}L_{r+1}(m)$，按 \eqref{eq:target} 选取列表。令
+\[
+ G'=T+M+|b|+(r+2)(D+1)+2,\qquad J=\max(T+2L,rG'+M+|b|).
+\]
+在 \eqref{eq:exp} 中固定全部 $m_i=m$。按该式后的整除论证，可取 $J\le j_0<J+r^h$。这保证每个间距至少为 $G'$。在 \eqref{eq:sum} 中，$\ell<r$ 的项由 $L_{\ell+1}(m)=0$ 和 \eqref{eq:mom} 得到所需精度。$\ell=r$ 的项正好给出 $c p^{e_{i+1}}$ 模 $p^T$，因为 $G'+e_{i+1}\ge T$。对 $\ell\ge r+1$，直接估计原和，赋值至少
+\[
+ (r+1)j_{i+1}-(r+2)(j_i+D)
+ =e_{i+1}-b+(j_{i+1}-j_i)-(r+2)D\ge T .
+\]
+常数项由 \eqref{eq:ray} 可略去。故 $A_h+d\in B$。又由 \eqref{eq:exp} 得
+\[
+ j_h\le\lambda^h(j_0+T+M+|b|).
+\]
+以 $j_h+D+3$ 作为位数上界，并用 $h\le(p-1)(T+M)+1$，可得统一的 \eqref{eq:cover}。
+
+\topic{一个检验准则}若一个给定乘积开球中的下标沿某个无穷位数子列少于 \eqref{eq:layer} 所要求的量级，就能排除所有固定端点升高分支。这里可用 $a=\log 2$ 得到对所有可能的 $r$ 都成立的最低要求。
+\clearpage
+\sect{5}{逐层下界的证明}
+
+固定第 4 节所得的一组指数 $j_0,\ldots,j_h$。再添 $k$ 个自由指数 $q_i=j_{h+i}$，置 $q_0=j_h$。只要求
+\[
+ q_i\ge\lambda q_{i-1}+C\quad(1\le i\le k),
+\]
+其中 $C$ 为充分大的正整数，至少为 $G'$，且 $rC+b\ge T$。若 $\epsilon=1$，取 $k$ 为偶数。新指数对应的 $e_{h+i}=rq_i-(r+1)q_{i-1}+b$ 至少为 $T$。旧块的平移量虽变，仍有间距至少 $G'$，第 4 节的精度估计全部保持。故每个序列给出 $B$ 的元素。
+
+不同序列给出不同下标。每一步的结果在区间 $[mp^q/2,3mp^q/2]$ 中，其中 $q$ 为当前最外指数。各 $q$ 的区间不交，从最终下标减去 $d$ 后可唯一读出最后指数，再由 $A_i$ 的递推还原前一步。
+
+\topic{格点数}设 $q_k\le X$。换元 $x_i=q_i+rC$，则 $x_i\ge\lambda x_{i-1}$。记 $D_*=x_0+r$。若 $X+rC>D_*\lambda^k$，合格序列的数目至少为
+\begin{equation}
+ \frac{(X+rC-D_*\lambda^k)^k}{k!\,\lambda^{k(k-1)/2}} . \label{eq:simplex}
+\end{equation}
+在单纯形 $x_0\le u_1\le\cdots\le u_k\le(X+rC)\lambda^{-k}-r$ 中取点，将
+$u_i+\sum_{j=1}^{i-1}\lambda^{-j}$ 向上取整到 $\lambda^{-i}$ 的倍数，所得记为 $x_i/\lambda^i$。上一步取整的最大增量由下一步的累积偏移补足，故这些数不减。因 $\sum_{j\ge1}\lambda^{-j}=r$，末项不超过 $(X+rC)\lambda^{-k}$。每个序列原像体积至多为 $\prod_{i=1}^k\lambda^{-i}$。以单纯形体积除之即得 \eqref{eq:simplex}。
+
+\topic{优化层数}取 $Y_X=\log X,\ y_X=\log Y_X$，令 $k=(Y_X-y_X+\log a)/a+O(1)$ 满足奇偶条件。此时 $k\lambda^k/X=O(1)$。由 Stirling 公式，\eqref{eq:simplex} 的对数至少为
+\[
+ \begin{aligned}
+ &kY_X-\tfrac a2k(k-1)-k\log k+k-\tfrac12\log k-O(1)\\
+ &\qquad=\frac{(Y_X-y_X+\log a)^2}{2a}
+   +\left(\frac1a+\frac12\right)Y_X-y_X-O(1).
+ \end{aligned}
+\]
+这里可置 $M_X=y_X-\log a$，在 $k_0=(Y_X-M_X)/a$ 处用
+$\log k_0=M_X-M_X/Y_X+O(M_X^2/Y_X^2)$ 展开。主部在其附近对 $k$ 的导数有界，故改变 $k$ 有界量只改变 $O(1)$。
+
+取 $X=N-D-3$ 即得 \eqref{eq:all}。为得 \eqref{eq:layer}，再加一个固定最外指数 $q=N-D-1$，仅在 $m=1,\epsilon=1$ 时改为 $q=N$。取 $X=\fl{(q-C)/\lambda}$，若 $\epsilon=1$ 则取 $k$ 为奇数。最外两项的指数之差趋于无穷，且 $m>1$ 时 $p^D<m<p^{D+1}$。若 $m=1$，正号使下标略大于 $p^{N-1}$，负号使它略小于 $p^N$，因为前一步结果终将大于 $d$。故下标均在所需层中。代入 $Y_X=Y-a+O(1/N)$，得到 \eqref{eq:layer}。\hfill$\square$
+\end{document}

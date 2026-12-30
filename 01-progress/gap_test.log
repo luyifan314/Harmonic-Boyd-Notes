@@ -1,0 +1,11 @@
+Range: 5 <= p <= 2000
+doubling_identities 9171
+fibre_gap_bounds 207767
+half_interval_jet_centres 602
+jet_centres 277753
+pairs_R1 276889
+pairs_R2 293
+pairs_R3 139
+primes 301
+Supplementary endpoint check at 16843: {'doubling_identities': 31, 'half_interval_jet_centres': 3}
+All checks passed.

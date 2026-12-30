@@ -1,0 +1,16 @@
+\begin{proof}
+在长 $l$ 的循环块中选取含 $x$ 的一个，起点在可能的 $l$ 个位置内均匀。对固定样本，所得块 $B$ 的权重是 $\mu(B)/(lN\delta)$。父块均分为两子块时，若按子块的质量比例选取其一，则子块具有相应半长度的同一抽样分布。写 $q=(q_1,q_2)$ 为该比例，$u=(1/2,1/2)$，零质量父块无须处理。以自然对数记 $K(q\mid u)=\sum q_i\log(q_i/u_i)$。以 $q$ 为权，$\log(\mu(B)/|B|)$ 从父至子的平均增量就是 $K(q\mid u)$。在每条二分长度链上，故有
+\begin{equation}\label{eq:kl}
+ \sum_l \E_{\rm block} K(q\mid u)
+ \le \E\frac{\sum_i\alpha_i\log(\alpha_i/\delta)}{N\delta}
+ \ll L+\log D .
+\end{equation}
+这里零权重项计为零。最粗层的平均对数密度至少为 $\log\delta$，最细层不超过逐位的质量加权平均，均由凸性。将 $\alpha_i$ 截在 $D^2$ 处，超出部分用单字母尾界和 $\alpha_i\le N$ 控制，即得最后一式。
+
+对同一父块及子块，置 $d_i=d(B_i)$，$d_0=d(B)$，$q'_i=d_i/(d_1+d_2)$。在 \eqref{eq:sub} 上，所用各长块的 $d$ 介于 $U/2$ 与 $2$，且 $d_0\ge (d_1+d_2)/2-D^2/l$。恒等式
+\[
+ \sum_i q_i\log(d_0/d_i)
+ = K(q\mid q')-K(q\mid u)+\log\frac{2d_0}{d_1+d_2}
+\]
+中末项的负部为 $O(D^2/(Ul))$。在同一条长度链上求和，左侧望远镜给出 $O(\log(2/U))$，所以两项 $K(q\mid q')$ 和末项正部的总期望为 $O(L+\log D)$。这里可先固定满足 \eqref{eq:sub} 的整串再求和，坏串的总概率可忽略。相对熵非负且仅在两向量相等时为零，这由对数凹性即得。
+

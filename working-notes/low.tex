@@ -1,0 +1,44 @@
+\begin{lem}[低信息量的贡献]\label{lem:low}
+记 $D=\log N$，$\delta=N^{-1}\log_p|\cS|$，取 $D^{-1}\le\tau\le1/10$。
+令 $T=2^{\lceil6\log_2 D\rceil}$，均匀选取整数 $m\in[T,2T)$，取尺度
+\[
+ k=2^s m,\qquad
+ s\in\mathcal I=\{s\in\Z:N^{1/4}\le2^s T,\quad 2^{s+1}T\le N^{1/2}\}.
+\]
+记 $H_k=\{k\le I\le N-k,\ \sg(W_k\mid P)>D^9\}$。则
+\[
+ D\delta\ll_p \tau+
+ \E_m\sum_{s\in\mathcal I}
+ \E\left[\ind_{H_k}\ind_{\{R_k>\tau\}}\frac{\sg(W_k\mid P)}k\right]
+ +N^{-1/8}.
+\]
+\end{lem}
+
+\begin{proof}
+同时记录所有 $m,s$ 的 $H_k$ 和 $\{R_k\le\tau\}$ 的标志，合记为 $U$，总计 $O(D^7)$ 位。给定 $(P,U)$ 后独立重抽一条串，记其切口后 $k$ 位为 $V_k$。全部尺度只用同一对完整样本，且可以在选 $m$ 之前抽取。条件化不改变两个样本各自与切口的联合分布。以下同一式中的 $W,V,Z$ 均指尺度 $k$。
+
+\textbf{只恢复一部分过去。}
+在 $H_k$ 上且 $W\ne V$ 时，若引理 \ref{lem:recover} 有可用的 $j$，取其规定的 $b=b_j<k$，写 $Z_*=Z_{k-b}$。按 \eqref{eq:code} 的方法有
+\begin{equation}\label{eq:low-partial}
+ \sg(V\mid P,U)
+ \le \sg(V)+\sg(W)-\sg(Z_*,W)+A_k ,
+ \qquad A_k\ge0,\quad \E A_k\ll_p\log(2k).
+\end{equation}
+具体地，对上式左端减去右端前三项取 $p$ 的幂，得到
+\[
+ \frac{\pr(V=v)}
+ {\pr(V=v\mid P,U)\,\pr(Z_{k-b}=z_*\mid W=w)}
+\]
+在观测值处的取值。这里每个 $b$ 按固定长度的原始边际分布计算。把该比值在所述事件外置零。给定 $P,U,W$ 后对 $v$ 求和约去第一个条件概率。再放宽至逐个枚举 $j,b$ 和恢复引理允许的 $z_*$，对原样本的 $(Z_{k-b},W)$ 求和约去第二个条件概率。余下的 $\pr(V=v)\pr(W=w)$ 乘以至多 $O_p(k^2)$ 种选择，故该比值的期望为 $O_p(k^2)$。其对数正部就是可取的 $A_k$。
+
+置 $f(r)=\min(r,\tau)$，并沿同一原样本和切口定义
+\[
+ F(t)=\min\{\sg(Z_t,W_t),\,2\tau t\},\qquad F(0)=0 .
+\]
+由于居中的短段是长段的投影，$F$ 不减。
+在 $H_k$ 上，两条串的 $R_k\le\tau$ 标志相同。若标志为真，\eqref{eq:low-partial} 中前两项可用 $k f(\sg(V)/k)$、$k f(R_k)$ 替换，而 $\sg(Z_*,W)\ge F(k-b)$。若标志为假，两截断值都是 $\tau$。故两种情形均有
+\begin{align}
+ \ind_{\{R_k\le\tau\}}\frac{\sg(V\mid P,U)}{k}
+ &\le f(\sg(V)/k)+f(R_k)-\frac{F(k)}k
+ +\frac{F(k)-F(k-b)}k+\frac{A_k}k .\label{eq:low-clip}
+\end{align}

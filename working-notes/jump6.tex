@@ -1,0 +1,31 @@
+\section{沿同一右端点比较长度}
+置 $Q_x(l)=\log(J_x(l)/l)$。为表示实长度，约定 $J_x(t)=J_x(\lfloor t\rfloor)$，$Q_x(t)=\log(J_x(t)/t)$。此时 $J_x(t)$ 单调不减。以下平均用 $\E_{*,T}$ 表示。
+\begin{lem}\label{lem:flat}
+在 \eqref{eq:contra} 下，
+\[
+ \E_{*,T}|Q_x(2T)-Q_x(T)|=o(1).
+\]
+同一估计对任意固定倍数的长度区间成立。
+\end{lem}
+\begin{proof}
+\leavevmode\paragraph{先把可能很大的增量分离出来。}
+在 $[N^{1/5},N^{3/5}]$ 内，由引理 \ref{lem:hole}，若 $x\ge l+h_l$ 且 $E(x,l)$ 不发生，则
+$J_x(l+h_l)\le 4J_x(l)$。这用到 $Ul\gg D$。取固定 $m$ 使 $(1+a/2)^m>2$，对实数 $t$ 置 $l_i=\lfloor(1+a/2)^i t\rfloor$。大 $N$ 时有 $l_{i+1}\le l_i+h_{l_i}$。故
+\[
+ \left(\log\frac{J_x(2t)}{J_x(t)}-m\log4\right)_+
+ \le \sum_{i=0}^{m-1}\ind_{E(x,l_i)}
+ \left(\log\frac{J_x(l_i+h_{l_i})}{4J_x(l_i)}\right)_+ .
+\]
+只舍弃引理中的极小概率例外和边界，所涉对数最多为 $O(D)$，故对期望贡献 $o(1)$。对 $T$ 平均，单个 $l_i=l$ 的权重为 $O_p(1/(lD))$。由 \eqref{eq:charge} 得
+\begin{equation}\label{eq:tail}
+ \E_{*,T}\left(\log\frac{J_x(2T)}{J_x(T)}-m\log4\right)_+
+ \ll_p \mathcal R/D+o(1)=o(1).
+\end{equation}
+
+\paragraph{用附近的切口处理有界增量。}
+固定充分小的 $0<\eta<1/20$。令 $l=16\lfloor(1-2\eta)T/16\rfloor$。按星号抽样的切口 $y$ 以趋一概率满足
+\begin{equation}\label{eq:shift}
+ I(X_{y-l+1:y+l})\le 2I(X_{y+1:y+l})+o(Ul).
+\end{equation}
+事实上，\eqref{eq:mass} 保证右块质量超过 $D^9$，引理 \ref{lem:sim} 对每一固定的 $s$ 可用同一对后缀。取 $\tau=U^2$ 时，例外长度数为 $O_p(1+\log(1/U))=o(D)$。其余长度满足 $b(l)\le U^2 l$，即得 \eqref{eq:shift}。
+

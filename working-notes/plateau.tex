@@ -1,0 +1,148 @@
+\section{若不存在幂次节省，正比例长的数字块几乎确定全部过去}
+以下给出关于可能反例的必要条件。所有熵都以 $p$ 为底。记
+$H_n^{(j)}=\sum_{a=1}^n a^{-j}$，$H_0^{(j)}=0$。长 $m$、非负整数前缀 $q$ 的数字串集合称为 $r$ 重等值集，如果其中任意两串 $x,x'$ 都满足
+\[
+ \vp\!\left(H^{(j)}_{qp^m+[x]}-H^{(j)}_{qp^m+[x']}\right)\ge1
+ \qquad(1\le j\le r).
+\]
+对所有前缀和一重等值集取 $m^{-1}\log_p|\cS|$ 的最大值，记为 $\delta_m$。
+
+\begin{thm}[正比例长的块]\label{th:plateau}
+固定素数 $p\ge3$。假设不存在 $\theta>0$ 使 $\delta_m\ll_p m^{-\theta}$。则有一个固定的 $1\le r\le p-2$，一列趋于无穷的长度 $N$ 以及相应的 $r$ 重等值集 $\cS$，使得 $g=N^{-1}\log_p|\cS|$ 满足
+\[
+ g=N^{-o(1)},\qquad
+ \log_p|\cS'|\le g m+o(gN)
+ \quad(1\le m\le N,\ \cS'\ \text{为任意长 }m\text{ 的一重等值集}).
+\]
+第二式的误差对所有长度、前缀和集合一致。从 $\cS$ 中均匀抽一串 $X$。对任意固定 $0<\alpha<1$，有
+\begin{equation}\label{eq:plateau}
+ \sup_{\substack{0\le a<b\le N\\b-a\ge\alpha N}}
+ \frac{\HH(X_{1:a}\mid X_{a+1:b})}{gN}\longrightarrow0 .
+\end{equation}
+特别地，$\HH(X_{a+1:b})=g b+o(gN)$ 在同一范围内一致成立。
+\end{thm}
+这里结论是存在这样的近极值序列。它没有断言给定数字块后前缀一定唯一，也没有断言所有一重等值集均满足 \eqref{eq:plateau}。
+
+\begin{proof}
+\par\smallskip\noindent\textbf{选取阶数。}
+令 $\gamma\downarrow0$。由反设，对每个 $\gamma$，$\delta_m m^\gamma$ 无界。取趋于无穷的新纪录位置 $M$，使 $\delta_M M^\gamma\ge1$，置 $g_0=\delta_M$。则
+\[
+ m\delta_m\le g_0 M(m/M)^{1-\gamma}
+ \le g_0 m+o(g_0 M)\qquad(1\le m\le M).
+\]
+最后一步用 $x^{1-\gamma}\to x$ 在 $[0,1]$ 上一致成立。下文允许取子列。选取最大的正整数 $r$，使存在常数 $c>0$、长度 $cM\le N\le M$ 及长 $N$ 的 $r$ 重等值集 $\cS$，满足
+$\log_p|\cS|=g_0N+o(g_0M)$。至少可取 $r=1$，以下将说明 $r\le p-2$。改用定理中的 $g$ 后有 $g/g_0\to1$，故 $g=N^{-o(1)}$ 且定理的支撑上界成立。
+
+截去若干末位仍保持各重等值条件，因为
+$H^{(j)}_{pn+d}-p^{-j}H^{(j)}_n\in\Z_p$ 对 $0\le d<p$ 成立。故给定任一前缀，下一段长 $m$ 的块的条件支撑大小至多为 $p^{gm+o(gN)}$。链式法则作用于前缀、该块及尾段，并利用 $\HH(X)=gN$，得到
+\begin{equation}\label{eq:plateauinnovation}
+ \HH(X_{i+1:i+m}\mid X_{1:i})=gm+o(gN)
+ \qquad(0\le i\le i+m\le N).
+\end{equation}
+这里和以下均以 $N$ 为渐近参数，空块的熵取零。
+
+\par\smallskip\noindent\textbf{多重差函数。}
+设切口在第 $i$ 位之后，共同整数前缀为 $z$，切口后的完整后缀长度为 $d=N-i$。对两条这样的后缀 $w,v$，以 $w_l,v_l$ 表示其前 $l$ 位的整数值。定义
+\[
+ F^{(j)}_{w,v}(u)=\sum_{l=1}^d p^{jl-1}
+ \sum_{\substack{v_l<a\le w_l\\p\nmid a}}(a+p^l u)^{-j}.
+\]
+有向求和允许上下限反向。上标 $(j)$ 为逆幂和的阶数。保留前 $m$ 层的截断记为 $F^{(j)}_{w,v;m}$。按分母中 $p$ 的幂次拆分，可得
+\[
+ F^{(j)}_{w,v;m}(z)=p^{jm-1}
+ \left(H^{(j)}_{zp^m+w_m}-H^{(j)}_{zp^m+v_m}\right),\qquad
+ (F^{(j)}_{w,v})'=-j F^{(j+1)}_{w,v}.
+\]
+全部函数均为 $\Z_p$ 上的整系数收敛幂级数，截断误差的赋值至少为 $j(m+1)-1$。若两串首次在第 $\lambda$ 位不同，则
+$\vp(F^{(p-1)}_{w,v}(z))=(p-1)\lambda-1$，因为首个不同层的单位项个数在 $1$ 至 $p-1$ 之间，且各项模 $p$ 等于 $1$。所以 $p-1$ 重等值集至多含一个元素，证明了阶数的上限。
+
+\par\smallskip\noindent\textbf{最高阶导数几乎总是可用。}
+在固定的切口 $i$ 给定完整前缀后，独立重抽另一条串。以 $w,v$ 表示原样本及重抽样本的完整后缀。对每个固定 $0<\beta<1$，均有
+\begin{equation}\label{eq:plateaujet}
+ \sup_{i:\ N-i\ge\beta N}
+ \pr\{\vp((F^{(r)}_{w,v})'(z))\ge\beta N\}=o(1).
+\end{equation}
+若不然，在子列及某些切口上此概率有正常数下界。取
+$m=\lfloor\beta N/(2(r+1))\rfloor$。因 $p\nmid r$，导数恒等式和截断误差表明，事件上的 $w_m,v_m$ 满足第 $r+1$ 阶等值条件。在每个固定前缀下，用
+$H^{(r+1)}_{zp^m+w_m}$ 模 $p\Z_p$ 的陪集将这些 $m$ 位初段分类。两次独立抽样属于同一类的概率是各类质量的平方和，不超过最大类的质量。在每个前缀下只保留质量最大的类，合计仍保留正常数比例的整串。各保留类都构成 $r+1$ 重等值集。
+
+整串的前缀至多有 $p^{gi+o(gN)}$ 种。前缀及这 $m$ 位给定后，尾段至多有 $p^{g(N-i-m)+o(gN)}$ 种。因此某个保留类的基数至少为 $p^{gm-o(gN)}$。由于 $m\ge c\beta M/(4(r+1))$，这与 $r$ 的最大性矛盾。由此 \eqref{eq:plateaujet} 得证。
+
+\par\smallskip\noindent\textbf{不损失边界的熵比较。}
+以下切口均为确定的位置，所有块都在原串之内。记
+\[
+ H(a,b)=\HH(X_{a+1:b}),\qquad
+ D(a,b)=H(0,b)-H(a,b)=\HH(X_{1:a}\mid X_{a+1:b}).
+\]
+取整数 $a,b,t,s$，要求 $0<s<t$，$k=(b-a-t)/(r+1)$ 为整数，且
+\[
+ b\le N,\qquad a\ge rt-s,\qquad rt\le k .
+\]
+设 $s\ge\beta N$，$\beta>0$ 固定。我们证明
+\begin{equation}\label{eq:plateauwalk}
+ 2D(a,b)\le D(a-rt+s,b)+D(a,b-t)+o(gN).
+\end{equation}
+误差在所述条件下对一切参数一致，可依赖 $\beta,p$。
+
+取切口 $i=a+rk$，以 $P=X_{1:i}$ 表示前缀。切口前紧邻的 $rk$ 位记为 $Z$，切口后 $k$ 位为 $W$，再后 $t$ 位为 $X'$。$Z$ 之前紧邻的 $rt-s$ 位记为 $B$。给定 $P$ 独立重抽另一条串，对应的 $W,X'$ 记为 $V,Y$。置 $C=(Z,W)$。由一重等值条件，
+\begin{equation}\label{eq:plateauV}
+ \HH(V\mid C)\le gk+o(gN),\qquad
+ \HH(V\mid C,B,X')\ge gk-o(gN).
+\end{equation}
+事实上，给定 $Z,W$，将一阶差函数中的 $z$ 替换为 $[Z]$ 不改变模 $p^k$ 的值。所有可能的 $V$ 与 $W$ 属于同一个以 $[Z]$ 为前缀的一重等值集，故第一式成立。第二式只需再给定 $P$，利用条件独立性及 \eqref{eq:plateauinnovation}。
+
+对非负整数 $v_0$ 与长 $t$ 的块 $Y$，记
+\[
+ T_{v_0}(Y)=p^{rt-1}H^{(r)}_{v_0p^t+[Y]}-p^{-1}H^{(r)}_{v_0}
+ \pmod {p^{rt}},\qquad Q=T_{[V]}(Y).
+\]
+减去第二项后为 $p$ 进整数。给定 $P,V$ 时，$Q$ 已经确定。因为这些 $Y$ 满足第 $r$ 阶等值条件，且在差函数前 $t$ 层中把共同前缀 $zp^k+[V]$ 换成 $[V]$ 不改变模 $p^{rt}$ 的值，这里用 $rt\le k$。于是
+\begin{align}
+ \HH(Q\mid Z,V)
+ &=\HH(Y\mid Z,V)-\HH(Y\mid Q,Z,V)\notag\\
+ &\le\HH(X'\mid C)-\HH(Y\mid P,V)
+ =\HH(X'\mid C)-gt+o(gN).
+ \label{eq:plateauQ}
+\end{align}
+
+写 $z_0=[Z]$，$z=z_0+p^{rk}b_0$，$f=F^{(r)}_{w,v;k}$。有
+\begin{equation}\label{eq:plateaulin}
+ Q\equiv T_{[W]}(X')+f(z_0)/p^{rk}+f'(z_0)b_0\pmod{p^{rt}}.
+\end{equation}
+确实，$F^{(r)}_{w,v;k+t}(z)$ 模 $p^{r(k+t)}$ 为零。前 $k$ 层在 $z_0$ 展开，二次及更高项均消失，一次项为 $p^{rk}f'(z_0)b_0$，且 $p^{rk}$ 整除 $f(z_0)$。其后 $t$ 层先除以 $p^{rk}$，因 $rt\le k$，分母中可丢掉 $p^l z$（$k<l\le k+t$），恰得到两项 $T$ 之差。这就给出 \eqref{eq:plateaulin}。
+
+由 \eqref{eq:plateaujet}，除概率 $o(1)$ 外，$\vp(f'(z_0))<s$。这里用到代换 $z\mapsto z_0$ 和截断均不影响模 $p^s$ 的导数。给定 $C,X',V,Q$，式 \eqref{eq:plateaulin} 在此好事件上唯一确定 $b_0\bmod p^{rt-s}$，即确定 $B$。坏事件上 $B$ 的候选不超过整串数 $p^{gN}$。即使加上一个判别标志也有
+$\HH(B\mid C,X',V,Q)=o(gN)$。由链式法则与 \eqref{eq:plateauV}、\eqref{eq:plateauQ}，
+\begin{align*}
+ \HH(B\mid C,X')&\le
+ \HH(V\mid C,X')-\HH(V\mid C,X',B)
+ +\HH(Q\mid Z,V)+o(gN)\\
+ &\le \HH(X'\mid C)-gt+o(gN).
+\end{align*}
+左端为 $H(a-rt+s,b)-H(a,b)$，右端的第一项为 $H(a,b)-H(a,b-t)$。由 \eqref{eq:plateauinnovation} 有 $H(0,b)-H(0,b-t)=gt+o(gN)$，因此得到 \eqref{eq:plateauwalk}。
+
+\par\smallskip\noindent\textbf{到达左端的随机步进。}
+固定 $0<\alpha<1$。先考虑宽度 $b-a\ge\alpha N$ 且 $b-a$ 是 $r+1$ 的倍数的区间。取充分小的固定 $\eta>0$，将 $\eta N,\eta^2 N$ 分别向下取到 $r+1$ 的倍数，得 $t,s$。取 $\beta=\eta^2/2$。对于充分大的 $N$，有 $t\ge\eta N/2,\ s\ge\beta N$。只要区间宽度至少为 $\alpha N/2$ 且 $a\ge rt-s$，就可以用 \eqref{eq:plateauwalk}，因为这时 $b-a-t\ge r(r+1)t$。
+
+从 $(a,b)$ 出发，每一步等概率选取
+\[
+ (a,b)\longmapsto(a-rt+s,b)\qquad\text{或}\qquad
+ (a,b)\longmapsto(a,b-t).
+\]
+当左端小于 $rt-s$、宽度小于 $\alpha N/2$ 或已走满 $J=\lceil16/\eta\rceil$ 步时停止。宽度始终保持为 $r+1$ 的倍数。固定 $\eta$，反复使用 \eqref{eq:plateauwalk}，得到
+\[
+ D(a,b)\le \E D(a_{\rm stop},b_{\rm stop})+o_{\eta,p}(gN).
+\]
+为估计停止位置，预先独立掷 $J$ 次公平硬币。宽度每步增量为 $rt-s$ 或 $-t$，均值至少为 $-s/2$。故即使走满 $J$ 步，累计负漂移也不超过 $Js/2<\alpha N/4$。由独立零均值增量的平方和最大不等式，宽度曾经降到 $\alpha N/2$ 以下的概率至多
+\[
+ \frac{16J(r+1)^2t^2}{\alpha^2 N^2}=O_{\alpha,p}(\eta).
+\]
+该不等式也可直接在中心化部分和的绝对值首次达到 $\alpha N/4$ 时停止。停止后剩余增量与之前的交叉项期望为零，因而最终二阶矩不小于到达概率乘以 $(\alpha N/4)^2$。
+
+由切比雪夫不等式，$J$ 次中左端移动少于 $J/4$ 次的概率为 $O(\eta)$。充分大的 $N$ 下 $(J/4)(rt-s)>N$，故除概率 $O_{\alpha,p}(\eta)$ 外，必定在左端小于 $rt-s$ 时停止。在该处
+\[
+ D(a_{\rm stop},b_{\rm stop})\le H(0,a_{\rm stop})
+ \le r\eta gN+o(gN),
+\]
+其余情形一律用 $D\le gN$。先令 $N\to\infty$ 再令 $\eta\downarrow0$，即得所需的一致估计。一般区间只需将左端右移至多 $r$ 位以满足整除条件，宽度仍至少为 $\alpha N/2$。这样 $H(a,b)$ 不会增加，故新 $D$ 给出原 $D$ 的上界。最后由 \eqref{eq:plateauinnovation} 得到对 $H(a,b)$ 的表述。
+\end{proof}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.xdv
+*.log
+!gap_test.log
+!check_decay.log
+!check_scales.log
+.DS_Store

@@ -1,0 +1,61 @@
+\section{从右端点推到两侧的全部子段}
+\begin{lem}\label{lem:typical}
+在 \eqref{eq:contra} 下，对星号样本和随机长度，取 $r=I(W_k)/k$。以趋一概率，
+\[
+ \min(r,1-r)\ge U,\quad
+ \sup_{0\le m,l\le2k}
+ \left|I(Z_mW_l)-(m+l)r\right|
+ =o\big(\min(r,1-r)k\big).
+\]
+这里小量是按概率收敛。也就是说，对任意固定正容差，超过该容差的概率趋零。
+\end{lem}
+\begin{proof}
+\leavevmode\paragraph{先处理低信息率。}
+给连续块记 $J(B)=I(B)+U|B|$，置 $R=J_x(k)/k$。由 \eqref{eq:mass} 与 \eqref{eq:sub}，$R\ge\delta/(20D)\gg U$ 以趋一概率成立，且 $U/R\to0$。由引理 \ref{lem:flat} 有
+\begin{equation}\label{eq:dilate}
+ J_x(2^j k)=(1+o(1))2^j kR
+\end{equation}
+对任意先固定的有限多个整数 $j$ 同时成立。非整数长度向下取整。将 $T$ 换为 $k$ 引入的固定长度误差由 \eqref{eq:sub} 给出 $O_j(D^2)$，可以忽略。
+
+下面固定一个很大的二次幂 $A$。对于 $x$，还可控制 $Ak$ 端点附近的窄区间。具体地，对每个固定 $\xi>0$，
+\begin{equation}\label{eq:thin}
+ \limsup_{N\to\infty}\pr_{*,T}
+ \left\{\log\frac{J_x((A+10)k)}{J_x((A-10)k)}>\xi\right\}
+ \ll \frac{1}{A\xi}.
+\end{equation}
+把分子分母中的长度换成 $(A+11)T,(A-11)T$ 只会放宽。和引理 \ref{lem:flat} 最后一步相同，平移对数积分区间，再用马尔可夫不等式即得。
+
+称附近位置 $y$ 可用，若 \eqref{eq:dilate} 将 $x,R$ 换为 $y,R_y=J_y(k)/k$ 后，对所需各倍数同时成立。可取趋零的误差使此性质以趋一概率成立，故由引理 \ref{lem:mass}，在 $[x-5k,x+5k]$ 内可以任意固定的相对精度找到这样的点。取倍数包含 $A,16,1$。若 $x-5k\le y\le x$，由包含和 \eqref{eq:sub}，
+\[
+ J_x(Ak)-J_x(16k)-D^2\le J_y(Ak)\le J_x((A+10)k).
+\]
+若 $x\le y\le x+5k$，则
+\[
+ J_x((A-10)k)\le J_y(Ak)\le J_x(Ak)+J_y(16k)+D^2 .
+\]
+因而在 \eqref{eq:thin} 的例外之外，所有上述可用点满足
+\[
+ |R_y/R-1|\ll \xi+1/A+o(1)\qquad (0<\xi<1).
+\]
+后一种情形将右端的 $16kR_y$ 项移至左端即可。给定任意误差要求，先取 $\xi$ 小再让 $A$ 充分大，使失败概率的上极限任意小。
+
+\paragraph{从可用点到网格。}
+取先固定的小二进分数 $\rho=2^{-j}$，网格步长 $s=\lfloor\rho k\rfloor$。在 $[x-3k,x+3k]$ 内考虑完整的网格小段 $(v-s,v]$，令 $\tau$ 为远小于 $\rho$ 的另一个二进分数。把 $\rho,4\tau$ 加入 \eqref{eq:dilate} 中的倍数。取 $v\le y\le v+\tau k$ 的可用点。两段 $(v-s,v]$ 与 $(y-s,y]$ 各自多出的边段长度至多 $\tau k$，每段都包含在某个以可用点结束、长 $\lfloor4\tau k\rfloor$ 的块中。由 \eqref{eq:sub}，两段 $J$ 之差的绝对值至多 $O(\tau k R+D^2)$。故所有网格小段的 $J$ 为
+\[
+ sR\big(1+O(\xi+1/A+\tau/\rho)+o(1)\big).
+\]
+任意子段向外扩到网格，以次可加性得上界。下界用 $(x-8k,x+8k]$ 作为大块时需要更大的可用点范围，故直接选取一个位于 $[x+2k,x+(2+\rho)k]$ 的可用点，以它为右端点取长 $8k$ 的整段。将可用点与网格范围一并扩大至 $[x-9k,x+9k]$，上面的比较不变，加入倍数 $8$。从整段的 $J$ 减去两侧补段的上界及 $2D^2$ 即得下界。由此
+\begin{equation}\label{eq:low}
+ \sup_{B\subset[x-2k+1,x+2k]}
+ |I(B)-|B|(R-U)|=o(kR)
+\end{equation}
+按概率成立，这里仅取连续段。误差相对 $kR$ 可依次由 $\rho,\tau/\rho,\xi,1/A$ 控制。用更大的可用点范围时，只对离 $x$ 不超过 $9k$ 的点使用比较，仍可用式 \eqref{eq:thin}。
+
+\paragraph{再处理接近上限的情形。}
+在 $x$ 处用引理 \ref{lem:sim}，取 $\tau=U^2$。由 \eqref{eq:mass}，以趋一概率有
+\[
+ I(Z_kW_k)\le 2I(W_k)-\mu(W_k)+o(Uk)
+ \le 2k-\delta k/(30D).
+\]
+由 \eqref{eq:deficit}，$d(B_x)\gg\delta/D$ 且 $1+U-r=(1+o(1))d(B_x)$，故 $1-r\gg\delta/D$。同理 \eqref{eq:low} 给出 $r=(1+o(1))R$。当 $r\le1/2$ 时用 \eqref{eq:low}，当 $r>1/2$ 时用 \eqref{eq:deficit}，均可将参考率换成 $r$。这就证明了引理。
+\end{proof}

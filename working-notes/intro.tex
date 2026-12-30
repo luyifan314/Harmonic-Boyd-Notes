@@ -1,0 +1,80 @@
+\thispagestyle{empty}
+\begingroup\setlength{\parindent}{0pt}
+{\sffamily\bfseries\color{sea}数论研究稿\quad / \quad 固定素数\hfill 2026 年 12 月 30 日}\par
+\vspace{1.1em}
+{\sffamily\bfseries\fontsize{22}{31}\selectfont\color{ink}调和数等值集的计数上界}\par
+\medskip{\sffamily\large\color{sea}同步重抽、相邻数字块与三条分支的斜率}\par
+\smallskip{\color{sea}\rule{\linewidth}{1pt}}\par
+\medskip
+设 $H_0=0$，$H_n=\sum_{j=1}^n 1/j$。固定素数 $p$，赋值按 $\vp(p)=1$ 归一化，$\vp(0)=+\infty$。用 $J_p(X)$ 统计 $1\le n\le X$ 中满足 $\vp(H_n)\ge1$ 的整数。以下 $\log$ 为自然对数。
+
+\begin{thm}[固定素数的计数界]\label{th:main}
+存在仅依赖 $p$ 的常数 $c_p>0$，使得
+\[
+ \boxed{\ \log(1+J_p(X))\ll_p
+   \log X\exp\!\left(-c_p(\log\log X)^{1/2}\right).\ }
+\]
+特别地，对每个固定 $A>0$，上式左端为 $o_{p,A}(\log X/(\log\log X)^A)$。
+\end{thm}
+
+我们证明一个允许任意非负整数前缀 $b$ 的版本。以从高位到低位的顺序读取长 $N$ 的 $p$ 进制数字串，允许前导零，记 $[x]$ 为字符串 $x$ 表示的整数。设非空集合 $\cS$ 满足
+\begin{equation}\label{eq:equal}
+ \vp(H_{bp^N+[x]}-H_{bp^N+[y]})\ge1
+ \qquad(x,y\in\cS).
+\end{equation}
+对所有 $b,\cS$ 取最大值 $\delta_N=\max N^{-1}\log_p|\cS|$，最大值存在是因为基数只有有限种可能。核心估计为
+\begin{equation}\label{eq:goal}
+ \delta_N\ll_p \exp\big(-c_p(\log N)^{1/2}\big).
+\end{equation}
+
+\paragraph{证明路线。}
+先假定 \eqref{eq:goal} 失败，挑选一列长度，使相邻较短长度上的计数率都不超过当前值的两倍。按这个上界归一化，条件信息量仍有正的均值。接着对所有尺度同步重抽，用条件信息量筛选切口，并在这些切口上比较相邻块的边际信息率。要点是把误差控制在信息率离最近端点的距离以内。最后从三条后缀提取许多单位斜率，用有限循环群的加法能量排除这种情形。
+
+\paragraph{与上轮的关系。}
+上轮研究稿得到归一化上极限至多 $2\log2$。本稿直接从 \eqref{eq:equal} 出发，不把这一上界作为前提。关键改动是对两个端点使用对数、在同一切口固定多尺度标记，以及用一列相邻块控制左侧的变化。最后一节解释如何从 \eqref{eq:goal} 返回原题。
+
+\paragraph{原问题中的常数。}
+取 $A=1$ 得
+\[
+ \lim_{X\to\infty}
+ \frac{\log(1+J_p(X))\log\log X}{\log X}=0.
+\]
+第 3 节与第 4 节处理两个端点附近的信息量变化，第 6 节与第 7 节排除中间区域。附录给出一个一阶导数不够用的具体例子。
+\vfill{\color{sea}\rule{\linewidth}{.5pt}}\par
+{\small\color{mut}本文是待独立核查的证明稿，尚未经同行评议或形式化验证。这里始终先固定素数，结论不包含解集有限性，也不对素数增长时的常数作出保证。}
+\endgroup\newpage
+\section{从反例中选取长度}
+$p=2$ 的情形将在差函数公式后直接排除。以下固定 $p\ge3$。若 \eqref{eq:goal} 失败，对每个 $\gamma>0$，数列
+$\delta_n\exp(\gamma(\log n)^{1/2})$ 无界。令 $\gamma$ 沿正数列趋于零，对每个 $\gamma$ 选择一个新的纪录位置 $N$，使纪录值至少为 $1$，并使 $N\to\infty$。以下极限都沿此列。置
+\[
+ D=\log N,\qquad S=\lfloor D^{1/2}\rfloor,\qquad n_*=\lceil N e^{-3S}\rceil,
+ \qquad U=\min(1,2\delta_N),\qquad L=1+\log(1/U).
+\]
+则
+\begin{equation}\label{eq:record}
+ L=o(S),\qquad \delta_N/U\ge1/2,\qquad
+ \delta_m\le U\quad(n_*\le m<N).
+\end{equation}
+前两式由选取直接得到。对所示 $m$，有 $D^{1/2}-(\log m)^{1/2}=O(1)$，故 $\delta_m\le e^{O(\gamma)}\delta_N$，又 $\delta_m\le1$。这一步只比较已经定义的最大值，不对任一较短长度预设 \eqref{eq:goal}。
+
+\paragraph{短串的支撑。}
+从达到 $\delta_N$ 的集合 $\cS$ 中均匀抽取 $X$。当切口之前的全部数字已知时，切口后一个不越界的 $m$ 位块的所有可能值仍满足 \eqref{eq:equal}，其前缀改为新前缀。事实上 $H_{pn+r}-H_n/p\in\mathbb Z_p$ 对 $0\le r<p$ 成立，故截去末位保持正赋值差条件。由此，对任意 $m<N$ 和任意前缀，条件支撑大小至多
+\begin{equation}\label{eq:fib}
+ p^{Um+n_*}.
+\end{equation}
+$m\ge n_*$ 时指数可直接用 $Um$。此界同样适用于其他满足 \eqref{eq:equal} 的 $m$ 位集合。
+
+\paragraph{尺度和极限次序。}
+主要长度 $k$ 介于 $N e^{-2S}$ 与 $2N e^{-S}$ 之间。中间步骤还允许把这一区间的两个端点分别乘以任意固定的正常数。称这些为允许的长度。对这些长度一致有
+\[
+ n_*+D^{10}=o(Uk),\qquad k/N=O(e^{-S}).
+\]
+以下二进尺度均取 $k=2^j$，在上述区间内有 $O(S)$ 项。将首尾增减固定多项也不影响所用的估计。第 4 节先固定相邻块数 $M$，令 $N\to\infty$，最后才令 $M\to\infty$。沿反例序列的 $o(S)$ 估计允许依赖每个先固定的参数。
+
+\paragraph{信息量。}
+取独立均匀切口 $I\in\{0,\ldots,N-1\}$，令 $P=(I,X_1,\ldots,X_I)$。切口后 $k$ 位记作 $W_k$，之前 $k$ 位记作 $Z_k$，必要时循环读取，$Z_k$ 贴着切口的数字为最低位。记
+\[
+ \sg(Y)=-\log_p\pr(Y=y)|_{y=Y},\qquad \HH(Y)=\E\sg(Y),
+\]
+条件形式同理。一个块的边际信息量按随机串和均匀循环起点计算，先固定长度，再取概率。给定前缀计算的条件信息量则使用完整的 $P$。
+

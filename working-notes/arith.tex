@@ -1,0 +1,124 @@
+\section{允许熵率趋于端点的循环群估计}
+本节为独立的有限群引理，$U,L,M,D$ 等字母在本节内使用局部定义。关键是当 $h\to0$ 时，把允许的对数损失保持在 $hk$ 的小常数倍。前缀一律由低位向高位读取。对 $A\subset\mathbb Z/p^k\mathbb Z$ 与单位 $r$ 记
+\[
+ E(A,rA)=\#\{(x,x',y,y')\in A^4:x-x'=r(y-y')\}.
+\]
+
+\begin{lem}[定量能量引理]\label{lem:quantenergy}
+给定素数 $p$、$c_0>0$ 和 $0<\sigma<1$，存在常数 $c_*>0$ 满足下列结论。令 $0<h<1$，$H=hk$，$M=\min(H,k-H)$，$1\le d\le c_*M$。设
+\[
+ p^{H-d}\le |A|\le p^{H+d},\quad
+ \#(A\bmod p^j)\le p^{hj+d},\quad
+ \max_{u\bmod p^j}\#\{x\in A:x\equiv u\bmod p^j\}\le p^{H-hj+d}
+\]
+对 $0\le j\le k$ 成立。则满足 $E(A,rA)\ge p^{3H-d}$ 的所有单位 $r$ 在模 $p^{\lfloor\sigma k\rfloor}$ 下合计少于 $p^{c_0H}$ 个剩余类。
+\end{lem}
+
+\begin{proof}
+若不成立，取反例列使 $d=o(M)$，于是 $M\to\infty$。对每个剩余类选一代表，形成斜率集 $\mathcal U$。本节写 $X\lesssim Y$ 表示 $X\le p^{o(M)}Y$，双向成立写作 $X\asymp_*Y$。所有小量对同一轮中的参数一致。
+
+\paragraph{抽取公共集合。}
+置 $n=p^H$，$m=|A|\asymp_* n$。对每个 $r\in\mathcal U$ 可以抽取 $A_r,B_r\subset A$，使得
+\[
+ |A_r|,|B_r|\asymp_* n,\qquad |A_r+rB_r|\lesssim n .
+\]
+给出细节。取 $K=p^{o(M)}\ge2$ 使 $E(A,rA)\ge m^3/K$。将表示数至少为 $m/(2K)$ 的和 $x+ry$ 收入集合 $D$，则 $|D|\le 2Km$。其余各和的表示数平方和不超过 $m^3/(2K)$。取 $x+ry\in D$ 为二分图的边，则边数至少 $m^2/(2K)$。置 $\alpha=1/(4K)$，删除度数小于 $\alpha m$ 的左点，余下至少 $\alpha m^2$ 条边。
+
+随机取右顶点，令其左邻域为 $U$。于是 $|U|\ge\alpha m/2$ 的概率至少 $\alpha/2$。称公共邻居少于 $\beta m$ 的有序左点对为坏对，取 $\beta=\alpha^5/2^{14}$。在 $U$ 中坏对数的期望至多 $\beta m^2$。故可取 $|U|\ge\alpha m/2$ 且坏对数至多 $4\beta m^2/\alpha$。取 $A_r$ 为 $U$ 中坏搭档至多 $\alpha|U|/16$ 的左点，至少占一半。取 $B_r$ 为在 $U$ 中有至少 $\alpha|U|/4$ 个邻居的右点，由左点度数下界得 $|B_r|\ge\alpha m/2$。每个 $(x,y)\in A_r\times B_r$ 有至少 $\alpha|U|/8$ 个选择 $x'\in U$，其中 $x'$ 邻接 $y$ 且与 $x$ 有至少 $\beta m$ 个公共邻居 $y'$。于是
+\[
+ x+ry=(x+ry')-(x'+ry')+(x'+ry)
+\]
+有 $\gtrsim n^2$ 个不同的 $D^3$ 表示，从而 $|A_r+rB_r|\lesssim n$。
+
+对 $A_r\times B_r$ 的指示函数之和取平方和，由柯西不等式可固定 $r_0$，使得对于 $\gtrsim|\mathcal U|$ 个 $r$，两交集 $A_r\cap A_{r_0}$、$B_r\cap B_{r_0}$ 都有 $\gtrsim n$ 个点。记所保留的斜率集为 $\mathcal R$，置 $B=B_{r_0}$。由
+$|S-T|\,|Q|\le |S-Q|\,|Q-T|$，先得 $|B-B|\lesssim n$，再沿集合链
+\[
+ rB,\quad r(B\cap B_r),\quad -(A_r\cap A_{r_0}),\quad r_0 B
+\]
+得到 $|B-(r/r_0)B|\lesssim n$。上述不等式只需为每个差选一个表示并插入任意 $q\in Q$。
+
+对 $r,s\in\mathcal R$，令 $T=(-B)\cup(-(r/r_0)B)\cup(-(s/r_0)B)$，则 $|B+T|\lesssim n$。从而
+\begin{equation}\label{eq:qsmall}
+ |B+B|\lesssim n,\qquad |B+((r-s)/r_0)B|\lesssim n .
+\end{equation}
+为此只需 $|aT-bT|\lesssim n$ 对固定非负整数 $a,b$ 成立，其中倍数指重复求和。选非空 $L\subset B$ 使 $K'=|L+T|/|L|$ 最小。对任意有限集 $C$，依次加入各个 $L+c$，设新贡献为 $L_c+c$。在 $L+T+c$ 中，$(L\setminus L_c)+T+c$ 已被覆盖，故新贡献至多 $K'|L_c|$。求和得 $|L+T+C|\le K'|L+C|$，迭代后再用差集不等式即可。
+
+
+\paragraph{小和集的熵增量。}
+令 $X,Y$ 独立均匀取自 $B$，从低到高给数字编号 $0,\ldots,k-1$，记 $f_i=\HH(X_i\mid X_{<i})$。由投影及纤维界，$X\bmod p^j$ 的最大原子至多 $p^{-hj+o(M)}$，支撑至多 $p^{hj+o(M)}$。故
+\begin{equation}\label{eq:qregular}
+ \sum_{i<j} f_i=hj+o(M)\qquad(0\le j\le k).
+\end{equation}
+将数字分成长度一或二的不交块。对每块，给定两个输入各自在此块之前的低位，块和计算中的进位只是一个平移。记 $\mu,\nu$ 为两个输入在给定低位后的块分布，它们是独立同分布的随机概率向量。对长为 $l$ 的块，在 $\mathbb Z/p^l\mathbb Z$ 上记
+\[
+ \Delta=\E\!\left[\HH(\mu*\nu)-\frac{\HH(\mu)+\HH(\nu)}2\right]\ge0 .
+\]
+给定两个输入的低位也确定了输出的低位，所以由链式法则，对每种分割有 $\sum\Delta\le\HH(X+Y)-\HH(X)=o(M)$，末式用到 \eqref{eq:qsmall}。
+
+对单数字块，置 $f=\E\HH(\mu)$。我们证明有仅依赖 $p$ 的常数 $c_p>0$ 使
+\begin{equation}\label{eq:qlingain}
+ \Delta\ge c_p\min(f,1-f).
+\end{equation}
+先处理两个端点。若 $f\to0$ 且 $\Delta=o(f)$，由 $\E|\HH(\mu)-\HH(\nu)|\le 2\Delta$ 得 $\E|\HH(\mu)-f|=o(f)$。故以概率趋于一，$\HH(\mu),\HH(\nu)$ 均为 $(1+o(1))f$。固定这样的两分布，分别将最大原子平移至 $0$。独立抽取的数字 $U,V$ 各自非零的概率是 $O_p(f/\log(1/f))$，因为错误率 $q$ 满足二元熵 $\HH_{\rm b}(q)\le \HH(\mu)$ 或 $\HH_{\rm b}(q)\le \HH(\nu)$，且 $q\le 1-1/p$。若 $U+V\ne0$，给定和至多再支付一位，若和为零则只需判别两者是否均非零，再在均非零时支付一位。故令 $w=\pr(U+V=0,\ U\ne0)$，则
+\[
+ \HH(U,V\mid U+V)\le\pr(U+V\ne0)+\HH_{\rm b}(w)+w=o(f),
+\]
+这里 $w=O_p(f^2/\log^2(1/f))$。于是这些典型对上 $\HH(\mu*\nu)\ge (2-o(1))f$，与 $\Delta=o(f)$ 矛盾。
+
+若 $f\to1$，记均匀分布为 $u$。由均匀点处的二阶展开及单纯形紧性，
+$1-\HH(\mu)\asymp_p\|\mu-u\|_2^2$。从
+$\mu*\nu-u=(\mu-u)*(\nu-u)$ 及独立性得
+$1-\E\HH(\mu*\nu)\ll_p(1-f)^2$，故此端也成立。
+
+最后说明紧性论证。取有限概率单纯形上概率测度的弱极限，$\Delta$ 和各位条件熵的均值均连续。若极限 $\Delta=0$，熵的严格凹性要求几乎每一对 $\mu,\nu$ 中的 $\mu$ 都被 $\nu$ 支撑的差平移后保持不变，反之亦然。因此两者各自在同一子群的陪集上均匀，由独立性该子群固定。单数字情形只有 $f=0,1$ 两种可能，得到 \eqref{eq:qlingain}。二位情形的两个逐位条件熵均值只能是 $(0,0),(0,1),(1,1)$。特别是两位分别满足 $f_i\ge 3/4,\ f_{i+1}\le1/4$ 时，此块 $\Delta$ 有只依赖 $p$ 的正下界。
+
+令 $e_i=\ind_{\{f_i>1/2\}}$。分别用单数字分割和两种奇偶起点的二位分割，得到
+\begin{equation}\label{eq:qbinary}
+ \sum_{i<k}|e_i-f_i|=o(M),\qquad
+ \#\{0\le i<k-1:e_i\ne e_{i+1}\}=o(M).
+\end{equation}
+这里 $1$ 变 $0$ 的次数由二位块估计和第一式控制，$0$ 变 $1$ 至多多一次。
+
+\paragraph{众多位移。}
+对不同的 $r,s\in\mathcal R$ 置 $q=(r-s)/r_0$，$t=\vp(q)<\sigma k$。在 $X+qY$ 第 $i\ge t$ 位给定 $X_{<i},Y_{<i-t}$，此位是两独立数字分别乘以单位后相加再平移。因此其条件熵均值至少为 $\max(f_i,f_{i-t})$。对 $i<t$ 仅有 $X_i$。再由 \eqref{eq:qsmall} 得 $\sum_{t\le i<k}(f_{i-t}-f_i)_+=o(M)$。结合 \eqref{eq:qregular}、\eqref{eq:qbinary} 可知
+\begin{equation}\label{eq:qperiod}
+ \sum_{0\le i<k-t}|e_i-e_{i+t}|=o(M).
+\end{equation}
+记所有这样的 $t$ 构成 $\mathcal T$。从低位向高位读取 $\mathcal R$ 的数字树，只能在 $\mathcal T$ 所列的层次分支。因此 $|\mathcal T|\ge\log_p|\mathcal R|\ge c_0 H-o(M)$。
+
+
+\paragraph{把近似周期扩展为区间。}
+将 $e_i$ 延拓为实线上的阶梯函数 $e$，在 $[i,i+1)$ 上为 $e_i$，在 $[0,k)$ 外为零。则
+\begin{equation}\label{eq:qinterval}
+ \int_J e=h|J|+o(M)\qquad\big(J\subset[0,k)\text{ 为任意区间}\big).
+\end{equation}
+置 $a=(1-\sigma)/20$。可从长度 $ak$ 的一个区间中选取 $\mathcal T_0\subset\mathcal T$，使 $|\mathcal T_0|\ge c_1H$，其中 $c_1>0$ 只依赖 $c_0,\sigma$。令 $\mathcal D=\mathcal T_0-\min\mathcal T_0$，$L=\max\mathcal D\le ak$。由 \eqref{eq:qperiod}，对 $d=t-\min\mathcal T_0\in\mathcal D$，先比较 $e(x)$ 和 $e(x+t)$，再比较 $e(x+t)$ 和 $e(x+d)$，得
+\[
+ \int_0^{20ak}|e(x)-e(x+y)|\,dx=o(M)
+ \qquad(y\in U=\mathcal D+[0,1]).
+\]
+从 $d$ 到 $d+[0,1]$ 的延拓用到跃点总数为 $o(M)$。
+
+固定 $I=[5ak,10ak]$。以下对任一固定正整数 $m_0$ 构造实数位移集 $V$，其每个 $y$ 都满足
+\begin{equation}\label{eq:qmoved}
+ \int_I |e(x)-e(x+y)|\,dx=o(M).
+\end{equation}
+若 $m_0(L+1)\le ak$，取 $V=m_0 U$ 即 $m_0$ 重和集。逐次相加时中间位移均在 $[0,ak]$ 内，故 \eqref{eq:qmoved} 成立。其长度 $|V|\ge m_0|U|\ge m_0 c_1H$，因为实线上两个非空紧集之和的长度至少是两者长度之和，分别平移到两端即可。
+
+若 $m_0(L+1)>ak$，在周长 $L$ 的圆上取 $U\cap[0,L]$ 的 $m_0$ 重和集，再取其在 $[0,L)$ 内的代表为 $V$。每次累加后若需减 $L$，可用 $L\in\mathcal D$ 再作一次比较。全部中间位移不超过 $2L$，因而 \eqref{eq:qmoved} 仍成立。此时
+\[
+ |V|\ge\min\{L,\ m_0(|\mathcal D|-1)\}.
+\]
+这里圆上有限个区间的和集不等式可用素数阶等距网格证明。令网格点数 $q$ 为素数趋于无穷，将各输入限制到网格，使用 $|\mathcal A+\mathcal B|\ge\min(q,|\mathcal A|+|\mathcal B|-1)$，最后乘 $L/q$ 取极限。此有限不等式在两集大小之和超过 $q$ 时由平移求交即得，否则若和集能装进大小 $l=|\mathcal A|+|\mathcal B|-2$ 的集合 $C$，则 $\prod_{c\in C}(x+y-c)$ 在 $\mathcal A\times\mathcal B$ 上为零。其 $x^{|\mathcal A|-1}y^{|\mathcal B|-1}$ 项系数应由两次拉格朗日插值给出零值，却等于非零的 $\binom{l}{|\mathcal A|-1}$。插值时也可先按两个集合的消去多项式取余，最高总次数的目标系数不变。
+
+取子列使 $h$ 有极限。若 $h\to0$，则 $H=o(k)$，第二种构造中 $L>ak/m_0-1\gg k$，故两种情形均有 $|V|\ge m_0c_1H/2$。对每个 $y\in V$，由 \eqref{eq:qinterval}、\eqref{eq:qmoved} 得
+\[
+ \int_I e(x)e(x+y)\,dx\ge 5aH-o(M).
+\]
+然而对此式左边在整条实线上关于 $y$ 积分至多为 $(H+o(M))^2$。取固定 $m_0$ 足够大即矛盾。
+
+若 $h$ 的极限为正，则 $L\ge|\mathcal D|-1\gg k$。取足够大的固定 $m_0$，第二种构造给出 $V$ 在 $[0,L)$ 中满测度。对 $x\in I$ 且 $e(x)=1$，由 \eqref{eq:qinterval} 知
+$\int_0^L |e(x)-e(x+y)|\,dy=(1-h)L+o(M)$。这样的 $x$ 占 $5aH+o(M)$ 的长度。因此 \eqref{eq:qmoved} 左边在 $0\le y<L$ 上的平均值至少为
+$5ah(1-h)k-o(M)\gg M$，矛盾。这也覆盖了 $h\to1$ 的情形。
+\end{proof}
+

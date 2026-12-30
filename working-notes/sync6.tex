@@ -1,0 +1,45 @@
+\begin{lem}[同时比较多个尺度]\label{lem:sim}
+设 $\mathcal T$ 为一列公比约为 $2$ 的整数长度，具体允许 $\lfloor c2^j\rfloor$ 再向下取至 $16$ 的倍数，均在 $[N^{1/5},N^{3/5}]$ 内。除原始联合概率 $O_p(N^{-10})$ 外，对其中所有内部且 $\mu(W_k)>D^9$ 的长度，
+\begin{equation}\label{eq:sim}
+ I(Z_k W_k)\le 2I(W_k)-\mu(W_k)+b(k)+O_p(D^3).
+\end{equation}
+对同一实现，任给 $0<\tau<1/2$，这些长度中 $b(k)>\tau k$ 的项数为 $O_p(1+\log(1/\tau))$。
+\end{lem}
+\begin{proof}
+把每个 $k$ 的 $\lfloor I(W_k)\rfloor,\lfloor\sg(W_k\mid P)\rfloor$ 同时作为标记 $C$。其可能数为 $p^{O_p(D^2)}$。除概率 $O_p(N^{-20})$ 外，$\pr(C\mid P)\ge p^{-D^3}$。给定 $(P,C)$ 后独立重抽一次，所得完整后缀 $V$ 在全部长度上共用。若 $k$ 满足所列条件，给定 $(P,C)$ 后每个 $k$ 位原子概率至多 $p^{-\mu(W_k)+1+D^3}$，故 $V_k=W_k$ 的例外可忽略。
+
+固定 $n=\lfloor I(W_k)\rfloor$、$m=\lfloor\mu(W_k)\rfloor$ 和 $b'=b(k)$。由引理 \ref{lem:recover}，$(Z_k,W_k,V_k)$ 共至多 $O_p(1)p^{2n+2+b'}$ 种。对每个取值，先固定 $Z_k,W_k$，再对 $P,C$ 取条件期望，可知在标记质量足够大的事件上，三元组概率至多
+$p^{-I(Z_k W_k)}p^{-m+D^3}$。因此违反 \eqref{eq:sim} 且误差取 $4D^3$ 的事件概率小于 $O_p(p^{-2D^3})$ 乘一固定多项式。对各组取并即可。对同一重抽，除 $O_p(1)$ 个尺度外，$b(k)$ 必等于某个固定导数赋值 $b_j<k$，每个这样的数只在 $b_j<k<b_j/\tau$ 内可能违例。最后对原样本保留存在一次好重抽的情形即得结论。
+\end{proof}
+
+\section{按条件信息量选择位置}\label{sec:palm}
+以下证明 \eqref{eq:main} 的第一式。如果失败，可取一列反例满足
+\begin{equation}\label{eq:contra}
+ D\to\infty,\qquad L+\mathcal R=o(D).
+\end{equation}
+故 $\delta=N^{-o(1)}$，$U=N^{-o(1)}$，$\log(1/U)=O(L+\log D)=o(D)$。在星号分布下，离任一端点少于 $O(N^{3/5})$ 的概率为 $O(N^{-2/5}/\delta)$，因为 $\E\alpha_i\le1$。原始联合概率 $O(N^{-10})$ 的例外乘以至多 $N/\delta$ 仍可忽略。并且 $\pr\{\alpha_x>1+t\}\le p^{-t}$，故除星号概率趋零的例外，转换密度至多为 $D^2/\delta$。
+
+\paragraph{长度抽样的约定。}
+写 $T$ 为按 $dt/t$ 归一化抽取的实数，$N^{1/4}\le T\le N^{1/2}$，用
+$k=16\lfloor T/16\rfloor$。以下结论对把两端乘任意固定正常数也成立。分段写作 $T=s2^j$，$1\le s<2$。固定 $s$ 时，除至多两个端项，$j$ 均匀分布在长度 $\asymp D$ 的整数区间。凡对长 $k$ 失败概率为 $o(1)$ 的结论，也可用在把 $k$ 乘以固定常数再取整的长度上，前提是目标长度仍为允许的倍数，且原结论覆盖相应的固定扩大区间。理由是单项权重为 $O(1/(kD))$，取整后的重数有固定上界。可将 $16$ 换成任意固定的二次幂。用引理 \ref{lem:sim} 时总是先固定 $s$，每个 $s$ 的标记独立设计。
+
+\paragraph{可同时使用的信息量不等式。}
+除原始概率 $O_p(N^{-10})$ 外，所有循环块及其二段分割均有
+\begin{equation}\label{eq:sub}
+ I(B)\le |B|+D^2,\quad I(B)\ge\sg(B\mid P_B)-D^2,\quad
+ I(B_1B_2)\le I(B_1)+I(B_2)+D^2.
+\end{equation}
+这里 $P_B$ 是起点和其前全部数字。第一式是支撑尾界，第二式用边际概率除以条件概率的期望至多为 $1$，第三式用两边际概率之积除以联合概率的期望至多为 $1$。再对位置、长度、分割取并。包含关系给出 $I$ 的逐点单调性，因为循环起点均匀。
+
+\begin{lem}[附近的质量和信息缺口]\label{lem:mass}
+在 \eqref{eq:contra} 下，按星号分布抽取 $(X,x)$，独立抽 $k$。取任意固定 $M>1$，以下结论的收敛均按概率理解。记
+\[
+ d(B)=1+U-I(B)/|B|,\qquad B_x=(x-k,x].
+\]
+在 $[x-Mk,x+Mk]$ 内的一切子区间 $B$ 上同时有
+\begin{align}
+ &\mu(B)=\big(|B|/k+o(1)\big)\mu(B_x),\qquad \mu(B_x)\ge k\delta/(10D)\ \text{以趋一概率成立},\label{eq:mass}\\
+ &|B|+U|B|-I(B)=\big(|B|/k+o(1)\big)k\,d(B_x).\label{eq:deficit}
+\end{align}
+若星号样本的某一位置性质以趋一概率成立，则任意固定相对长度 $\rho>0$ 的每一个长 $\rho k$ 的子区间中，以趋一概率同时可找到满足该性质的位置。性质可依赖抽取的 $T$、$k$ 和原串。
+\end{lem}

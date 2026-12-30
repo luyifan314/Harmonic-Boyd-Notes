@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,hyperref,booktabs}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{112D41}
+\definecolor{sea}{HTML}{046A70}
+\definecolor{mut}{HTML}{456376}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={调和数等值集的平方间距与一致计数界}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{mut}调和数等值集的平方间距与一致计数界}
+\fancyhead[R]{\sffamily\small\color{sea}研究笔记 \quad 2026.12.30}
+\fancyfoot[R]{\small\color{mut}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\linespread{1.13}
+\setlength{\parindent}{1.8em}\setlength{\parskip}{.25em plus .05em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[2]{\par\noindent{\sffamily\bfseries\LARGE\color{ink}#1\quad #2}\par\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ii}{\imath}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vp}{v_p}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\linkrepo}{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{sea}数论研究笔记\qquad 2026 年 12 月 30 日\qquad 供独立核查}\par
+\vspace{.9em}
+{\sffamily\bfseries\fontsize{22}{30}\selectfont\color{ink}\noindent 调和数等值集的平方间距与一致计数界\par}
+\medskip\noindent{\color{sea}\rule{\linewidth}{1pt}}
+\par\medskip
+令 $H_n=\sum_{i=1}^n 1/i$，$H_0=0$，用 $\vp$ 表示有理数的 $p$ 进赋值，$\vp(0)=+\infty$。写
+\[
+ J_p(X)=\#\{1\le n\le X:\vp(H_n)\ge1\}.
+\]
+以下 $\log$ 均为自然对数，$p$ 总是素数。设 $N\ge2$，$M$ 为非负整数，设非空集合 $\SSS$ 满足
+\begin{equation}
+ \SSS\subset[Mp^N,(M+1)p^N)\cap\mathbb Z,\qquad
+ \vp(H_n-H_{n'})\ge1\quad(n,n'\in\SSS).
+ \tag{1}\label{block}
+\end{equation}
+记 $\delta=N^{-1}\log_p|\SSS|$，以 $\Delta_p(N)$ 表示所有 $M,\SSS$ 的 $\delta$ 的上确界。
+\topic{定理一\quad 变素数}
+有绝对常数 $C$，使得 $\delta>0$ 时
+\begin{equation}
+ \log N\le(1-\delta/16)\log p+C\delta^{-3}.
+ \tag{2}\label{main}
+\end{equation}
+因此，当 $X\to\infty$ 时，
+\begin{equation}
+ \boxed{\displaystyle\sup_{p\le\log X}\big(1+J_p(X)\big)
+ \ \le\ \exp\!\left(O\!\left(\frac{\log X}{(\log\log X)^{1/4}}\right)\right).}
+ \tag{3}\label{uniform}
+\end{equation}
+对任意趋于零的非负函数 $\eta(X)$，将范围扩至 $p\le(\log X)^{1+\eta(X)}$，仍有一致的 $X^{o(1)}$ 界。第 8 节给出 $p\le(\log X)^\alpha$、$\alpha>1$ 时的更精细估计。
+\topic{定理二\quad 固定素数及参数依赖}
+一致地有
+\begin{align}
+ \Delta_p(N)\log N&\le\tfrac12\log p+O(1),\tag{4}\label{half}\\
+ \limsup_{N\to\infty}\Delta_p(N)\log N&\ll\sqrt{1+\log p}.\tag{5}\label{sqrt}
+\end{align}
+两式的隐常数均为绝对常数。式 \eqref{sqrt} 先固定 $p$ 再取上极限。固定 $p$ 时仍是 $\log(1+J_p(X))\ll_p\log X/\log\log X$ 这一量级。
+\topic{来源与边界}
+本文从 luyifan314 的 \href{\linkrepo/boyd.tex}{\texttt{boyd.tex} 第 03 稿} 出发。差函数、导数恢复、随机切口与熵比较来自该稿。这里重述所需论证，以便独立检查。主要改动是连续逆幂和的平方间距、完整区间的提升、单边信息量的使用及对大损失尺度的处理。原稿给出 $p\le\sqrt{\log X}$ 时的次幂界，$p\le\log X$ 时给出 $0.294895313+o(1)$ 的幂指数。本文不证明 $\JJ_p=\{n\ge1:\vp(H_n)\ge1\}$ 有限，也不作首创性声明。
+\newpage
+\head{1}{连续逆幂和的平方间距}
+在 $\FF_p$ 中记 $S_j(a)=\sum_{i=1}^a i^{-j}$，其中 $0\le a<p$。本节取 $1\le R\le p-2$，置 $m=\lfloor R/2\rfloor$，$B_R=(m+1)(R-m)=\lfloor(R+1)^2/4\rfloor$。
+\topic{引理 1}
+若 $\mathcal D\subseteq\{0,\ldots,p-1\}$ 上的 $S_j$ 对 $1\le j\le R$ 都是常数，则每个 $1\le h<p-1$ 都满足
+\begin{equation}
+ B_R\cdot\#\{a:a,a+h\in\mathcal D\}\le h-1.
+ \tag{6}\label{gap}
+\end{equation}
+特别地，除端点对 $\{0,p-1\}$ 外，每对数字相距至少 $B_R+1$，且
+\begin{equation}
+ |\mathcal D|\ll 1+\min\{p/R^2,\ (p/R)^{2/3}\}.
+ \tag{7}\label{alphabet}
+\end{equation}
+\topic{证明}
+记 $P_h(T)=\prod_{i=1}^h(T+i)$。若 $a,a+h\in\mathcal D$，由逆幂和消失及 Newton 恒等式，
+\[
+ P_h(a+Z)\equiv P_h(a)\pmod {Z^{R+1}}.
+\]
+这里 $P_h(a)\ne0$，且前 $R$ 个正整数在 $\FF_p$ 中可逆。若 $h\le R$，比较首项即矛盾。整个 $\FF_p^\times$ 的前 $R$ 个逆幂和也为零，所以非空补集同样有至少 $R+1$ 个元素，从而 $h+m<p$。
+
+对每个 $0\le t\le m$，$P_{h+m}(T)$ 中含有因子 $P_h(T+t)$，余因子的次数为 $m$。因此在 $T=a-t$ 展开，$m+1$ 至 $R$ 次项全为零。于是
+\[
+ P_{h+m}^{(m+1)}(T)\quad\text{在每个 }a-t\text{ 处至少有 }R-m\text{ 重零点。}
+\]
+这是通常导数。因 $h+m<p$，该导数非零且次数恰为 $h-1$。不同 $a$ 间相距大于 $R$，并且所有 $a-t$ 在长度小于 $p$ 的整数区间内，故这些零点互不重叠，得到 \eqref{gap}。
+
+相邻间距直接给出第一种基数界，若只有端点对则直接取常数。给定 $1\le H<p-1$，对 $h\le H$ 求和，长度大于 $H$ 的相邻间距至多有 $p/H$ 个。故
+\[
+ |\mathcal D|\ll 1+H^2/R^2+p/H.
+\]
+取 $H$ 为 $(pR^2)^{1/3}$ 的整数部分，若超过 $p-2$ 则截至 $p-2$，得到 \eqref{alphabet}。\hfill$\square$
+
+\topic{引理 2\quad 缺少一次矩}
+若区间 $(a,a+h]\subseteq[1,p-1]$（只取整数）上第 $2$ 至 $R$ 个逆幂和为零，且 $m+1\le h+m<p$，则 $B_R\le h+m$。
+\par 记 $g=S_1(a+h)-S_1(a)$。由对数导数或 Newton 恒等式，
+$P_h(a+Z)\equiv P_h(a)\sum_{j=0}^R(gZ)^j/j!\pmod {Z^{R+1}}$。
+对 $P_{h+m}$ 施以 $(\partial_T-g)^{m+1}$，在上述 $m+1$ 个中心的每一个仍至少消去 $R-m$ 阶，因为在该局部展开中算子逐次对余因子求导。若 $g\ne0$，所得多项式最高项系数为 $(-g)^{m+1}$，若 $g=0$ 则同引理 1。比较次数即得结论。\hfill$\square$
+
+\newpage
+\head{2}{差函数与前缀恢复}
+取两个具有共同整数前缀 $m_0$ 的下标，其剩余部分为长 $d$ 的 $p$ 进制数字串。记各自前 $j$ 位数值为 $u_j,v_j$，从高位读，首个不同位置为 $\lambda$。仅考虑两个下标不同的情形。定义
+\[
+ D_k(T)=\sum_{j=1}^{k}p^{j-1}
+ \sum_{\substack{v_j<i\le u_j\\p\nmid i}}(i+p^j T)^{-1},\qquad k\le d,
+\]
+反向区间按负号求和。逐次分出 $p$ 的倍数，得
+\[
+ D_k(m_0)=p^{k-1}(H_{p^km_0+u_k}-H_{p^km_0+v_k}).
+\]
+故 $\vp(D_d(m_0))\ge d$。写 $f^{[t]}(T)=[Z^t]f(T+Z)$。几何展开直接给出，对整数 $z$ 有
+\begin{align*}
+ \vp((D_d-D_k)^{[t]}(z))&\ge(t+1)(k+1)-1,\\
+ p^{1-(t+1)\lambda}D_k^{[t]}(z)&\equiv(-1)^t(S_{t+1}(r)-S_{t+1}(s))\pmod p \quad(k\ge\lambda),
+\end{align*}
+这里 $r,s$ 是首对不同数字。取 $t=p-2$，右边非零。特别地，$p=2$ 时与零阶条件矛盾，故每个等值集至多含一点。以下取 $p\ge3$。
+
+令 $b_j=\vp(D_d^{[j]}(m_0))$（$j\ge1$），另置 $b_0=\infty$。其中 $b_{p-2}=(p-1)\lambda-1$，各正阶 $b_j$ 有限，因为有理和的非零项同号。对 $y\ge\lambda$ 置
+\begin{equation}
+ A(y)=\max\left(0,\max_{1\le j\le p-2}\min\{y,b_{j-1}-b_j,jy-b_j\}\right),
+ \qquad \rho(y)=y-A(y).
+ \tag{8}\label{rec}
+\end{equation}
+$A$ 单调不减，整数点取整数值。
+\topic{引理 3\quad 恢复}
+给定 $u_k,v_k$ 及整数 $0\le a\le A(k)$，$m_0\bmod p^a$ 至多有 $p^2$ 种可能。候选类不需知道其余数字或 $b_j$。
+
+\topic{证明}
+对非零多项式 $f$ 除去系数公共的 $p$ 幂，若模 $p$ 次数为 $r_0$，则
+$\vp(f(z))\ge\vp(f'(z))+a$ 且 $f'(z)\ne0$ 的解模 $p^a$ 至多占 $r_0$ 类。事实上，$a=1$ 时数根。若 $c$ 是重数 $e$ 的根，$f(c+pT)$ 归一化后次数至多 $e$，代换把导数条件中的 $a$ 降低一，归纳即可。分母模 $p$ 是非零常数的有理函数可先清分母，在解处乘积法则保证导数赋值不变。
+
+$a\ge1$ 时按 \eqref{rec} 取见证 $j$，有 $b_j+a\le jk$，$b_{j-1}\ge b_j+a$。取 $f=D_k^{[j-1]}$，截断界及 $f'=jD_k^{[j]}$ 给出上述条件，$j=1$ 时用真实零阶赋值 $\ge d$。在零点展开，$T^h$ 系数赋值至少为 $(h+j)\lambda-1$，在 $h=p-1-j$ 时取等，因二项式系数 $\binom{p-2}{j-1}$ 为单位。更高次赋值严格更大，故清分母并归一化后次数至多 $p-1-j$。对 $j$ 求和即得，$a=0$ 平凡。\hfill$\square$
+\newpage
+\head{3}{把退化阶数从 $p$ 降至 $O(\sqrt p)$}
+当 $p\ge5$ 且 $y\ge4\lambda$，置
+\[
+ q(y)=\min\{2\le j\le p-2:b_j\le(j-1)y\}.
+\]
+由 $b_{p-2}$ 的精确值，集合非空。$q$ 单调不增。
+\topic{引理 4}
+若 $b_1>y$，则 $q(y)\le C\sqrt p$，其中 $C$ 为绝对常数。
+\topic{证明}
+写 $q=q(y)$。第 2 节的首个不同数字公式给出 $S_j(r)=S_j(s)$，$1\le j\le q$。一次矩来自零阶条件，二次矩来自 $b_1>y$，更高次由 $b_{j-1}>(j-2)y$ 和 $4(j-2)\ge j$ 得出。若 $\{r,s\}\ne\{0,p-1\}$，引理 1 已足够。
+
+若为端点对，令 $U_j=\sum_{i=1}^{p-1} i^{-j}$，此处在有理数中求和。对 $2\le j\le q$，首个不同层对 $D_d^{[j-1]}(m_0)$ 的贡献除去符号及 $p^{j\lambda-1}$ 后为
+$\sum_{i=1}^{p-1}(i+pz)^{-j}$，其中 $z$ 为整数。后续层至少多含 $p^j$。由上述严格不等式，除去公共因子后的总和模 $p^2$ 为零。取 $2\le j\le q-1$，此时 $U_{j+1}\equiv0\pmod p$，展开即得 $U_j\equiv0\pmod {p^2}$。
+
+以最小正剩余表示 $2i\bmod p$，利用倍增置换，
+\[
+ 2(2^j-1)U_j\equiv pj\sum_{p/2<i<p}i^{-j-1}\pmod {p^2}.
+\]
+所以后半区间在第 $3$ 至 $q$ 次上的逆幂和模 $p$ 全为零。由反射对称，二次和也为零。引理 2 给出 $B_q\le(p-1)/2+\lfloor q/2\rfloor<p$。\hfill$\square$
+
+\topic{对数尺度的长度}
+记 $\mu(E)=\int_Edy/y$。设 $0<c\le1$，$b_1>y\ge4\lambda$，$A(y)<cy$。取 $j=q$ 可知 $b_{q-1}<b_q+cy$。若 $q\ge4$ 则
+\begin{equation}
+ b_q/(q-1)\le y<b_q/(q-2-c).
+ \tag{9}\label{width}
+\end{equation}
+若 $q=2,3$，则分别有 $y<b_1<2y$、$y<b_2<3y$。若 $b_1\le y$，则 $\rho(y)\le b_1$。因此，当 $0<c<1$，在 $y\ge4\lambda$ 的某段上若 $b_1>y$ 时总有 $q\le Q$，则该段上
+\begin{equation}
+ \mu\{A(y)<cy\}\le (1+c)\log Q+\log(1/(1-c))+O(1),\quad Q\ge2.
+ \tag{10}\label{widthsum}
+\end{equation}
+这里用 $\log((q-1)/(q-2-c))=(1+c)/q+O(q^{-2})$。$p=3$ 时 $b_1=2\lambda-1$，仅需 $\rho(y)\le b_1$。这个情形下不使用 $q$。
+
+\newpage
+\head{4}{随机切口与单边信息量}
+从 $\SSS$ 去掉 $M$ 后均匀抽一条 $N$ 位串 $X$。另取独立均匀切口 $I\in\{0,\ldots,N-1\}$。给定 $P=(I,X_1,\ldots,X_I)$，在同一前缀下独立重抽 $Y$。二者第一次在切口后分歧的位置为 $\lambda$，相同则置 $\lambda=\infty$。对所有长度使用这同一对串。
+
+循环读取切口后 $k$ 位得 $W=W_k(X)$ 和 $V=W_k(Y)$，切口前 $X$ 的 $k$ 位为 $Z=Z_k$。以下 $k\le N/2$。在
+\[
+ E_k=\{k\le I\le N-k,\ \lambda\le k\}
+\]
+上，$Z$ 也是 $Y$ 的过去块，且它是第 2 节中 $m_0$ 的最后 $k$ 位。定义信息量 $\ii(U)=-\log_p\PP(U=u)|_{u=U}$，条件版本同理。置
+\[
+ h_k=\E\ii(W),\quad U_W=\ii(W)/k,\quad U_Z=\ii(Z)/k,\quad
+ x_k=\ii(W\mid P)/k.
+\]
+循环均匀性给出 $W,V,Z$ 同分布。定义 $Z'$ 为 $Y$ 的过去块，令
+$L_k=\ii(Z')-\ii(Z'\mid V)$。则 $\E L_k=2h_k-h_{2k}$，而 $\E p^{-L_k}\le1$，故 $\E(L_k)_+\le2h_k-h_{2k}+C$。下文 $C$ 是允许变化的绝对常数。这里及以后使用两条简单界：
+\[
+ \E Q\le B,\ Q\ge0,\ B\ge1\ \Longrightarrow\ 
+ \E\log_p^+Q\le\log_p B+C,\qquad
+ \PP(\ii(U)>s+t)\le p^{-t}\ \ (|\operatorname{supp}U|\le p^s).
+\]
+前者由 $\log^+u\le u/\ee$ 得到，后者按取值求和，也适用于固定条件下。
+
+\topic{引理 5}
+在 $E_k$ 上，有
+\begin{equation}
+ x_k\le U_W-U_Z+\rho(k)/k+R_k,\quad R_k\ge0,\qquad
+ \sum_{k\le N/2}\frac{\E R_k}k\ll1.
+ \tag{11}\label{info}
+\end{equation}
+\topic{证明}
+写 $f_w=\PP(W=w)$，$q_w=\PP(W=w\mid P)$，$g(z\mid v)=\PP(Z'=z\mid V=v)$。在 $E_k$ 上取 $a=A(k)$，置
+$Q=f_Wp^{-(k-a)}/(q_Wg(Z\mid V))$，在其外置零。固定 $a,w,v$ 时，引理 3 允许的 $Z$ 至多有 $p^2p^{k-a}$ 种。先给定 $P,Y$，对 $w$ 求和约去 $q_w$，再对 $(Z',V)$ 求和约去 $g$。把随机选择的 $a$ 放宽为所有 $a$ 之和，得 $\E Q\le(k+1)p^2$。于是可取 $R_k=((L_k)_++\log_p^+Q)/k$。
+
+最后，$s_k=h_k/k$ 随 $k$ 递减，因为循环平稳性及条件熵单调性使 $h_{k+1}-h_k$ 递减。故 $\sum_{k\le N/2}(2h_k-h_{2k})/k^2=2\sum(s_k-s_{2k})/k\le2$，将差展开后每个 $s_j-s_{j+1}$ 的权重至多为 $2$。这就证明了 \eqref{info}。\hfill$\square$
+\newpage
+\head{5}{跨尺度平方和与切口选择}
+\topic{引理 6}
+有绝对常数界
+\begin{equation}
+ \sum_{k\le N/2}\frac1k\E(U_W-U_Z)^2\ll1.
+ \tag{12}\label{energy}
+\end{equation}
+\topic{证明}
+记 $v_k=\E U_W^2$。由支撑尾界，$v_k\ll1$。令 $A_*=(U_W+U_Z)/2$，$T_*=\ii(Z,W)/(2k)$。则 $\E T_*^2=v_{2k}$ 且 $\E p^{2k(T_*-A_*)}\le1$，因为约去联合概率后只剩边际概率之积。因此 $\E(T_*-A_*)_+\ll 1/k$。在 $T_*\le2$ 时，$(T_*^2-A_*^2)_+\le4(T_*-A_*)_+$，其余由支撑尾界贡献 $O(1/k)$。故
+\[
+ \tfrac14\E(U_W-U_Z)^2=v_k-\E A_*^2\le v_k-v_{2k}+O(1/k).
+\]
+加一位时信息量增量是新一位的条件信息量，二阶矩为 $O(1)$，故 $|v_{j+1}-v_j|\ll 1/j$，可由 $L^2$ 三角不等式直接看出。于是对 $2T\le N$，
+$\sum_{k\le T}v_{2k}/k=\sum_{j=1}^{2T}v_j/j+O(1)$，配对 $2k-1,2k$ 即可。求和得到 \eqref{energy}。\hfill$\square$
+
+\topic{引理 7}
+若 $\delta>0$，可以取 $K=\lceil C_0\delta^{-2}\rceil$（$C_0$ 为足够大的绝对常数），$T=\lfloor\delta N/1000\rfloor$。当 $T\ge 8K$ 时，有概率至少 $c_0\delta$ 同时满足
+\begin{equation}
+ T\le I\le N-T,\qquad \lambda\le K,\qquad
+ x_k\ge\delta/4\quad (K\le k\le T).
+ \tag{13}\label{good}
+\end{equation}
+\topic{证明}
+对一条串，令 $a_i$ 为第 $i$ 位给定之前所有位的条件信息量。逐串有 $\sum a_i=\delta N$，且 $\PP(a_i>1+s)\le p^{-s}$。取整数 $\ell=\lceil 16/\delta\rceil$。按每一种模 $\ell$ 的起点，将全串切成不重叠的完整 $\ell$ 位块，丢弃首尾残段。每个完整块的总信息 $A_b$ 是给定块前所有位的条件信息量，故
+$\E(A_b-2\ell)_+\le p^{-\ell}/\log p$。残段各位的期望至多为 $1$。因此
+\[
+ \E\sum_b\big(\min(A_b,2\ell)-\delta\ell/2\big)\ge\delta N/4 .
+\]
+对固定串，从左向右形成括号内各项的部分和 $S_j$，含 $S_0=0$。若共 $m$ 块，令 $B_j=\min_{j\le i\le m}S_i$，则 $B_m-B_0\ge S_m$。每次 $B_j<B_{j+1}$ 的增加不超过 $2\ell$，且从这个切口起，任何非空的完整块前缀均有平均每位信息至少 $\delta/2$。所以每种起点的合格切口期望数至少为 $\delta N/(8\ell)$。遍历所有起点不重复，截去长度不足 $\ell$ 的末段后，任意长 $k\ge2\ell$ 的真实前缀平均信息至少为 $\delta/4$。
+去掉两侧各 $T$ 个位置，仍有足够的概率。给定这样的 $P,X$，$Y$ 与 $X$ 前 $K$ 位一致的概率至多 $p^{-\delta K/4}$，从而得到 \eqref{good}。\hfill$\square$
+
+\newpage
+\head{6}{临界范围的定量上界}
+\topic{定理一的证明}
+设 $T\ge8K$，否则 $\log N=O(1+\log(1/\delta))$，结论直接成立。在 $[4K,T]$ 上令 $k=\lceil y\rceil$。由 \eqref{info}、\eqref{energy}，在全概率空间中，满足下列任一条件的尺度的期望对数长度为 $O(\delta^{-2})$：
+\[
+ |U_W-U_Z|>\delta/16,\qquad R_k>\delta/16.
+\]
+这是因为 $\int_{k-1}^kdy/y\le2/k$，两项可分别用二阶与一阶矩估计。由引理 7 可固定同一组 $X,Y,I$，使 \eqref{good} 成立，且例外尺度总对数长度为 $O(\delta^{-3})$。
+
+在其余尺度上必有 $E_k$，由 \eqref{info} 得 $\rho(k)\ge k\delta/8$。由 $A$ 的单调性，
+\[
+ A(y)\le A(k)\le(1-\delta/8)k<(1-\delta/16)y.
+\]
+最后一步用 $k\le y+1$ 和 $y\ge4K$。同时 $y\ge4\lambda$，故引理 4 与 \eqref{widthsum} 适用，取 $c=1-\delta/16$、$Q=C\sqrt p$。得到
+\[
+ \log(T/(4K))\le (1-\delta/32)\log p+O(\delta^{-3}).
+\]
+为得到 \eqref{main} 中写出的系数，稍收紧上面的取值即可。具体取两个例外门槛都为 $\delta/32$，则 $\rho(k)/k\ge3\delta/16$，可取 $c=1-\delta/8$，使 $(1+c)/2=1-\delta/16$。再把 $T,K$ 换回去即得 \eqref{main}。$p=3$ 仅用 $\rho(y)\le2\lambda$ 即可。\hfill$\square$
+
+\topic{从标准区间转回调和数}
+令 $L=\log\log X$，$N=\lfloor\log X/\log p\rfloor+1$，取 $M=0$，
+$\SSS=\{0\}\cup(\JJ_p\cap[1,X])$。则
+\[
+ \log(1+J_p(X))=\delta N\log p\le\delta(\log X+\log p),\qquad
+ \log N\ge L-\log\log p .
+\]
+若 $p\le\log X$，由 \eqref{main} 立即有
+$\delta L/16\le\log L+C\delta^{-3}$。这推出 $\delta\ll L^{-1/4}$，即 \eqref{uniform}。更一般地，若 $p\le(\log X)^{1+\eta}$，$0\le\eta\le1$，同理可得
+\[
+ \delta\ll\eta+L^{-1/4}.
+\]
+若 $\alpha<1$ 固定，$p\le(\log X)^\alpha$，则 $\delta\ll_\alpha L^{-1/3}$。
+\topic{量词}
+固定 $p$ 后，\eqref{uniform} 已能推出手写题的结论。新增的一致性保证：给定 $\eps>0$，可取仅依赖 $\eps$ 的 $X_0$，使每个 $X\ge X_0$ 与每个 $p\le\log X$ 同时满足 $J_p(X)\le X^\eps$。
+\newpage
+\head{7}{固定素数的常数与大损失尺度}
+\topic{对每一对后缀的估计}
+只对 $\lambda<\infty$ 求和。引理 4 还给出
+\begin{equation}
+ \sum_{k\ge\lambda}\frac{\rho(k)}{k^2}\le\tfrac12\log p+O(1).
+ \tag{14}\label{int}
+\end{equation}
+事实上，先用积分。$[\lambda,4\lambda]$ 的贡献至多为 $\log4$，$y\ge b_1$ 的贡献至多为 $1$，$q=2,3$ 贡献有界。对 $q\ge4$，令 $B=b_{q-1}/(q-2)$，$z=(b_{q-1}-b_q)_+/B$。该阶的范围满足 $b_q/(q-1)\le y<B$。若 $z\ge1$ 则 $\rho(y)=0$；否则 $A(y)\ge zy$ 且 $b_q\ge(q-2-z)B$。该阶对 $\int\rho(y)dy/y^2$ 的贡献至多为
+\[
+ (1-z)\log\frac{q-1}{q-2-z}\le\frac{1-z^2}{q-2-z}\le\frac1{q-3}.
+\]
+求和到 $C\sqrt p$ 即可。对 $k>\lambda$，在 $[k-1,k]$ 用 $\rho(k)\le\rho(y)+1$ 转回求和。$p=3$ 时直接用 $\rho(y)\le2\lambda$。同样，由 \eqref{widthsum} 或 \eqref{width}，当 $0<\eps\le1/2$ 时
+\begin{equation}
+ \sum_{\substack{k\ge\lambda\\\rho(k)>\eps k}}\frac1k\ll1+\log p+\log(1/\eps).
+ \tag{15}\label{mass}
+\end{equation}
+只需先单列 $k<2/\eps$ 与 $k\le4\lambda+1$，余下每个对应区间均有 $\rho(y)>\eps y/2$。
+
+\topic{带事件的平移}
+记 $e_k=\PP(E_k)$。令 $a_{i,k}=\PP(E_k\mid X,I=i)$，$U_{i,k}$ 为 $X$ 上切口 $i$ 后 $k$ 位的边际信息量除以 $k$。循环换元给出
+\[
+ \E\one_{E_k}(U_W-U_Z)=\E_X\frac1N\sum_i U_{i,k}(a_{i,k}-a_{i+k,k}).
+\]
+对 $2k\le i\le N-2k$，$a_{i,k},a_{i+k,k}\le a_{i,2k}$。后者是因为若 $s(j)$ 表示随机串匹配 $X$ 的前 $j$ 位的概率，则
+$1-s(i+2k)/s(i+k)\le1-s(i+2k)/s(i)$。把 $U_{i,k}$ 截到 $1$，尾部期望 $O(1/k)$。边界至多 $4k$ 个位置，故
+\begin{equation}
+ \E\one_{E_k}(U_W-U_Z)\le e_{2k}-e_k+O(k/N+1/k).
+ \tag{16}\label{shift}
+\end{equation}
+对 $1\le K\le k\le T=\lfloor N/6\rfloor$ 除以 $k$ 求和，右端为 $O(1)$。确实 $e_{2k}\le e_{2k+1}+2/N$，配对相邻项即可。
+
+\newpage
+\head{7\kern.1em 续}{用短块上界替换大损失}
+真实切口后 $k$ 位给定全部过去的信息量的期望等于相应 $k$ 项条件熵的和。所有位置的这些条件熵在 $[0,1]$ 内，总和为 $N\delta$。循环求和后去掉两端不足 $2k$ 个切口，损失至多 $2k^2/N$。在内部切口，给定 $P$ 后，$W=V$ 的贡献为 $\sum_wq_w^2\log_p(1/q_w)\le1/(\ee\log p)$。所以
+\begin{equation}
+ \E[\one_{E_k}x_k]\ge\delta-2k/N-C/k.
+ \tag{17}\label{lower}
+\end{equation}
+把 \eqref{info} 在 $E_k$ 上取期望，对 $1\le k\le T$ 除以 $k$ 求和，再用 \eqref{shift}、\eqref{lower} 与逐样本的 \eqref{int}，就得到 \eqref{half}。
+
+\topic{进一步改进}
+令 $K=\lceil\log N\rceil$，先固定 $p$ 并令 $N\to\infty$。内部切口给定 $P$ 后，$W$ 的支撑本身对应一个长 $p^k$ 的等值集。事实上从两条完整串逐次删去末位，关系 \eqref{block} 保持，因为 $H_{pn+r}-H_n/p$ 的分母是 $p$ 的单位。由刚证的 \eqref{half}，可取 $f_p(K)=O((1+\log p)/\log K)$，对 $K\le k\le T$ 有
+\[
+ \E\left[\one_{E_k}(x_k-f_p(K))_+\right]\ll 1/k.
+\]
+定义坏事件 $B_k=E_k\cap\{\rho(k)>\eps k\}$。在 $B_k$ 上用这个短块上界，余下仍用 \eqref{info}。为保留 \eqref{shift} 中完整的 $E_k$，需补回的代价由 \eqref{energy}、\eqref{mass} 及 Cauchy 不等式控制：
+\[
+ \sum_{k=K}^T\frac1k\E[\one_{B_k}|U_W-U_Z|]
+ \ll\big(1+\log p+\log(1/\eps)\big)^{1/2}.
+\]
+坏事件上的 $f_p(K)$ 乘以同一质量界 \eqref{mass}，固定 $p,\eps$ 时是 $o(1)$。好事件上，对每个样本分别求和，用 \eqref{mass} 得到
+\[
+ \sum_{k\ge\lambda}\frac{\min(\rho(k)/k,\eps)}k
+ =\int_0^\eps\sum_{\rho(k)>tk,\ k\ge\lambda}\frac1k\,dt
+ \ll\eps(1+\log p+\log(1/\eps)).
+\]
+综上，$\delta\sum_{k=K}^T1/k$ 至多为这两项上界之和加 $O(1)+o(1)$。取 $\eps=1/(2+\log p)$，注意 $\sum_{k=K}^T1/k\sim\log N$，即得 \eqref{sqrt}。所有估计对 $M,\SSS$ 一致。\hfill$\square$
+
+\topic{差别}
+在变素数问题中，不能把上面的 $f_p(K)$ 直接当作 $o(1)$。这正是第 6 节单独选取一个切口、统一控制全部尺度的原因。
+\newpage
+\head{8}{超过对数范围后的一致幂指数}
+\topic{定理三}
+设 $\alpha>1$ 固定。令 $D_\alpha$ 为下式在 $(0,2/3)$ 内的唯一解：
+\[
+ (2-D_\alpha)\min\{(1-D_\alpha)/2,\ 1-3D_\alpha/2\}=1/\alpha.
+\]
+则
+\begin{equation}
+ \sup_{p\le(\log X)^\alpha}(1+J_p(X))\le X^{D_\alpha+o(1)}.
+ \tag{18}\label{large}
+\end{equation}
+例如 $D_2=(3-\sqrt5)/2$。左端定义函数从 $1$ 严格递减至 $0$，所以解唯一。
+
+\topic{证明}
+若 \eqref{large} 不成立，则可选择一列参数使第 6 节构造的 $\delta$ 满足 $\liminf\delta>D_\alpha$。由 \eqref{half} 可设 $p\to\infty$。取
+\[
+ D_\alpha<d<d'<d''<\min(2/3,\liminf\delta).
+\]
+有正的常数比例的样本满足 $\lambda\le K$、$T\le I\le N-T$，且对 $K\le k\le T$ 有 $x_k\ge d''$。这里 $T=\lfloor cN\rfloor$，$c>0$ 充分小，$K$ 为充分大的固定整数。只需在引理 7 中换用介于 $d''$ 与 $\liminf\delta$ 之间的块平均门槛，选 $\ell$ 足够大使尾损失小于门槛与 $\liminf\delta$ 差值的四分之一，再选 $K$ 使去掉不足 $\ell$ 位后仍有平均 $d''$。
+
+\topic{在最初一个尺度限制全部阶数}
+固定 $P,Y$，置 $y_0=4K$。取任意
+$\gamma\in(\min\{(1-d)/2,1-3d/2\},1)$，$R=\lfloor p^\gamma\rfloor$。考虑对 $Y$ 满足
+\[
+ b_1>y_0,\qquad q(y_0)>R,\qquad\lambda\le K
+\]
+的所有 $X$。若两条这样的 $X$ 在切口后第 $\ell_0\le K$ 位首次不同，将它们分别与 $Y$ 的差函数相减，得到新差函数，其正阶系数赋值仍满足 $b_1>y_0$、$b_j>(j-1)y_0$（$2\le j<R$），零阶至少为 $N-I$。这一步只用赋值下界，没有假定两对的实际系数相同。由引理 4 证明的第一步，两个不同数字的第 $1$ 至 $R$ 次逆幂和相同。
+
+因此，每一层每个共同前缀下至多有 $O(1+\min(p/R^2,(p/R)^{2/3}))$ 种数字。由 $\gamma$ 的选择，这小于 $p^d$（$p$ 充分大时）。前 $K$ 位串至多 $p^{dK}$ 种，且满足 $x_K\ge d''$ 的每种概率至多 $p^{-d''K}$，因为给定 $P,Y$ 后 $X$ 的分布仍是给定 $P$ 的分布。因此可删去这个概率为 $o(1)$ 的事件。
+
+余下样本中，$y\ge y_0$ 且 $b_1>y$ 时均有 $q(y)\le R$。重复第 6 节，以充分小的固定误差门槛和充分大的 $K$，在去掉对数长度 $O_{d,d',d''}(1)$（也允许依赖密度余量）的尺度后，得到 $A(y)<(1-d')y$。由 \eqref{widthsum}，
+\[
+ 1/\alpha\le\liminf\frac{\log N}{\log p}\le
+ \limsup\frac{\log N}{\log p}\le(2-d')\gamma .
+\]
+令 $\gamma$ 下降到其下端点，与 $d>D_\alpha$ 矛盾。\hfill$\square$
+
+\newpage
+\head{9}{核查要点与可复现实验}
+\topic{直接对照}
+原稿的比较对象是定理 A、B、C。这里仅比较这些陈述，不假定其证明已经过同行评议。本文各节使用的数字串和差函数均在前文定义。
+\begin{center}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabular}{lll}
+\toprule
+素数范围 & \href{\linkrepo/boyd.tex}{第 03 稿} & 本笔记\\
+\midrule
+$p\le\sqrt{\log X}$ & $O((\log\log X)^{-1/4})$ & $O((\log\log X)^{-1/3})$\\
+$p\le\log X$ & $0.294895313+o(1)$ & $O((\log\log X)^{-1/4})$\\
+$p\le(\log X)^2$ & 隐式函数 $D(2)$ & $(3-\sqrt5)/2+o(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中比较的是 $\log(1+J_p(X))/\log X$ 的一致上界。表内浮点数为原稿给出的向上舍入。本文定理三也可写为
+\[
+ D_\alpha=\begin{cases}
+ (3-\sqrt{1+8/\alpha})/2,&1<\alpha\le8/3,\\
+ (4-\sqrt{4+6/\alpha})/3,&\alpha\ge8/3 .
+ \end{cases}
+\]
+
+\topic{程序核查的范围}
+随附的 \texttt{gap\_test.py} 只需 Python 3.8 或更新版本的标准库。在保存脚本的目录运行 \texttt{python3 gap\_test.py 2000}，保持断言开启。程序逐步细分前 $R$ 个逆幂和取值相同的数字集合，检查每个非完整间距的重数界、平移中心的展开系数、倍增同余与半区间的移位微分算子。另对 $16843$ 做端点测试。
+\par 对 $5\le p\le2000$ 的 $301$ 个素数，记录到 $276889$ 对一次矩相同的非完整间距数字对，$293$ 对同时满足前两次矩，$139$ 对同时满足前三次矩。程序同时检查了 $9171$ 条倍增同余。它检验的是代数引理的小参数实例，不能替代无限范围的证明或熵不等式。
+
+\topic{后续要解决的问题}
+式 \eqref{sqrt} 缩小了固定素数上界中常数对 $p$ 的依赖。对一个给定的 $p$，本稿未得到 $\log(1+J_p(X))=o_p(\log X/\log\log X)$，更没有排除无限稀疏集合。要将临界范围推进到 $(\log X)^{1+c}$、$c>0$ 固定，当前论证需要比平方间距更强的约束，或更短的退化尺度总长度。
+\topic{参考}
+\href{\linkrepo/boyd.tex}{luyifan314，调和数的模素数等值集与 Boyd 猜想，第 03 稿}，GitHub 提交 \texttt{b4b67c7}，2026 年 12 月 30 日。历史背景见
+\href{https://doi.org/10.1016/0012-365X(90)90234-9}{Eswarathasan 与 Levine（1991）}、
+\href{https://doi.org/10.1016/j.jnt.2016.11.027}{Wu 与 Chen（2017）} 及
+\href{https://arxiv.org/abs/2503.15714}{Carofiglio、Cherubini 与 Gambini（2025 年预印本）}。
+\end{document}

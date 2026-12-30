@@ -1,0 +1,83 @@
+\section{排除接近满熵的一端}
+\begin{lem}\label{lem:full}
+设长度为 $K$ 的随机串 $Y$ 附有辅助变量 $C$。给定 $C$ 后，串的支撑满足 \eqref{eq:equal}，允许整数前缀 $M$ 随 $C$ 变化，且不要求条件分布均匀。若 $\HH(Y)/K\to1$，则
+$\HH(Y\mid C)=o_p(K/\log K)$。
+\end{lem}
+\begin{proof}
+在引理 \ref{lem:fiber} 的证明中，用 $Y$ 替换原来的长串，令切口独立均匀，将 $C$ 也加入条件前缀 $P$，边际信息量仍不条件于 $C$。给定 $P$ 后 $W,V$ 独立同分布，故 \eqref{eq:code} 仍成立。限取 $K^{1/4}\le l\le K^{1/2}$ 的二进长度，令 $W,V,Z$ 是长度 $l$ 的块。写 $h_l=\HH(W)$，则
+\[
+ h_l/l\ge\HH(Y)/K=1-o(1).
+\]
+这是因为固定长串的所有循环 $l$ 位块的熵之和至少为 $l\HH(Y)$，逐个块按原始位置顺序用条件熵的链式法则即可；均匀混合切口不降低平均熵。尤其是
+\[
+ \sum_l (2h_l-h_{2l})/l=o(1).
+\]
+
+固定参数 $0<\tau,\beta<1/2$，记
+$B_l=E_l\cap\{L_l>\beta l\}$，$A_l=E_l\setminus B_l$。恢复标签用能恢复 $Z$ 的同一条规则选取。交换 $W,V$ 后完整后缀的差函数变号，所有系数估值不变，故 $A_l,B_l$ 对称。由 \eqref{eq:cost} 及其证明，
+\[
+ \sum_l\pr(B_l)\ll_p1/\beta,\qquad
+ \sum_l\E[\ind_{A_l}L_l/l]\ll_p\beta .
+\]
+第二式来自每个固定 $j$ 的几何和只剩下 $(2b_j+1)/l\le\beta$ 的部分。
+
+令 $f(t)=\max(1-\tau,\min(1,t))$，$J_l=\sg(Z)-\sg(Z\mid W)$。将 \eqref{eq:code} 除以 $l$，得
+\begin{align*}
+ \ind_{A_l}\ind_{\{\sg(Z)\ge (1-\tau)l\}}
+ \frac{\sg(V\mid P)}l
+ &\le \ind_{A_l}\left[f(\sg(V)/l)-f(\sg(Z)/l)\right]\\
+ &\quad+\frac{(J_l)_++\ind_{A_l} L_l}{l}
+ +D'_l,\qquad \E D'_l\ll_p\frac{\log(2l)}l .
+\end{align*}
+确实，当 $Z$ 信息量低于阈值时，方括号自动非负。否则，截断造成的损失至多 $(\sg(V)/l-1)_+$，其期望为 $O_p(1/l)$。
+
+左边恢复为内部切口的全部条件信息量时，$W=V$ 每个尺度只损失 $O_p(1/l)$。由引理 \ref{lem:fiber} 的条件支撑界，内部切口上
+\[
+ \E\left[\ind_F\,\sg(V\mid P)/l\right]\le
+ O_p(\pr(F)/\log K+1/l)
+\]
+对任意内部事件 $F$ 都成立，因为给定 $P$ 后超过对数支撑大小的额外信息量具有指数尾。故删掉 $B_l$ 的总损失为 $o(1)$，而低信息量事件的总损失也为 $o(1)$，因为
+$\pr(\sg(Z)<(1-\tau)l)\le (1-h_l/l+O_p(1/l))/\tau=o(1)$，这里 $\tau,\beta$ 固定。
+
+右边正部互信息项求和为 $o(1)$。方括号的期望先用对称性把 $V$ 换成 $W$，再把 $A_l$ 换为 $E_l$，总误差至多 $O_p(\tau/\beta)$。接下来按引理 \ref{lem:fiber} 的平移求和计算，先从两个 $f$ 中同时减去 $1-\tau$，各项仅在 $[0,\tau]$ 之间。因此总贡献上界为
+$\tau\sum_l(\pr(E_{2l})-\pr(E_l)+O(l/K))\ll\tau$。
+由链式法则求和可得
+\[
+ \frac{\HH(Y\mid C)\log K}{K}\ll_p \beta+\tau/\beta+\tau+o(1).
+\]
+先取 $\tau=\beta^2$，再令 $K\to\infty$，最后令 $\beta\to0$ 即得。
+\end{proof}
+
+\begin{cor}\label{cor:main}
+对任意固定 $\eta,\gamma>0$，在定理 \ref{th:polar} 的随机串和尺度下，
+\[
+ \pr\{R_k\ge\eta,\ G_k\ge\gamma\}=o(1).
+\]
+\end{cor}
+\begin{proof}
+由定理 \ref{th:polar} 第一条，只需排除沿一列尺度，事件
+$R_k\ge1-o(1),G_k\ge\gamma$ 有正常数概率。若结论不成立，可先用一列趋于零的固定阈值对定理作对角抽取，再固定每一步中具有正常数概率的一个 $k$。舍弃边界切口。记所得事件为 $F$，条件于 $F$，取 $Y=W_k$，$C=P$。由于 $Y$ 每个可能值在原分布中概率至多 $p^{-k+o(k)}$，条件化后仍有 $\HH(Y)\ge k-o(k)$。给定前缀时，原候选块构成一个等值集，限制到子集后继续成立。另一方面，
+\[
+ \HH(Y\mid C)\ge \frac{\gamma k}{\log N}
+ +\E[\log_p\pr(F\mid P)\mid F]\ge
+ \frac{\gamma k}{\log N}+\log_p\pr(F).
+\]
+第一步用条件化后的原子概率，第二步用 $u\log u$ 的凸性。因 $\log k\ge a\log N$，这与引理 \ref{lem:full} 矛盾。
+\end{proof}
+
+\section{结论的限度}
+引理 \ref{lem:fiber} 还给出 $G_k$ 的一致尾界。若越过串尾，只需把回绕部分视为已知，再把尚未知的部分作为一个连续块；$k<N/2$ 时这一处理有效。因而对 $N^a\le k\le N^b$，存在常数 $C=C_{p,a}$ 使
+$\pr(G_k>C+t)\le p^{-tk/\log N}$。由推论 \ref{cor:main}，
+\[
+ \E\big[G_k\,\ind_{\{R_k\ge\eta\}}\big]=o(1)\qquad(\eta>0).
+\]
+换言之，若集合大小的对数能达到 $N/\log N$ 的量级，贡献主要分支信息的数字块在典型对数尺度上必须集中在边际信息率趋于零的区域。
+
+如果能在 $R_k$ 接近零的区域也控制总贡献，链式法则便将给出
+$\log_p|\cS|=o_p(N/\log N)$，因为
+$\E G_k=(\log N)\log_p|\cS|/N+o(1)$。目前循环群引理的傅里叶质量含有 $h(1-h)$，不能把 $h=0$ 代入。特别地，即使随机子块的边际信息量很低，仍可能与条件信息量处在同一个 $1/\log N$ 的量级。本文也没有排除无限分支。
+
+\medskip
+\noindent\textbf{起点文献。}
+\href{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d/boyd.tex}{luyifan314，调和数的模素数等值集与 Boyd 猜想，研究稿 03}，2026 年 12 月 30 日。本文沿用其切口、差函数和等值集框架；有关新推导的正确性和首创性仍需核查。
+\end{document}

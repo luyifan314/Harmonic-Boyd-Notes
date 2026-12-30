@@ -1,0 +1,102 @@
+\begin{lem}[部分恢复]\label{lem:recover}
+设 $\lambda\le k\le d$，置 $b_j=\vp F^{[j]}(z)$，$1\le j\le p-2$。取最小的 $j$ 使 $b_j<k$，若存在则置 $b(k)=b_j$，否则置 $b(k)=k$。给定 $w_k,v_k$ 及 $b(k)$，$z\bmod p^{k-b(k)}$ 至多有 $O_p(1)$ 种可能。对固定后缀对，在任一公比 $2$ 的尺度序列内，无可用 $j$ 的尺度只有 $O_p(1)$ 个。
+\end{lem}
+\begin{proof}
+无可用 $j$ 时恢复长度为零，且 $k\le(p-1)\lambda-1$，由 \eqref{eq:jet} 可知。否则令 $f=F_k^{[j-1]}$，则由截断界有 $\vp f(z)\ge k$ 和 $\vp f'(z)=b_j$，用到 $f'=jF_k^{[j]}$ 以及 $p\nmid j$。$j=1$ 时零阶条件由 $\vp F(z)\ge d$ 给出。$f$ 在 $0$ 展开的第 $a$ 项系数赋值至少为 $(a+j)\lambda-1$，在 $a=p-1-j$ 时取等，因为 $\binom{p-2}{j-1}$ 为单位。更高次项赋值严格更大。清分母不改变归一化后模 $p$ 的次数，故它至多为 $p-1-j$。用第二种根计数并枚举 $j$ 即可。
+\end{proof}
+
+\section{同步重抽与右半块的变化}
+对非空块 $B$，令 $P_B$ 为起点位置及之前的全部数字。定义
+\begin{align*}
+ r(B)&=\min(1,\sg(B)/|B|),&
+ A(B)&=\ind_{\{\sg(B\mid P_B)>D^9\}},\\
+ \ell(B)&=\log(r(B)+U),&
+ u(B)&=-\log(1-r(B)+U),\qquad Q(B)=\ell(B)+u(B).
+\end{align*}
+在切口处取 $B_-=Z_k$，$B_+=W_k$，$B_0=Z_kW_k$，用相应下标表示三个块的量，另记 $A_k=A(W_k)$，$R_k=\sg(W_k)/k$。$A$ 是用原始分布计算的，后续重抽均不改变其定义。允许循环读取时，$P_B$ 仍取原串中起点前的前缀。只在不越界时使用链式法则比较不同块的 $A$。
+
+以下求和都在允许长度中的一列连续二进尺度上进行。可以向两端增补固定多项。每个尺度因边界而舍弃的概率为 $O(k/N)$，这些概率乘以 $O(L)$ 后求和仍为 $o(1)$。取原始分布时，块的起点可按长度作确定的循环平移。
+
+\begin{lem}[右半块]\label{lem:right}
+沿反例序列有
+\begin{align}
+ \sum_k \E(|A_+-A_0|+|A_--A_0|)&=O(1),\label{eq:flag}\\
+ \sum_k \E[A_+|Q_+-Q_0|]&\ll_p L.\label{eq:right}
+\end{align}
+此外，对每个固定 $K\ge1$，有
+\begin{equation}\label{eq:end}
+ \sum_k\E\left[\min\left(2,\frac{\sg(W_k\mid P)}{Uk}\right)
+ \ind_{\{\min(r_+,1-r_+)\le KU\}}\right]\ll_{p,K} L.
+\end{equation}
+\end{lem}
+\begin{proof}
+内部切口上，父块的条件信息量恰为两个子块的条件信息量之和，故 $A_0\ge A_+,A_-$。左右子块与均匀起点的 $k$ 位块同分布，父块与均匀起点的 $2k$ 位块同分布。对期望作差后沿二进尺度求和，只剩首尾两项和边界误差，得 \eqref{eq:flag}。
+
+\paragraph{固定所有尺度的标记。}
+令 $C$ 记录每个所选尺度的 $A_k$、$r_+$ 向下取整至 $N^{-1/10}$ 精度的值以及 $\lfloor\sg(W_k\mid P)\rfloor$。给定切口及前缀后，每个实际块的条件概率至少为 $p^{-N}$，故记录共有 $p^{O_p(D^2)}$ 种可能。给定 $(P,C)$，独立重抽一条完整样本。$V_k$ 表示其切口后 $k$ 位。所有尺度使用同一对样本。三项标记相同保证边际信息率、原条件信息量都相近，同时给定 $(P,C)$ 后两条样本仍独立同分布。
+
+除去总概率至多 $p^{-D^3/2}$ 的例外，有 $\pr(C\mid P)\ge p^{-D^3}$。此时对于 $A_k=1$ 的尺度，给定 $(P,C)$ 后任一可取的 $k$ 位块的概率至多 $p^{-D^9+D^3}$，故两块相同的情形可以忽略，且
+\[
+ \sg(V_k\mid P,C)\ge \sg(V_k\mid P)-D^3\ge\sg(W_k\mid P)-1-D^3 .
+\]
+
+\paragraph{同时编码部分过去和完整过去。}
+以下只计 $k\le I\le N-k$ 且 $A_k=1$ 的情形，简记 $W=W_k$，$V=V_k$。设 $b'=b(k)$ 按引理 \ref{lem:recover} 取值。除总概率为 $O_p(N^{-10})$ 的例外外，在所有这些尺度有
+\begin{align}
+ \sg(V\mid P,C)&\le\sg(V)+\sg(W)-\sg(Z_{k-b'},W)+O_p(D^3),\label{eq:part}\\
+ \sg(V\mid P,C)&\le\sg(V)+\sg(W)-\sg(Z_k,W)+b'+O_p(D^3).\label{eq:whole}
+\end{align}
+长度零的块按空串处理。式 \eqref{eq:part} 的联合信息量按每个确定的长度计算，然后代入实际的 $b'$，并不把 $b'$ 放入条件。
+
+为证两式，分别取 $(m,q)=(k-b',0)$ 和 $(k,b')$。考虑随机量
+\[
+ \frac{p^{-q}\pr(V=v)}
+ {\pr(V=v\mid P,C)\,\pr(Z_m=z'\mid W=w)}
+\]
+在 $v=V,w=W,z'=Z_m$ 的值，事件外或两块相同时取零。给定 $P,C,W$ 对 $v$ 求和约去第一个条件概率，再放宽为对所有 $0\le b'\le k$ 及恢复候选求和。固定 $w,v,b'$ 后 $z'$ 至多有 $O_p(p^q)$ 种。用原始的 $(Z_m,W)$ 分布消去第二个条件概率，具体地，对固定 $b'$，设 $\mathcal Z_{w,v,b'}$ 为可能的恢复类，则期望中这一项至多为
+\[
+ \sum_{w,v}\pr(V=v)p^{-q}
+ \sum_{\substack{z'\in\mathcal Z_{w,v,b'}\\\pr(Z_m=z',W=w)>0}}
+ \frac{\pr(Z_m=z',W=w)}{\pr(Z_m=z'\mid W=w)}
+ \ll_p\sum_{w,v}\pr(V=v)\pr(W=w)=1.
+\]
+所有 $b'$ 合计为 $O_p(k+1)$。马尔可夫不等式及并集界即给出两式。
+
+各边际信息量超出块长的概率尾为 $\pr(\sg(B)>|B|+t)\le p^{-t}$。以下把这些超额限制在 $D^3$ 内即可。由 \eqref{eq:whole} 及共同标记，有
+\begin{equation}\label{eq:step}
+ \frac{\sg(W_k\mid P)}{k}\le 2(r_+-r_0)+\frac{b'}k+\eta_k,\qquad
+ \eta_k=O_p(N^{-1/10}+D^3/k).
+\end{equation}
+对允许的尺度有 $\sum_k|\eta_k|/U=o(1)$。
+
+\paragraph{为什么总损失只有 $O_p(L)$。}
+先证
+\begin{equation}\label{eq:oneside}
+ \sum_k\E[A_+(Q_0-Q_+)_+]\ll_p L .
+\end{equation}
+两对数函数绝对值均至多 $L$，导数至多 $1/U$。在固定的一对完整样本上，无可用导数的尺度只有 $O_p(1)$ 个。其余按所用的 $j$ 分组。固定一组，写 $b'=b_j$。若 $b'=0$，只需使用 \eqref{eq:step} 的误差。若 $b'>0$，则 $b'<k<2b'$ 至多有一个尺度，而在 $k>b'/U$ 的尺度上，$\sum b'/(Uk)=O(1)$。只需处理
+\[
+ 2b'\le k\le b'/U.
+\]
+这里至多有 $O(L)$ 个尺度。对上端的对数，由
+$2r_0\le r_-+r_++O_p(D^3/k)$ 得
+$u_0-u_+\le\log2+O_p(D^3/(Uk))$。上述次可加性来自两边际概率之积除以联合概率的期望至多是 $1$，再加上截断的误差。
+
+对下端的对数，记 $T_k=\ell(Z_kW_k)$。由于 $Z_{k/2}W_{k/2}$ 是 $(Z_{k-b'},W_k)$ 的子块，信息量在投影时不增加。式 \eqref{eq:part} 给出
+\[
+ r(Z_{k/2}W_{k/2})\le 2r_++O_p(N^{-1/10}+D^3/k).
+\]
+故 $T_{k/2}\le\ell_++\log2+o(1)$。同时 $T_k\ge T_{k/2}-\log2$，这只用包含关系，对同一切口逐点成立。于是
+\[
+ (\ell_0-\ell_+)_+\le T_k-T_{k/2}+\log2+o(1).
+\]
+右端去掉误差之后非负，可以补全该区间与所选连续二进尺度序列之交内的所有尺度，即使其中部分尺度没有使用该 $j$ 或 $A_k=0$。求和后只有两端的 $T$ 及 $O(L)$ 个常数项，得到 \eqref{eq:oneside}。所有丢弃事件只涉及有界于 $O(L)$ 的被积量，乘总概率可忽略。
+
+\paragraph{还原两个方向和端点。}
+在 $\sum_k\E[A_+(Q_+-Q_0)]$ 中将 $Q_0$ 前的 $A_+$ 换成 $A_0$，由 \eqref{eq:flag} 花费 $O(L)$。余下的期望差望远镜求和，故 \eqref{eq:oneside} 给出 \eqref{eq:right}。
+
+若 $\min(r_+,1-r_+)\le KU$ 且 $|Q_+-Q_0|\le1$，则
+$|r_+-r_0|\ll_K U|Q_+-Q_0|$，因为两个对数增量同号，靠近相应端点的那一个对数即可控制差值。差大于 $1$ 时直接用截断上界 $2$。在 \eqref{eq:step} 中除以 $U$ 并将左边截到 $2$，再用
+$\sum_k\min(2,b(k)/(Uk))\ll_p L$，该式只对两块不同的尺度求和，按上述分组和几何尾界即得。$A_k=0$ 时左端至多 $D^9/(Uk)$。合并得到 \eqref{eq:end}。
+\end{proof}
+

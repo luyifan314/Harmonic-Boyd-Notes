@@ -1,0 +1,54 @@
+\section{用三条分支结束反证}\label{sec:finish}
+仍假设 \eqref{eq:contra}。按 $T=s2^j$ 固定 $s$，对本列所有 $k$ 同时记录 $\lfloor\sg(W_k\mid P)\rfloor$ 为 $C$。给定 $(P,C)$ 后取三条独立同分布样本，分别记后缀为 $W,V_1,V_2$。各尺度使用同三条完整样本。若从无星号分布出发，则三者各自有无星号边际。对整个抽样过程乘以 $\alpha_x/\delta$ 后，因这个因子是 $P$ 的函数，各自均有星号边际，且给定 $(P,C)$ 后的抽样规则不变。
+
+由 \eqref{eq:mass} 及标记质量估计，以趋一的星号概率，$\mu(W_k)>D^9$ 且 $\pr(C\mid P)\ge p^{-D^3}$。所以给定 $(P,C)$ 后，每个 $k$ 位原子质量至多 $p^{-D^9+1+D^3}$。此时有仅依赖 $p$ 的正常数概率满足
+\[
+ \lambda_1,\lambda_2\le k,\qquad\lambda_1\ne\lambda_2.
+\]
+事实上，在三者首次不全相同的一位，若下一位条件分布的最大原子为 $u<1$，则给定该位不全相同，恰有两者相同的概率至少为
+$3u^2(1-u)/(1-u^3)\ge1/p^2$。对分开位置求和，由置换对称性，原样本属于重复两者的概率为 $2/3$。任意两者前 $k$ 位完全相同的概率可忽略，故得所述下界。
+
+对三个边际应用引理 \ref{lem:typical}。三者共有过去 $Z_k$，故三个参考率之差均为 $o(\min(r,1-r))$。具体地，每个参考率都与 $I(Z_k)/k$ 相差其端点距离的 $o(1)$ 倍，这也使三个端点距离之比趋于 $1$。由此以趋一概率满足 \eqref{eq:qtyp} 及 $\min(r,1-r)\ge U$。
+
+最后，固定完整三元组，考察引理 \ref{lem:localpolar} 中的两个分歧位置、各导数和行列式系数的赋值。这些量都与 $k$ 无关。对其中每个量，落在 $[\epsilon Uk,2k)$ 的尺度数为 $O_p(1+\log(1/U))=o(D)$，无穷值从不落入。给定 $s$ 后，样本分布不依赖于层号 $j$。所以在星号分布下，仍以正常数概率满足引理 \ref{lem:localpolar} 的全部条件，因为 $\epsilon\min(r,1-r)k/r\ge\epsilon Uk$，且 $Uk\gg\log_p^2(2k)$。
+
+但按无星号联合分布，引理 \ref{lem:localpolar} 给出的概率上界是 $k^{-2}$。除去 $\alpha_x>D^2$ 的例外，改为星号分布后至多是 $(D^2/\delta)k^{-2}=o(1)$。矛盾，故
+\[
+ D\ll_p L+\mathcal R .
+\]
+
+\section{空段总量、幂次推论与尚需证明的估计}\label{sec:consequences}
+\paragraph{空段出现的频率。}
+先证明
+\begin{equation}\label{eq:howmany}
+ \mathcal A=\sum_{N^{1/5}\le k\le N^{3/5}}\frac1k\pr_*(E(x,k))\ll_p L+\log(2+D).
+\end{equation}
+若 $\delta<N^{-1/64}$，平凡成立。否则把 $2^j\le k<2^{j+1}$ 归在一组，用长 $l=8\cdot2^j$ 的随机循环根块，仍在含 $x$ 的根块中均匀取。对固定 $x$，根块含 $x$ 及之前 $2^{j+1}$ 位的概率至少为 $1/2$。若本组有一个 $E(x,k)$ 发生，则在包含上述区间的根块中，有一个长至少 $a l/16$ 的子段质量至多为 $100\log_p(2N)$。
+
+取只依赖 $p$ 的深度 $b$，使该子段必含一个完整深度 $b$ 的网格块。若所有分割的 $q_i$ 均至少为 $1/4$，且根质量至少为 $l\delta/D^2$，那么该网格块质量至少为 $4^{-b}l\delta/D^2>100\log_p(2N)$，矛盾。根质量过小的概率不超过 $1/D^2$。若某个分割失衡，沿随机质量路径遇到第一个失衡顶点的概率至少为 $4^{-b}$，且其 $K(q\mid u)$ 有绝对正常数下界。对各根长的固定深度后代应用 \eqref{eq:kl}，失衡的概率之和为 $O_p(L+\log(2+D))$。每组 $\sum 1/k=O(1)$，所以得到 \eqref{eq:howmany}。此证明只使用 \eqref{eq:kl} 的质量部分，不需要反设 \eqref{eq:contra}。
+
+在 \eqref{eq:sub} 上，\eqref{eq:charge} 中的正部至多为 $O_p(L+\log(2+D))$，因为 $J_x(k)\ge Uk$。坏串用 $I(B)\le N+\log_p N$ 和极小的例外概率即可，星号分布没有改变整串的总概率。故
+\[
+ \mathcal R\ll_p (L+\log(2+D))^2 .
+\]
+由已证的第一式知 $D\ll_p(L+\log(2+D))^2$。因 $\log(2+D)=o(\sqrt D)$，得 $\sqrt D\ll_p L$。代回即得 $\mathcal A\ll_p L$ 和 $\mathcal R\ll_p L^2$，完成定理 \ref{th:main} 的证明。\hfill$\square$
+
+\begin{cor}[两种充分条件]
+对满足 \eqref{eq:equal} 的任意一族集合，以下任一条件均能推出存在 $\eta>0$ 使 $\log_p|\cS|\ll N^{1-\eta}$。常数可以依赖 $p$ 及条件中的一致上界。
+\begin{enumerate}
+ \item 平均空段总量 $\mathcal A$ 有界。
+ \item 在 \eqref{eq:hole} 上，$J_x(k+h_k)/J_x(k)$ 有界，或其对数正部对空段的加权平均有界。
+\end{enumerate}
+更一般地，$\mathcal A\ll L^\beta$、$0\le\beta<1$ 时，有
+$\delta\ll\exp(-cD^{1/(1+\beta)})$。
+\end{cor}
+\begin{proof}
+前者用 $\mathcal R\ll_p L\mathcal A+1$，后者用 $\mathcal A\ll_p L$。代入 \eqref{eq:main} 即可。特别地，若沿一列集合有 $L=o(D)$，则必有
+\[
+ \mathcal A\gg_p D/L,\qquad
+ \frac{\mathcal R}{\mathcal A}\gg_p D/L.
+\]
+因此既需要许多空段，又需要平均对数增长无界。仅仅证明空段不能到处出现仍不足够。
+\end{proof}
+\paragraph{起点与范围。}
+研究起点为 \href{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d/boyd.tex}{luyifan314 的 Boyd-Rigidity 研究稿，提交 \texttt{b4b67c7}}。本文沿用其差函数和切口方法，并使用此前研究稿中的能量论证。与此前估计相比，这里按实际条件信息量选择位置，避免假设短尺度等值集正好达到或接近上界。每次从普通等值集转到原题，只对所给固定素数主张结论。$p=2$ 由 \eqref{eq:jet} 直接处理。

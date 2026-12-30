@@ -1,0 +1,70 @@
+\thispagestyle{empty}
+\begingroup\setlength{\parindent}{0pt}
+{\sffamily\bfseries\color{sea}数论研究稿\quad / \quad 固定素数\hfill 2026 年 12 月 30 日}\par
+\vspace{1em}
+{\sffamily\bfseries\fontsize{22}{30}\selectfont\color{ink}调和数等值集的幂次节约与长空段}\par
+\medskip{\sffamily\large\color{sea}按各位的条件信息量抽样，定位幂次估计中的损失}\par
+\smallskip{\color{sea}\rule{\linewidth}{1pt}}\par
+设 $H_0=0$，$H_n=\sum_{j=1}^n 1/j$，$\vp(p)=1$，$\vp(0)=+\infty$。记
+\[
+ J_p(X)=\#\{1\le n\le X:\vp(H_n)\ge1\}.
+\]
+固定素数 $p\ge3$。取非负整数前缀 $b$ 及非空的长 $N$ 的 $p$ 进制串集合 $\cS$，允许前导零，$[x]$ 表示从高位到低位读出的整数。要求
+\begin{equation}\label{eq:equal}
+ \vp(H_{bp^N+[x]}-H_{bp^N+[y]})\ge1
+ \qquad (x,y\in\cS).
+\end{equation}
+取 $\delta=N^{-1}\log_p|\cS|>0$，$D=\log(2N)$，$L=1+\log(1/\delta)$。
+
+\begin{thm}[无条件的损失定位]\label{th:main}
+对每个这样的集合，下一页定义的非负量 $\mathcal R$ 满足
+\begin{equation}\label{eq:main}
+ \boxed{\qquad D\ll_p L+\mathcal R,\qquad \mathcal R\ll_p L^2 .\qquad}
+\end{equation}
+其中 $\mathcal R$ 只在一段数字给定过去后几乎确定，且向左多读一小段使边际信息量增至四倍以上时计费。空段所占的对数尺度总量的期望 $\mathcal A$ 满足 $\mathcal A\ll_p L$。
+\end{thm}
+
+\paragraph{对计数的含义。}
+若某族集合上有 $\mathcal R\le C L$，则存在 $\eta=\eta(p,C)>0$，使
+$\log_p|\cS|\ll_{p,C}N^{1-\eta}$。更一般地，若能将第二式的 $2$ 换成任意 $1\le q<2$，则 $\delta\ll_p\exp(-c_p D^{1/q})$。这给出了可以单独攻击的目标。第 \ref{sec:consequences} 节给出只利用空段出现频率和增长幅度的版本。
+
+\paragraph{目前的无条件计数界。}
+合用两式得到 $\delta\ll_p\exp(-c_p\sqrt{D})$。取 $b=0$，将 $0$ 和原题所计下标写成长 $N=\lfloor\log_p X\rfloor+1$ 的串，就有
+\[
+ \log(1+J_p(X))\ll_p \log X\exp(-c'_p\sqrt{\log\log X}).
+\]
+一般情形尚未得到更强的数值量级。本文所证的加强是式 \eqref{eq:main} 的第一式和相应的必要条件。它们允许分支信息在位置上高度不均匀。
+
+\paragraph{可以把幂次降到零的一类集合。}
+附录 \ref{sec:face} 用混合差分证明，若能将至少一半的解按二元输入单射编码，翻转一位时平均只改动 $o(\log N)$ 个数字，且同一输出位在每个输入处只对 $N^{o(1)}$ 个单独翻转敏感，则 $\log|\cS|=N^{o(1)}$。精确要求为编码 $2^{\lfloor\log_2|\cS|\rfloor}$ 个解。一般解集是否允许这样的编码仍不清楚。
+
+\vfill{\color{sea}\rule{\linewidth}{.5pt}}\par
+{\small\color{mut}待独立核查的研究稿，未经过同行评议或形式化验证。第 \ref{sec:consequences} 节以前的证明自足。附加结果单独列出，不参与主估计。}
+\endgroup\newpage
+\section{计数损失的精确定义}
+均匀取 $X\in\cS$。若 $Y$ 是离散随机量，写
+$\sg(Y)=-\log_p\pr(Y=y)|_{y=Y}$，$\HH(Y)=\E\sg(Y)$，条件形式同理。
+除显式标底外，$\log$ 为自然对数。记
+\[
+ \alpha_i=\sg(X_i\mid X_{1:i-1}),\qquad
+ \mu(B)=\sum_{i\in B}\alpha_i,\qquad \sum_{i=1}^N\alpha_i=N\delta.
+\]
+最后一个等式逐串成立。先抽 $X$，再按 $\alpha_x/(N\delta)$ 抽取位置 $x$，以星号表示该联合分布。切口在第 $x$ 位之后。这里 $x$ 是位置，不是数字串。对块 $B$ 写 $I(B)=\sg(B)$，其概率按原始均匀样本和独立均匀循环起点计算，块长固定。特别地，给定某个实际位置时仍使用这一边际概率。记
+\[
+ I_x(k)=I(X_{x-k+1:x}),\quad
+ U=(\delta/(D+2))^4,\quad J_x(k)=I_x(k)+Uk,\quad
+ a=1/(16p),\quad h_k=\lfloor ak\rfloor .
+\]
+起点在前，终点在后。边际信息按需要循环读取。对 $N^{1/5}\le k\le N^{3/5}$ 的整数 $k$，定义
+\begin{align}
+ E(x,k)&=\{x\ge k+h_k,\ \mu((x-k,x-k+h_k])\le 100\log_p(2N)\},\label{eq:hole}\\
+ \mathcal R&=\sum_k\frac1k\,\E_*\left[
+ \ind_{E(x,k)}\left(\log\frac{J_x(k+h_k)}{4J_x(k)}\right)_+\right].\label{eq:charge}
+\end{align}
+$u_+=\max(0,u)$。式 \eqref{eq:hole} 中不允许回绕。空段是指实际初段在给定全部过去后的概率至少为 $(2N)^{-100}$。它可以有多个候选值。多读的 $h_k$ 位位于这个初段的左侧，两者不交。
+
+\paragraph{证明思路。}
+先用条件信息控制在所抽位置附近能否找到适宜的切口。若在几乎所有尺度上 $J_x(k)/k$ 沿着同一右端点近似不变，则相邻块也会接近同一信息率。对接近满信息率的情况，另以信息量距离上限的差作比较。三条分支的算术约束会排除两类近似均匀的情形。为使右端点的比较可用，要控制信息率随长度增加时的上跳。小的上跳由同步重抽控制，大的上跳由根计数限制到 \eqref{eq:hole}。只有后者还可能积累二次损失。
+
+\paragraph{两个分布。}
+无星号概率涉及随机切口时，总指独立均匀切口。给定切口和完整前缀后，变化到星号分布的密度 $\alpha_x/\delta$ 已知。因而在切口给定前缀后再条件化、独立重抽，仍使每一条新样本与切口具有原先的星号联合分布。仅在循环读取时将位置 $N$ 视作 $0$，取条件时仍保留完整前缀。算术关系只在内部切口上使用。

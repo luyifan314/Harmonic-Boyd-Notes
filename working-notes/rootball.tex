@@ -1,0 +1,84 @@
+\section{从同余根的球覆盖到未知前缀的计数}\label{sec:rootball}
+
+设 $w,v$ 为长 $d$ 的串，$w_l,v_l$ 为前 $l$ 位的整数。写
+\[
+ F_{s;t}(u)=\sum_{l=1}^t p^{sl-1}
+ \sum_{\substack{v_l<a\le w_l\\p\nmid a}}(a+p^lu)^{-s},
+ \qquad F_s=F_{s;d},\qquad f^{[j]}(u)=[T^j]f(u+T).
+\]
+内层为有向和。对非负整数 $z$，前 $r$ 阶联合等值条件恰为
+$\vp F_s(z)\ge sd$（$1\le s\le r$），因为
+$F_s(z)=p^{sd-1}(H^{(s)}_{zp^d+w_d}-H^{(s)}_{zp^d+v_d})$。
+直接展开得
+\[
+ F_s^{[j]}=(-1)^j\binom{s+j-1}{s-1}F_{s+j},\qquad
+ \vp\big((F_s-F_{s;t})^{[j]}(u)\big)\ge(s+j)(t+1)-1 .
+\]
+若首次分歧为 $\lambda$，则 $\vp F_{p-1}(u)=(p-1)\lambda-1$，
+因首个不同层的单位项数介于 $1$ 与 $p-1$ 之间。故 $r\ge p-1$ 时联合条件强制 $w=v$。
+
+\begin{lem}[同余根的球覆盖]\label{lem:rootball}
+设 $1\le r\le p-2$，$1\le t\le d$。仅用 $w_t,v_t$ 就能将
+$\vp F_{r;t}(z)\ge rt$ 的全部 $p$ 进整数解分成至多 $p-1-r$ 个球。
+在每个球 $c+p^a\Z_p$ 上，对其中任意 $z$ 及任意 $j\ge0$ 有
+\[
+ \vp F_r^{[j]}(z)+ja\ge rt .
+\]
+若 $\lambda\le t$，则必有
+$a\ge (rt-(p-1)\lambda+1)/(p-1-r)$。
+将每个球再分为 $p$ 个子球，取各自的最小非负整数代表 $z_0$。
+若子球内有 $z$ 满足长 $d$ 的前 $r$ 阶联合等值条件，则
+\begin{equation}\label{eq:roottransfer}
+ \vp F_s(z_0)\ge\min(sd,rt)\qquad(1\le s\le r).
+\end{equation}
+\end{lem}
+\begin{proof}
+对整系数收敛幂级数 $f$，从整个 $\Z_p$ 出发，在球 $c+p^a\Z_p$ 中写
+$f(c+p^a T)=p^b G(T)$，其中 $b$ 为系数赋值的最小值。
+若 $b\ge rt$（包括零级数），保留此球并停止。否则将 $G$ 模 $p$ 化为非零多项式，仅向其根对应的子球递归。
+若根 $u$ 重数为 $m$，则 $G(u+pT)$ 的第 $m$ 项系数赋值为 $m$，更高项赋值更大。归一化后模 $p$ 次数至多为 $m$。每下降一层，$b$ 至少增一，故递归终止。各根重数之和不超过当前次数，因而若起始球未直接保留，最终保留的球数至多为起始归一化次数。保留球内平移 $T$ 不改变系数全被 $p^{rt}$ 整除的性质。
+
+取 $f=F_{r;t}$。若 $\lambda\le t$，第 $p-1-r$ 项系数赋值恰为 $(p-1)\lambda-1$，因为 $\binom{p-2}{r-1}$ 是单位，更高项赋值严格更大。故起始归一化次数至多为 $p-1-r$。若前 $t$ 位相同，直接保留整个球。由截断界，保留球内的系数估计也适用于 $F_r$，取 $j=p-1-r$ 即得对 $a$ 的下界。
+
+在 $z$ 处将 $F_s(z_0)$ 展开。对 $s+j\le r$，对应项的赋值至少 $(s+j)d$。若 $s+j=r+n$ 且 $n>0$，由球内估计得
+\[
+ \vp F_{r+n}(z)\ge rt-na-\vp\binom{r+n-1}{r-1}.
+\]
+由阶乘赋值公式，二项式的赋值至多 $\lfloor\log_p(r+n-1)\rfloor\le n$。
+因 $\vp(z_0-z)\ge a+1$ 且 $j\ge n$，该项赋值至少为 $rt$。这就证明了 \eqref{eq:roottransfer}。
+\end{proof}
+
+\begin{cor}[未知前缀的联合等值集]\label{cor:rootball}
+令 $L_m$ 为任意前缀下长 $m$ 的普通等值集基数的最大以 $p$ 为底的对数。固定 $w$，记 $\Gamma_{r,d}(w)$ 为所有使 $w,v$ 对某个非负整数前缀 $z$ 满足前 $r$ 阶联合等值条件的串 $v$，允许 $z$ 随 $v$ 改变。若 $2\le r\le p-2$，令 $t_0=1$，$t_{i+1}=\min(d,rt_i)$，首次到达 $t_J=d$ 即停。则
+\[
+ \log_p|\Gamma_{r,d}(w)|\le L_1+
+ \sum_{i=0}^{J-1}L_{t_{i+1}-t_i}+J\log_p\!\big(p(p-1-r)\big).
+\]
+\end{cor}
+\begin{proof}
+第一位的普通等值条件与前缀无关。固定 $v_{t_i}$ 后，按引理 \ref{lem:rootball} 选取子球代表。式 \eqref{eq:roottransfer} 取 $s=1$，再截到 $t_{i+1}$ 层，得到 $v_{t_{i+1}}$ 与 $w_{t_{i+1}}$ 在前缀 $z_0$ 下普通等值。故同一代表下的新增部分构成以前缀 $z_0p^{t_i}+v_{t_i}$ 开始的普通等值集。逐步相乘即可。
+\end{proof}
+
+特别地，若 $L_m\le g_0 M(m/M)^{1-\gamma}$ 对 $1\le m\le M$ 成立，$0<\gamma\le1/2$，则对 $d\le M$ 一致有
+\[
+ \log_p|\Gamma_{r,d}(w)|
+ \le g_0d+O_p\big(\gamma g_0M+\log(2M)\big).
+\]
+事实上，各增量连同首位之和为 $d$，除最后一段外按几何级数增长，且
+$x^{1-\gamma}-x\ll\gamma x^{1/4}$ 对 $0\le x\le1$ 成立。
+若另要求两串前 $l<d$ 位相同，吸收这 $l$ 位到未知前缀中，主项可换成 $g_0(d-l)$。
+
+\paragraph{条件重抽的后果。}
+在上面的纪录界下，设 $\gamma\to0$，$\log(2M)=o(g_0M)$，$N\asymp M$ 且 $N\le M$。从大小为 $p^{g_0N+o(g_0M)}$ 的长 $N$ 前 $r$ 阶联合等值集中均匀抽样。固定切口 $i$，给定完整前缀 $P$，独立重抽长度 $d=N-i$ 的后缀，原后缀与重抽后缀分别为 $W,V$。则
+\[
+ I(P;V\mid W)=o(g_0 M).
+\]
+确实，$V\in\Gamma_{r,d}(W)$ 给出 $\HH(V\mid W)\le g_0d+o(g_0M)$，
+而 $\HH(V\mid P,W)=\HH(W\mid P)\ge g_0d-o(g_0M)$，因为 $\HH(P)\le L_i$，约定 $L_0=0$。
+
+若 $d\asymp M$，令 $h=\lfloor rd/(2(p-1))\rfloor$，
+$m=\min(i,\lfloor rd/(2(p-1-r))\rfloor)$，以 $Z_m$ 表示切口前紧邻的 $m$ 位。则 $\HH(Z_m\mid W)=o(g_0M)$。事实上，给定每个前缀后，两后缀前 $h$ 位相同的概率不超过最重初段的条件概率。各前缀至多有 $p^{L_{d-h}}$ 条整串落入该初段，故此事件的总概率至多 $p^{L_i+L_{d-h}-g_0N+o(g_0M)}=o(1)$。其余情形应用引理 \ref{lem:rootball} 取 $t=d$，给定 $W,V$ 后 $Z_m$ 至多有 $p-1-r$ 种选择。例外时用整串数作界，故 $\HH(Z_m\mid W,V)=o(g_0M)$，再用上述互信息估计即可。
+
+\paragraph{一阶的限制。}
+取 $p=5$。首位为 $1,3$ 的任意两串都有 $F_1(0)\equiv0\bmod 5$，且
+$F_1(u)/5$ 模 $5$ 为斜率非零的一次多项式，因为 $H_1^{(2)}\not\equiv H_3^{(2)}\bmod5$。其根可逐位唯一提升到模 $5^{d-1}$，每一对都有可用的整数前缀。因此对首位为 $1$ 的 $w$，有 $|\Gamma_{1,d}(w)|\ge5^{d-1}$。这说明完全放开前缀会失去普通等值集的稀疏性。

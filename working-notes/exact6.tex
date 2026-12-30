@@ -1,0 +1,8 @@
+\begin{lem}[部分恢复]\label{lem:recover}
+设 $\lambda\le k\le d$，置 $b_j=\vp F^{[j]}(z)$，$1\le j\le p-2$。取最小的 $j$ 使 $b_j<k$，若存在则置 $b(k)=b_j$，否则置 $b(k)=k$。给定 $w_k,v_k$ 及 $b(k)$，$z\bmod p^{k-b(k)}$ 至多有 $O_p(1)$ 种可能。对固定后缀对，在任一公比 $2$ 的尺度序列内，无可用 $j$ 的尺度只有 $O_p(1)$ 个。
+\end{lem}
+\begin{proof}
+无可用 $j$ 时恢复长度为零，且 $k\le(p-1)\lambda-1$，由 \eqref{eq:jet} 可知。否则令 $f=F_k^{[j-1]}$，则由截断界有 $\vp f(z)\ge k$ 和 $\vp f'(z)=b_j$，用到 $f'=jF_k^{[j]}$ 以及 $p\nmid j$。$j=1$ 时零阶条件由 $\vp F(z)\ge d$ 给出。$f$ 在 $0$ 展开的第 $a$ 项系数赋值至少为 $(a+j)\lambda-1$，在 $a=p-1-j$ 时取等，因为 $\binom{p-2}{j-1}$ 为单位。更高次项赋值严格更大。清分母不改变归一化后模 $p$ 的次数，故它至多为 $p-1-j$。用第二种根计数并枚举 $j$ 即可。
+\end{proof}
+
+

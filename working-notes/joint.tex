@@ -1,0 +1,123 @@
+\section{多阶调和数的联合等值集与退化阶数}\label{sec:joint}
+本节给出一个与渐近估计无关的有限结论。记
+\[
+ H_n^{(s)}=\sum_{i=1}^n i^{-s},\qquad H_0^{(s)}=0,\qquad
+ R_p=\left\lceil\sqrt{2p-2}\right\rceil-1 \quad(p\ge5).
+\]
+称一组 $N$ 位串为前 $r$ 阶联合等值集，若有同一非负整数前缀 $b$，对其中任意两串 $x,y$ 都有
+\[
+ \vp\!\left(H^{(s)}_{bp^N+[x]}-H^{(s)}_{bp^N+[y]}\right)\ge1
+ \qquad (1\le s\le r).
+\]
+这里 $N\ge1$，$[x]$ 表示从高位到低位读取的整数，允许前导零。
+
+\begin{thm}\label{th:joint}
+设 $p\ge5$ 为素数。前 $R_p$ 阶联合等值集至多含两串。若有两串，则前 $N-1$ 位相同，末位为 $0$ 与 $p-1$。反过来，每一对这样的串都满足联合条件，故基数界 $2$ 最优。
+\end{thm}
+
+\paragraph{两端同时计数。}
+在 $\mathbb F_p$ 中记 $S_j(a)=\sum_{i=1}^a i^{-j}$。对 $1\le R\le p-2$ 置
+\[
+ m=\lfloor R/2\rfloor,\qquad B_R=(m+1)(R-m)=\lfloor(R+1)^2/4\rfloor .
+\]
+若 $0\le a<b<p$，$h=b-a<p-1$，且 $S_j(a)=S_j(b)$ 对 $1\le j\le R$ 均成立，则
+\begin{equation}\label{eq:jointgap}
+ B_R\le h-1,\qquad B_R\le p-h-2.
+\end{equation}
+若再有 $a+b\ne p-1$，两式左端均可换成 $2B_R$。
+
+令 $P_v(T)=\prod_{i=1}^v(T+i)$。因 $\mathbb F_p^\times$ 的前 $R$ 个逆幂和均为零，原区间与其在 $\mathbb F_p^\times$ 中的补集均有相同的消失条件。对任一这样的非空集合 $E$，Newton 恒等式给出
+$\prod_{i\in E}(1+Z/i)\equiv1\bmod Z^{R+1}$，故 $|E|\ge R+1$。于是 $h+m<p$、$p-h+m<p$。在原区间和穿过零点的补区间分别有
+\[
+ P_h(a+Z)\equiv c \pmod{Z^{R+1}},\qquad
+ P_{p-h}(b+Z)\equiv c' Z \pmod{Z^{R+2}},
+\]
+其中 $c,c'\ne0$。第二式多出的因子 $Z$ 来自模 $p$ 为零的那个整数。
+
+对每个 $0\le t\le m$，$P_{h+m}(T)$ 含因子 $P_h(T+t)$，余因子次数为 $m$。因此其 $m+1$ 阶普通导数在 $a-t$ 处有至少 $R-m$ 重的零点。同理 $P_{p-h+m}$ 的 $m+2$ 阶普通导数在 $b-t$ 处有至少 $R-m$ 重的零点。两个导数均非零，次数分别为 $h-1,p-h-2$，故有 \eqref{eq:jointgap}。
+
+反射给出另一对端点 $(p-1-b,p-1-a)$。若两对不同，置 $d=|a-(p-1-b)|$。因为 $S_j(p-1-b)=(-1)^{j-1}S_j(b)$，连接 $a$ 和 $p-1-b$ 的区间上所有不超过 $R$ 的奇次逆幂和均为零。若 $d\le R$，由 Newton 恒等式递推，区间内各 $i$ 对应的乘积 $\prod_i(1+Z/i)$ 的奇次项全为零。于是区间在取负下不变，其两端的切分点之和必须为 $p-1$，即 $a+(p-1-b)=p-1$，与 $a<b$ 矛盾。因此 $d>R$，又 $p-d\ge h+1>R$。对两种导数，反射得到的两组中心均不重叠，故零点计数均加倍。
+
+特别地，非对称对必须满足 $4B_R\le p-3$。对 $R=R_p$，有
+\[
+ 2\le R\le p-3,\qquad B_R\ge(p-1)/2 .
+\]
+由 \eqref{eq:jointgap}，此时任何两个不同数字若前 $R$ 个逆幂和相同，只可能是 $0,p-1$。
+
+\paragraph{端点对在模素数平方下的分离。}
+置 $R=R_p$，$H=(p-1)/2$，并在有理数中记 $U_j=\sum_{i=1}^{p-1}i^{-j}$。我们证明
+\begin{equation}\label{eq:jointlift}
+ \text{存在 }2\le s\le R\text{ 使得 }\vp(U_s)=1.
+\end{equation}
+反设 $U_j\equiv0\bmod p^2$ 对 $2\le j\le R$ 均成立。将 $2i\bmod p$ 取最小正代表，对逆幂作一次展开可得
+\[
+ 2(2^j-1)U_j\equiv pj\sum_{H<i<p}i^{-j-1}\pmod {p^2}.
+\]
+因此后半区间的第 $3$ 至 $R+1$ 个逆幂和均模 $p$ 为零。反射后前半区间也如此，且前半区间的二次逆幂和为完整二次和的一半，亦为零。
+
+令 $q=\lfloor R/2\rfloor$，$n=H+q<p$，$g=S_1(H)$。由 Newton 恒等式，
+\[
+ P_H(Z)\equiv P_H(0)\sum_{j=0}^{R+1}\frac{(gZ)^j}{j!}
+       \pmod {Z^{R+2}} .
+\]
+记 $\partial$ 为对 $T$ 求导。考虑非零多项式 $Q=(\partial-g)^{q+1}P_n$。若 $g=0$，其次数为 $n-q-1$，否则次数为 $n$。在 $T=-t$ 处展开，$0\le t\le q$，因子 $P_H(T+t)$ 乘以次数 $q$ 的余因子给出 $P_n(T)$。上式中截断指数级数的导数在保留的精度内等于其自身乘 $g$，故每施一次 $\partial-g$ 相当于对余因子求一次导数，同时精度降低一阶。于是 $Q$ 在每个 $-t$ 处具有至少 $R+1-q$ 重的零点，即
+\[
+ (q+1)(R+1-q)\le n=H+q.
+\]
+当 $R=2q$ 时，左端减去 $q$ 等于 $B_R+1>H$。当 $R=2q+1$ 时，左端减去 $q$ 等于 $B_R\ge H$，故只剩下恰好取等的情形
+\[
+ H=(q+1)^2,\qquad p=2(q+1)^2+1,\qquad
+ g\ne0,\qquad
+ \frac{Q(T)}{(-g)^{q+1}}=\prod_{t=0}^q(T+t)^{q+2}.
+\]
+
+为排除取等，比较两个次高项。令 $A=n(n+1)/2$，则 $T^{n-1}$ 的系数给出
+$A-(q+1)n/g=nq/2$，故 $g=2(q+1)/(H+1)=4(q+1)$ 于 $\mathbb F_p$。再比较 $T^{n-2}$ 的系数，有
+\[
+ \frac{A^2-n(n+1)(2n+1)/6}{2}
+ -\frac{(q+1)(n-1)A}{g}
+ +\frac{q(q+1)n(n-1)}{2g^2}
+ =\frac{(nq/2)^2-nq(2q+1)/6}{2}.
+\]
+代入 $n=q-1/2$、$g=4(q+1)$，两边之差为
+\[
+ \frac{(2q-1)(8q^2+8q+5)}{128(q+1)} .
+\]
+第一因子非零，第二因子等于 $4p-8q-7$，故 $p\mid 8q+7$。当 $q\ge3$ 时 $p>8q+7$，而 $q=1,2$ 时分别有 $p=9,19$，也不可能。这证明了 \eqref{eq:jointlift}。
+
+\paragraph{回到分歧数字。}
+考虑任意两条不同的长 $d$ 后缀 $w,v$，共同整数前缀为 $z$。为便于独立核对，写
+\[
+ F(u)=\sum_{l=1}^d p^{l-1}
+  \sum_{\substack{[v_{1:l}]<i\le[w_{1:l}]\\p\nmid i}}\frac1{i+p^l u},
+ \qquad F^{[j]}(z)=[T^j]F(z+T).
+\]
+反向区间按有向和解释。将分母按 $p$ 的幂次分层即得精确公式
+\begin{equation}\label{eq:jointjet}
+ F^{[s-1]}(z)=(-1)^{s-1}p^{sd-1}
+ \big(H_{p^dz+[w]}^{(s)}-H_{p^dz+[v]}^{(s)}\big).
+\end{equation}
+设首次分歧在第 $\lambda$ 位，交换两串使该对数字满足 $a<b$。将第 $s-1$ 阶系数除去符号和 $p^{s\lambda-1}$ 后得到
+\[
+ \sum_{a<i\le b}(i+pz')^{-s}\pmod {p^s}
+\]
+其中 $z'$ 为分歧前的完整整数前缀，因为后续层至少多含因子 $p^s$。
+
+若 $(a,b)\ne(0,p-1)$，由 \eqref{eq:jointgap}，某个 $1\le s\le R_p$ 使上述和模 $p$ 非零，即系数赋值为 $s\lambda-1$。若为端点对，取 \eqref{eq:jointlift} 的 $s$，则
+\[
+ \sum_{i=1}^{p-1}(i+pz')^{-s}\equiv U_s-spz'U_{s+1}\equiv U_s\pmod {p^2},
+\]
+因 $s+1\le p-2$。此时系数赋值为 $s\lambda$。而联合等值条件要求相应赋值至少为 $sd$，所以只剩端点对且 $\lambda=d$。末位为端点对时，各 $1\le s\le R_p$ 的完整逆幂和都模 $p$ 为零，反向断言也成立。定理 \ref{th:joint} 得证。\hfill$\square$
+
+\begin{cor}[普通等值集的退化阶数]\label{cor:jointjet}
+若仅假设两个下标的普通调和数之差具有正赋值，则首次分歧位置满足
+\[
+ \boxed{\displaystyle
+ \lambda=\min_{2\le s\le R_p}
+      \left\lceil\frac{\vp(F^{[s-1]}(z))}{s}\right\rceil .}
+\]
+特别地，出现分歧后，至多检查到 $R_p-1$ 阶就能找到可用的正阶系数。若 $1\le m\le d$ 且所有 $2\le s\le R_p$ 的系数赋值均至少为 $sm$，则前 $m-1$ 位相同，第 $m$ 位若不同只能是端点对。
+\end{cor}
+\begin{proof}
+所有第 $s-1$ 阶系数的赋值均至少为 $s\lambda-1$。普通等值条件排除了由 $s=1$ 取得 $s\lambda-1$ 的可能，故前面的两种情形给出的见证均可取 $s\ge2$。向上取整即得。
+\end{proof}

@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{mut}{HTML}{425D71}
+\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={调和数等值集的计数上界}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}调和数等值集的计数上界}
+\fancyhead[R]{\sffamily\small\color{sea}数论研究稿\quad 2026.12.30}
+\fancyfoot[R]{\sffamily\small\color{mut}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\linespread{1.08}
+\setlength{\parindent}{1.8em}
+\setlength{\parskip}{.15em plus .04em}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{thm}{定理}
+\newtheorem{lem}{引理}
+\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\vp}{v_p}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\begingroup\setlength{\parindent}{0pt}
+{\sffamily\bfseries\color{sea}数论研究稿\quad / \quad 固定素数\hfill 2026 年 12 月 30 日}\par
+\vspace{1.1em}
+{\sffamily\bfseries\fontsize{22}{31}\selectfont\color{ink}调和数等值集的计数上界}\par
+\medskip{\sffamily\large\color{sea}同步重抽、相邻数字块与三条分支的斜率}\par
+\smallskip{\color{sea}\rule{\linewidth}{1pt}}\par
+\medskip
+设 $H_0=0$，$H_n=\sum_{j=1}^n 1/j$。固定素数 $p$，赋值按 $\vp(p)=1$ 归一化，$\vp(0)=+\infty$。用 $J_p(X)$ 统计 $1\le n\le X$ 中满足 $\vp(H_n)\ge1$ 的整数。以下 $\log$ 为自然对数。
+
+\begin{thm}[固定素数的计数界]\label{th:main}
+存在仅依赖 $p$ 的常数 $c_p>0$，使得
+\[
+ \boxed{\ \log(1+J_p(X))\ll_p
+   \log X\exp\!\left(-c_p(\log\log X)^{1/2}\right).\ }
+\]
+特别地，对每个固定 $A>0$，上式左端为 $o_{p,A}(\log X/(\log\log X)^A)$。
+\end{thm}
+
+我们证明一个允许任意非负整数前缀 $b$ 的版本。以从高位到低位的顺序读取长 $N$ 的 $p$ 进制数字串，允许前导零，记 $[x]$ 为字符串 $x$ 表示的整数。设非空集合 $\cS$ 满足
+\begin{equation}\label{eq:equal}
+ \vp(H_{bp^N+[x]}-H_{bp^N+[y]})\ge1
+ \qquad(x,y\in\cS).
+\end{equation}
+对所有 $b,\cS$ 取最大值 $\delta_N=\max N^{-1}\log_p|\cS|$，最大值存在是因为基数只有有限种可能。核心估计为
+\begin{equation}\label{eq:goal}
+ \delta_N\ll_p \exp\big(-c_p(\log N)^{1/2}\big).
+\end{equation}
+
+\paragraph{证明路线。}
+先假定 \eqref{eq:goal} 失败，挑选一列长度，使相邻较短长度上的计数率都不超过当前值的两倍。按这个上界归一化，条件信息量仍有正的均值。接着对所有尺度同步重抽，用条件信息量筛选切口，并在这些切口上比较相邻块的边际信息率。要点是把误差控制在信息率离最近端点的距离以内。最后从三条后缀提取许多单位斜率，用有限循环群的加法能量排除这种情形。
+
+\paragraph{与上轮的关系。}
+上轮研究稿得到归一化上极限至多 $2\log2$。本稿直接从 \eqref{eq:equal} 出发，不把这一上界作为前提。关键改动是对两个端点使用对数、在同一切口固定多尺度标记，以及用一列相邻块控制左侧的变化。最后一节解释如何从 \eqref{eq:goal} 返回原题。
+
+\paragraph{原问题中的常数。}
+取 $A=1$ 得
+\[
+ \lim_{X\to\infty}
+ \frac{\log(1+J_p(X))\log\log X}{\log X}=0.
+\]
+第 3 节与第 4 节处理两个端点附近的信息量变化，第 6 节与第 7 节排除中间区域。附录给出一个一阶导数不够用的具体例子。
+\vfill{\color{sea}\rule{\linewidth}{.5pt}}\par
+{\small\color{mut}本文是待独立核查的证明稿，尚未经同行评议或形式化验证。这里始终先固定素数，结论不包含解集有限性，也不对素数增长时的常数作出保证。}
+\endgroup\newpage
+\section{从反例中选取长度}
+$p=2$ 的情形将在差函数公式后直接排除。以下固定 $p\ge3$。若 \eqref{eq:goal} 失败，对每个 $\gamma>0$，数列
+$\delta_n\exp(\gamma(\log n)^{1/2})$ 无界。令 $\gamma$ 沿正数列趋于零，对每个 $\gamma$ 选择一个新的纪录位置 $N$，使纪录值至少为 $1$，并使 $N\to\infty$。以下极限都沿此列。置
+\[
+ D=\log N,\qquad S=\lfloor D^{1/2}\rfloor,\qquad n_*=\lceil N e^{-3S}\rceil,
+ \qquad U=\min(1,2\delta_N),\qquad L=1+\log(1/U).
+\]
+则
+\begin{equation}\label{eq:record}
+ L=o(S),\qquad \delta_N/U\ge1/2,\qquad
+ \delta_m\le U\quad(n_*\le m<N).
+\end{equation}
+前两式由选取直接得到。对所示 $m$，有 $D^{1/2}-(\log m)^{1/2}=O(1)$，故 $\delta_m\le e^{O(\gamma)}\delta_N$，又 $\delta_m\le1$。这一步只比较已经定义的最大值，不对任一较短长度预设 \eqref{eq:goal}。
+
+\paragraph{短串的支撑。}
+从达到 $\delta_N$ 的集合 $\cS$ 中均匀抽取 $X$。当切口之前的全部数字已知时，切口后一个不越界的 $m$ 位块的所有可能值仍满足 \eqref{eq:equal}，其前缀改为新前缀。事实上 $H_{pn+r}-H_n/p\in\mathbb Z_p$ 对 $0\le r<p$ 成立，故截去末位保持正赋值差条件。由此，对任意 $m<N$ 和任意前缀，条件支撑大小至多
+\begin{equation}\label{eq:fib}
+ p^{Um+n_*}.
+\end{equation}
+$m\ge n_*$ 时指数可直接用 $Um$。此界同样适用于其他满足 \eqref{eq:equal} 的 $m$ 位集合。
+
+\paragraph{尺度和极限次序。}
+主要长度 $k$ 介于 $N e^{-2S}$ 与 $2N e^{-S}$ 之间。中间步骤还允许把这一区间的两个端点分别乘以任意固定的正常数。称这些为允许的长度。对这些长度一致有
+\[
+ n_*+D^{10}=o(Uk),\qquad k/N=O(e^{-S}).
+\]
+以下二进尺度均取 $k=2^j$，在上述区间内有 $O(S)$ 项。将首尾增减固定多项也不影响所用的估计。第 4 节先固定相邻块数 $M$，令 $N\to\infty$，最后才令 $M\to\infty$。沿反例序列的 $o(S)$ 估计允许依赖每个先固定的参数。
+
+\paragraph{信息量。}
+取独立均匀切口 $I\in\{0,\ldots,N-1\}$，令 $P=(I,X_1,\ldots,X_I)$。切口后 $k$ 位记作 $W_k$，之前 $k$ 位记作 $Z_k$，必要时循环读取，$Z_k$ 贴着切口的数字为最低位。记
+\[
+ \sg(Y)=-\log_p\pr(Y=y)|_{y=Y},\qquad \HH(Y)=\E\sg(Y),
+\]
+条件形式同理。一个块的边际信息量按随机串和均匀循环起点计算，先固定长度，再取概率。给定前缀计算的条件信息量则使用完整的 $P$。
+
+
+
+\section{差函数与部分前缀的恢复}
+本节的差函数对任意等值集均适用。设切口后尚有 $d=N-I$ 位，共同前缀的整数为 $z=bp^I+[X_{1:I}]$。对于集合 $\cS$ 中拥有该共同前缀的两个样本的后缀 $w,v$，令 $w_l,v_l$ 为前 $l$ 位的整数，定义
+\[
+ F_{w,v}(u)=\sum_{l=1}^d p^{l-1}
+ \sum_{\substack{v_l<t\le w_l\\p\nmid t}}\frac1{t+p^l u}.
+\]
+上下限倒置时按有向求和解释。按分母中 $p$ 的幂次拆开，$F_{w,v}(z)$ 恰为两个调和数之差乘 $p^{d-1}$。故 $\vp F_{w,v}(z)\ge d$。在 $\Z_p$ 上展开，$F^{[j]}(u)$ 表示 $F(u+T)$ 的 $T^j$ 项系数。它们均为整的收敛幂级数。截断至 $l\le t$ 对第 $j$ 项所造成的误差估值至少 $(j+1)(t+1)-1$。若首次分歧为 $\lambda<\infty$，则
+\begin{equation}\label{eq:jet}
+ \vp F^{[j]}(z)=(j+1)\lambda-1\quad
+ \text{当 }p-1\mid j+1 .
+\end{equation}
+记保留前 $k$ 层的截断为 $F_k$。在 $l=\lambda$ 时，区间内有 $1$ 至 $p-1$ 个同一数字块中的单位，逆 $(j+1)$ 次幂均模 $p$ 同余于 $1$。后续项的估值更高。这也适用于 $F_k$，只要 $k\ge\lambda$。若 $p=2$，则 $j=0$ 时矛盾，故每个等值集至多含一个元素。
+
+\paragraph{根的计数。}
+如果整系数收敛幂级数 $f$ 满足 $f(z)\equiv0\bmod p^m$，$\vp f'(z)=e$，$2e<m$，则模 $p^m$ 的此类根至多 $p^{2e+1}$ 个。事实上同一模 $p^{e+1}$ 类中两根的差必须被 $p^{m-e}$ 整除，直接对两根作差即可。另有 $(F^{[j-1]})'=j F^{[j]}$。
+
+对非零整系数多项式 $f$ 除去系数公共的 $p$ 幂，若模 $p$ 次数为 $r_0$，则对任意正整数 $a$，
+$\vp(f(z))\ge\vp(f'(z))+a$ 且 $f'(z)\ne0$ 的解模 $p^a$ 至多占 $r_0$ 类。事实上，$a=1$ 时数根。若 $c$ 是重数 $e$ 的根，$f(c+pT)$ 归一化后次数至多 $e$，代换把导数条件中的 $a$ 降低一，归纳即可。分母模 $p$ 是非零常数的有理函数可先清分母，在解处乘积法则保证导数赋值不变。
+
+
+
+\begin{lem}[部分恢复]\label{lem:recover}
+设 $\lambda\le k\le d$，置 $b_j=\vp F^{[j]}(z)$，$1\le j\le p-2$。取最小的 $j$ 使 $b_j<k$，若存在则置 $b(k)=b_j$，否则置 $b(k)=k$。给定 $w_k,v_k$ 及 $b(k)$，$z\bmod p^{k-b(k)}$ 至多有 $O_p(1)$ 种可能。对固定后缀对，在任一公比 $2$ 的尺度序列内，无可用 $j$ 的尺度只有 $O_p(1)$ 个。
+\end{lem}
+\begin{proof}
+无可用 $j$ 时恢复长度为零，且 $k\le(p-1)\lambda-1$，由 \eqref{eq:jet} 可知。否则令 $f=F_k^{[j-1]}$，则由截断界有 $\vp f(z)\ge k$ 和 $\vp f'(z)=b_j$，用到 $f'=jF_k^{[j]}$ 以及 $p\nmid j$。$j=1$ 时零阶条件由 $\vp F(z)\ge d$ 给出。$f$ 在 $0$ 展开的第 $a$ 项系数赋值至少为 $(a+j)\lambda-1$，在 $a=p-1-j$ 时取等，因为 $\binom{p-2}{j-1}$ 为单位。更高次项赋值严格更大。清分母不改变归一化后模 $p$ 的次数，故它至多为 $p-1-j$。用第二种根计数并枚举 $j$ 即可。
+\end{proof}
+
+\section{同步重抽与右半块的变化}
+对非空块 $B$，令 $P_B$ 为起点位置及之前的全部数字。定义
+\begin{align*}
+ r(B)&=\min(1,\sg(B)/|B|),&
+ A(B)&=\ind_{\{\sg(B\mid P_B)>D^9\}},\\
+ \ell(B)&=\log(r(B)+U),&
+ u(B)&=-\log(1-r(B)+U),\qquad Q(B)=\ell(B)+u(B).
+\end{align*}
+在切口处取 $B_-=Z_k$，$B_+=W_k$，$B_0=Z_kW_k$，用相应下标表示三个块的量，另记 $A_k=A(W_k)$，$R_k=\sg(W_k)/k$。$A$ 是用原始分布计算的，后续重抽均不改变其定义。允许循环读取时，$P_B$ 仍取原串中起点前的前缀。只在不越界时使用链式法则比较不同块的 $A$。
+
+以下求和都在允许长度中的一列连续二进尺度上进行。可以向两端增补固定多项。每个尺度因边界而舍弃的概率为 $O(k/N)$，这些概率乘以 $O(L)$ 后求和仍为 $o(1)$。取原始分布时，块的起点可按长度作确定的循环平移。
+
+\begin{lem}[右半块]\label{lem:right}
+沿反例序列有
+\begin{align}
+ \sum_k \E(|A_+-A_0|+|A_--A_0|)&=O(1),\label{eq:flag}\\
+ \sum_k \E[A_+|Q_+-Q_0|]&\ll_p L.\label{eq:right}
+\end{align}
+此外，对每个固定 $K\ge1$，有
+\begin{equation}\label{eq:end}
+ \sum_k\E\left[\min\left(2,\frac{\sg(W_k\mid P)}{Uk}\right)
+ \ind_{\{\min(r_+,1-r_+)\le KU\}}\right]\ll_{p,K} L.
+\end{equation}
+\end{lem}
+\begin{proof}
+内部切口上，父块的条件信息量恰为两个子块的条件信息量之和，故 $A_0\ge A_+,A_-$。左右子块与均匀起点的 $k$ 位块同分布，父块与均匀起点的 $2k$ 位块同分布。对期望作差后沿二进尺度求和，只剩首尾两项和边界误差，得 \eqref{eq:flag}。
+
+\paragraph{固定所有尺度的标记。}
+令 $C$ 记录每个所选尺度的 $A_k$、$r_+$ 向下取整至 $N^{-1/10}$ 精度的值以及 $\lfloor\sg(W_k\mid P)\rfloor$。给定切口及前缀后，每个实际块的条件概率至少为 $p^{-N}$，故记录共有 $p^{O_p(D^2)}$ 种可能。给定 $(P,C)$，独立重抽一条完整样本。$V_k$ 表示其切口后 $k$ 位。所有尺度使用同一对样本。三项标记相同保证边际信息率、原条件信息量都相近，同时给定 $(P,C)$ 后两条样本仍独立同分布。
+
+除去总概率至多 $p^{-D^3/2}$ 的例外，有 $\pr(C\mid P)\ge p^{-D^3}$。此时对于 $A_k=1$ 的尺度，给定 $(P,C)$ 后任一可取的 $k$ 位块的概率至多 $p^{-D^9+D^3}$，故两块相同的情形可以忽略，且
+\[
+ \sg(V_k\mid P,C)\ge \sg(V_k\mid P)-D^3\ge\sg(W_k\mid P)-1-D^3 .
+\]
+
+\paragraph{同时编码部分过去和完整过去。}
+以下只计 $k\le I\le N-k$ 且 $A_k=1$ 的情形，简记 $W=W_k$，$V=V_k$。设 $b'=b(k)$ 按引理 \ref{lem:recover} 取值。除总概率为 $O_p(N^{-10})$ 的例外外，在所有这些尺度有
+\begin{align}
+ \sg(V\mid P,C)&\le\sg(V)+\sg(W)-\sg(Z_{k-b'},W)+O_p(D^3),\label{eq:part}\\
+ \sg(V\mid P,C)&\le\sg(V)+\sg(W)-\sg(Z_k,W)+b'+O_p(D^3).\label{eq:whole}
+\end{align}
+长度零的块按空串处理。式 \eqref{eq:part} 的联合信息量按每个确定的长度计算，然后代入实际的 $b'$，并不把 $b'$ 放入条件。
+
+为证两式，分别取 $(m,q)=(k-b',0)$ 和 $(k,b')$。考虑随机量
+\[
+ \frac{p^{-q}\pr(V=v)}
+ {\pr(V=v\mid P,C)\,\pr(Z_m=z'\mid W=w)}
+\]
+在 $v=V,w=W,z'=Z_m$ 的值，事件外或两块相同时取零。给定 $P,C,W$ 对 $v$ 求和约去第一个条件概率，再放宽为对所有 $0\le b'\le k$ 及恢复候选求和。固定 $w,v,b'$ 后 $z'$ 至多有 $O_p(p^q)$ 种。用原始的 $(Z_m,W)$ 分布消去第二个条件概率，具体地，对固定 $b'$，设 $\mathcal Z_{w,v,b'}$ 为可能的恢复类，则期望中这一项至多为
+\[
+ \sum_{w,v}\pr(V=v)p^{-q}
+ \sum_{\substack{z'\in\mathcal Z_{w,v,b'}\\\pr(Z_m=z',W=w)>0}}
+ \frac{\pr(Z_m=z',W=w)}{\pr(Z_m=z'\mid W=w)}
+ \ll_p\sum_{w,v}\pr(V=v)\pr(W=w)=1.
+\]
+所有 $b'$ 合计为 $O_p(k+1)$。马尔可夫不等式及并集界即给出两式。
+
+各边际信息量超出块长的概率尾为 $\pr(\sg(B)>|B|+t)\le p^{-t}$。以下把这些超额限制在 $D^3$ 内即可。由 \eqref{eq:whole} 及共同标记，有
+\begin{equation}\label{eq:step}
+ \frac{\sg(W_k\mid P)}{k}\le 2(r_+-r_0)+\frac{b'}k+\eta_k,\qquad
+ \eta_k=O_p(N^{-1/10}+D^3/k).
+\end{equation}
+对允许的尺度有 $\sum_k|\eta_k|/U=o(1)$。
+
+\paragraph{为什么总损失只有 $O_p(L)$。}
+先证
+\begin{equation}\label{eq:oneside}
+ \sum_k\E[A_+(Q_0-Q_+)_+]\ll_p L .
+\end{equation}
+两对数函数绝对值均至多 $L$，导数至多 $1/U$。在固定的一对完整样本上，无可用导数的尺度只有 $O_p(1)$ 个。其余按所用的 $j$ 分组。固定一组，写 $b'=b_j$。若 $b'=0$，只需使用 \eqref{eq:step} 的误差。若 $b'>0$，则 $b'<k<2b'$ 至多有一个尺度，而在 $k>b'/U$ 的尺度上，$\sum b'/(Uk)=O(1)$。只需处理
+\[
+ 2b'\le k\le b'/U.
+\]
+这里至多有 $O(L)$ 个尺度。对上端的对数，由
+$2r_0\le r_-+r_++O_p(D^3/k)$ 得
+$u_0-u_+\le\log2+O_p(D^3/(Uk))$。上述次可加性来自两边际概率之积除以联合概率的期望至多是 $1$，再加上截断的误差。
+
+对下端的对数，记 $T_k=\ell(Z_kW_k)$。由于 $Z_{k/2}W_{k/2}$ 是 $(Z_{k-b'},W_k)$ 的子块，信息量在投影时不增加。式 \eqref{eq:part} 给出
+\[
+ r(Z_{k/2}W_{k/2})\le 2r_++O_p(N^{-1/10}+D^3/k).
+\]
+故 $T_{k/2}\le\ell_++\log2+o(1)$。同时 $T_k\ge T_{k/2}-\log2$，这只用包含关系，对同一切口逐点成立。于是
+\[
+ (\ell_0-\ell_+)_+\le T_k-T_{k/2}+\log2+o(1).
+\]
+右端去掉误差之后非负，可以补全该区间与所选连续二进尺度序列之交内的所有尺度，即使其中部分尺度没有使用该 $j$ 或 $A_k=0$。求和后只有两端的 $T$ 及 $O(L)$ 个常数项，得到 \eqref{eq:oneside}。所有丢弃事件只涉及有界于 $O(L)$ 的被积量，乘总概率可忽略。
+
+\paragraph{还原两个方向和端点。}
+在 $\sum_k\E[A_+(Q_+-Q_0)]$ 中将 $Q_0$ 前的 $A_+$ 换成 $A_0$，由 \eqref{eq:flag} 花费 $O(L)$。余下的期望差望远镜求和，故 \eqref{eq:oneside} 给出 \eqref{eq:right}。
+
+若 $\min(r_+,1-r_+)\le KU$ 且 $|Q_+-Q_0|\le1$，则
+$|r_+-r_0|\ll_K U|Q_+-Q_0|$，因为两个对数增量同号，靠近相应端点的那一个对数即可控制差值。差大于 $1$ 时直接用截断上界 $2$。在 \eqref{eq:step} 中除以 $U$ 并将左边截到 $2$，再用
+$\sum_k\min(2,b(k)/(Uk))\ll_p L$，该式只对两块不同的尺度求和，按上述分组和几何尾界即得。$A_k=0$ 时左端至多 $D^9/(Uk)$。合并得到 \eqref{eq:end}。
+\end{proof}
+
+
+
+\section{用相邻块控制左半块}
+\begin{lem}\label{lem:adj}
+对任意固定 $\xi>0$，在允许长度内的连续二进尺度上，
+\[
+ \sum_k\pr\{A_+=1,\ |Q_--Q_0|+|Q_+-Q_0|>\xi\}=o(S).
+\]
+\end{lem}
+\begin{proof}
+上端对数比较直接。除去总概率可忽略的例外，由次可加性和算术几何平均不等式，
+\[
+ (u_+-u_-)_+
+ \le 2(u_+-u_0)_++O_p(D^3/(Uk)).
+\]
+确实，$1-r_0+U$ 至少为 $1-r_\pm+U$ 两数均值减去 $O_p(D^3/k)$。由 \eqref{eq:right}，以 $A_+$ 加权后上式左端期望之和为 $O_p(L)$。$A_+u_+$ 与 $A_-u_-$ 同分布，故 \eqref{eq:flag} 给出带权的有符号差之和也是 $O_p(L)$，从而
+$\sum_k\E[A_+|u_+-u_-|]\ll_p L=o(S)$。
+
+对下端对数，先看从左到右的上升。若 $|Q_+-Q_0|\le\zeta$，其中 $0<\zeta<1/10$ 固定，则
+\[
+ r_-+U\ge(2e^{-\zeta}-1)(r_++U)-O_p(D^3/k).
+\]
+因而 $\ell_+-\ell_-\le 4\zeta$ 对足够大的 $N$ 成立。这里始终删去了前述次可加性的例外。为控制下降，取固定的 $M=2^a\ge2$ 个相邻 $k$ 位块 $B_1,\ldots,B_M$，起点均匀。除去总概率 $o(S)$ 的情形，可以同时假定以下各项。
+\begin{itemize}
+\item 所有 $B_i$ 的标记 $A$ 相同，且与整段以及从 $B_M$ 沿同右端点扩大的所有二进祖先相同。
+\item 若标记为 $1$，则 $\ell(B_i)-\ell(B_{i-1})\le4\zeta$ 对 $2\le i\le M$ 成立。沿 $B_M$ 到整段的 $a$ 次扩大，每一步的 $\ell$ 改变量至多为 $\zeta$。
+\end{itemize}
+第一项由 \eqref{eq:flag} 用于相邻块和右端祖先得到。第二项由 \eqref{eq:right} 和刚才的上升界得到。每个位置都是均匀切口的确定平移。在这里 $M,\zeta$ 固定，允许为每个位置单独应用估计。
+
+若标记为 $1$，整段包含第一块，故 $r(B_1)+U\le M(r(B_1\cdots B_M)+U)$，截断也保持此不等式。于是
+\[
+ \ell(B_1)-\ell(B_M)\le\log M+a\zeta .
+\]
+由此，全部向下跳跃的总量至多 $\log M+a\zeta+4M\zeta$。对 $M-1$ 个相邻位置平均，每个位置都有相同分布。于是任意固定 $\eta>0$ 都有
+\[
+ \limsup_{N\to\infty}\frac1S\sum_k
+ \pr\{A_+=1,\ \ell_--\ell_+>\eta\}
+ \ll\frac{\log M+a\zeta+4M\zeta}{(M-1)\eta}.
+\]
+先令 $\zeta\downarrow0$，再令 $M\to\infty$。上升跳跃也由前述估计控制。合并两端对数及 \eqref{eq:right}，引理得证。
+\end{proof}
+
+\section{由相邻块推到任意子段}
+此后取 $\mathcal K$ 为 $Ne^{-2S}\le k\le Ne^{-S}$ 内所有 $2$ 的整数次幂，$|\mathcal K|=S/\log2+O(1)$。记 $d(r)=\min(r,1-r)$。
+\begin{lem}[典型性]\label{lem:typical}
+给定切口及前缀，可再给定附加标记后独立重抽两条串。要求三条样本各自与切口的联合分布和原来相同，并且在每个 $k\in\mathcal K$ 上三者的 $A_k$ 相同。用 $B_l$ 表示切口后的 $l$ 位，$B$ 分别取原后缀 $W$ 和重抽的两个后缀 $V_1,V_2$。固定 $0<\eps\le1$。令 $\mathcal B_k$ 表示至少有一个 $B$ 和一对 $0\le m,l\le2k$ 使
+\[
+ |\sg(Z_m,B_l)-(m+l)R_k|>\eps d(R_k) k.
+\]
+则
+\[
+ \sum_{k\in\mathcal K}\pr\{ A_k=1,\ d(R_k)\ge U,\ \mathcal B_k\}=o(S).
+\]
+联合信息量按该样本自身的循环过去和将来计算。在舍弃切口两侧不足 $2k$ 位的情形后，过去块为共同的 $Z_m$。
+\end{lem}
+\begin{proof}
+在每条样本上，以切口左右各 $2k$ 位构成根块，连续二分至第 $J=\lceil\log_2(256/\eps)\rceil$ 层。根为第零层。对树中每个固定位置，长度随 $k$ 以公比 $2$ 变动，起点是均匀循环切口的确定平移。由 \eqref{eq:flag}，每棵树内任意父子的 $A$ 不同的概率之和为 $O(1)$。三棵树在各自的右侧 $k$ 位块上标记相同，故除去总概率 $o(S)$ 的例外，可以在 $A_k=1$ 时对每条边都用引理 \ref{lem:adj}。固定 $\xi=\eps/(4096J)$，再除去总概率 $o(S)$ 的例外，可使每条边的 $Q$ 差均不超过 $\xi$。
+
+从原 $W_k$ 经公共的 $Z_k$ 到任一树中任一块 $B'$ 最多经过 $4J$ 条边。两个对数增量同号。当 $d(R_k)\ge U$ 时，对应于较近端点的对数给出
+\[
+ |r(B')-R_k|\le(e^{4J\xi}-1)(d(R_k)+U)
+ \le\eps\,d(R_k)/128 .
+\]
+这还保证没有发生信息量上截断。
+\paragraph{从网格到任意长度。}
+除去总概率 $O_p(N^{-10})$，每条样本中所有窗口内的每个连续段及其每一种两段分割均满足
+\[
+ \sg(B)\le |B|+D^2,\qquad
+ \sg(B_1B_2)\le\sg(B_1)+\sg(B_2)+D^2 .
+\]
+第一式用支撑界，第二式用两边际概率之积除以联合概率的期望至多为 $1$，再对多项式个选择取并。空段信息量取零。
+
+任意连续段 $A'$ 的内部完整网格部分是若干个最底层块的并，另有两个边缘残段总长度至多 $8k\,2^{-J}$。当 $R_k\ge1/2$ 时，对残段用支撑界，逐次拼接得到
+\[
+ \sg(A')-|A'|R_k
+ \le \frac{\eps\,d(R_k) k}{32}
+       +8k\,2^{-J}(1-R_k)+O_\eps(D^2).
+\]
+当 $R_k<1/2$ 时，把 $A'$ 向外扩到最近网格点。信息量在扩大时不减，故此时可以把第二项换成 $8k\,2^{-J}R_k$。两种情形下右端均至多 $\eps d(R_k)k/5$，这里用到 $Uk\gg_\eps D^2$。反过来，用根块信息量的下界减去 $A'$ 两侧补段的上述上界和 $2D^2$，得到 $\sg(A')-|A'|R_k\ge-\eps d(R_k)k$。取 $A'=(Z_m,B_l)$ 即可。
+\end{proof}
+
+
+\section{允许熵率趋于端点的循环群估计}
+本节为独立的有限群引理，$U,L,M,D$ 等字母在本节内使用局部定义。关键是当 $h\to0$ 时，把允许的对数损失保持在 $hk$ 的小常数倍。前缀一律由低位向高位读取。对 $A\subset\mathbb Z/p^k\mathbb Z$ 与单位 $r$ 记
+\[
+ E(A,rA)=\#\{(x,x',y,y')\in A^4:x-x'=r(y-y')\}.
+\]
+
+\begin{lem}[定量能量引理]\label{lem:quantenergy}
+给定素数 $p$、$c_0>0$ 和 $0<\sigma<1$，存在常数 $c_*>0$ 满足下列结论。令 $0<h<1$，$H=hk$，$M=\min(H,k-H)$，$1\le d\le c_*M$。设
+\[
+ p^{H-d}\le |A|\le p^{H+d},\quad
+ \#(A\bmod p^j)\le p^{hj+d},\quad
+ \max_{u\bmod p^j}\#\{x\in A:x\equiv u\bmod p^j\}\le p^{H-hj+d}
+\]
+对 $0\le j\le k$ 成立。则满足 $E(A,rA)\ge p^{3H-d}$ 的所有单位 $r$ 在模 $p^{\lfloor\sigma k\rfloor}$ 下合计少于 $p^{c_0H}$ 个剩余类。
+\end{lem}
+
+\begin{proof}
+若不成立，取反例列使 $d=o(M)$，于是 $M\to\infty$。对每个剩余类选一代表，形成斜率集 $\mathcal U$。本节写 $X\lesssim Y$ 表示 $X\le p^{o(M)}Y$，双向成立写作 $X\asymp_*Y$。所有小量对同一轮中的参数一致。
+
+\paragraph{抽取公共集合。}
+置 $n=p^H$，$m=|A|\asymp_* n$。对每个 $r\in\mathcal U$ 可以抽取 $A_r,B_r\subset A$，使得
+\[
+ |A_r|,|B_r|\asymp_* n,\qquad |A_r+rB_r|\lesssim n .
+\]
+给出细节。取 $K=p^{o(M)}\ge2$ 使 $E(A,rA)\ge m^3/K$。将表示数至少为 $m/(2K)$ 的和 $x+ry$ 收入集合 $D$，则 $|D|\le 2Km$。其余各和的表示数平方和不超过 $m^3/(2K)$。取 $x+ry\in D$ 为二分图的边，则边数至少 $m^2/(2K)$。置 $\alpha=1/(4K)$，删除度数小于 $\alpha m$ 的左点，余下至少 $\alpha m^2$ 条边。
+
+随机取右顶点，令其左邻域为 $U$。于是 $|U|\ge\alpha m/2$ 的概率至少 $\alpha/2$。称公共邻居少于 $\beta m$ 的有序左点对为坏对，取 $\beta=\alpha^5/2^{14}$。在 $U$ 中坏对数的期望至多 $\beta m^2$。故可取 $|U|\ge\alpha m/2$ 且坏对数至多 $4\beta m^2/\alpha$。取 $A_r$ 为 $U$ 中坏搭档至多 $\alpha|U|/16$ 的左点，至少占一半。取 $B_r$ 为在 $U$ 中有至少 $\alpha|U|/4$ 个邻居的右点，由左点度数下界得 $|B_r|\ge\alpha m/2$。每个 $(x,y)\in A_r\times B_r$ 有至少 $\alpha|U|/8$ 个选择 $x'\in U$，其中 $x'$ 邻接 $y$ 且与 $x$ 有至少 $\beta m$ 个公共邻居 $y'$。于是
+\[
+ x+ry=(x+ry')-(x'+ry')+(x'+ry)
+\]
+有 $\gtrsim n^2$ 个不同的 $D^3$ 表示，从而 $|A_r+rB_r|\lesssim n$。
+
+对 $A_r\times B_r$ 的指示函数之和取平方和，由柯西不等式可固定 $r_0$，使得对于 $\gtrsim|\mathcal U|$ 个 $r$，两交集 $A_r\cap A_{r_0}$、$B_r\cap B_{r_0}$ 都有 $\gtrsim n$ 个点。记所保留的斜率集为 $\mathcal R$，置 $B=B_{r_0}$。由
+$|S-T|\,|Q|\le |S-Q|\,|Q-T|$，先得 $|B-B|\lesssim n$，再沿集合链
+\[
+ rB,\quad r(B\cap B_r),\quad -(A_r\cap A_{r_0}),\quad r_0 B
+\]
+得到 $|B-(r/r_0)B|\lesssim n$。上述不等式只需为每个差选一个表示并插入任意 $q\in Q$。
+
+对 $r,s\in\mathcal R$，令 $T=(-B)\cup(-(r/r_0)B)\cup(-(s/r_0)B)$，则 $|B+T|\lesssim n$。从而
+\begin{equation}\label{eq:qsmall}
+ |B+B|\lesssim n,\qquad |B+((r-s)/r_0)B|\lesssim n .
+\end{equation}
+为此只需 $|aT-bT|\lesssim n$ 对固定非负整数 $a,b$ 成立，其中倍数指重复求和。选非空 $L\subset B$ 使 $K'=|L+T|/|L|$ 最小。对任意有限集 $C$，依次加入各个 $L+c$，设新贡献为 $L_c+c$。在 $L+T+c$ 中，$(L\setminus L_c)+T+c$ 已被覆盖，故新贡献至多 $K'|L_c|$。求和得 $|L+T+C|\le K'|L+C|$，迭代后再用差集不等式即可。
+
+
+\paragraph{小和集的熵增量。}
+令 $X,Y$ 独立均匀取自 $B$，从低到高给数字编号 $0,\ldots,k-1$，记 $f_i=\HH(X_i\mid X_{<i})$。由投影及纤维界，$X\bmod p^j$ 的最大原子至多 $p^{-hj+o(M)}$，支撑至多 $p^{hj+o(M)}$。故
+\begin{equation}\label{eq:qregular}
+ \sum_{i<j} f_i=hj+o(M)\qquad(0\le j\le k).
+\end{equation}
+将数字分成长度一或二的不交块。对每块，给定两个输入各自在此块之前的低位，块和计算中的进位只是一个平移。记 $\mu,\nu$ 为两个输入在给定低位后的块分布，它们是独立同分布的随机概率向量。对长为 $l$ 的块，在 $\mathbb Z/p^l\mathbb Z$ 上记
+\[
+ \Delta=\E\!\left[\HH(\mu*\nu)-\frac{\HH(\mu)+\HH(\nu)}2\right]\ge0 .
+\]
+给定两个输入的低位也确定了输出的低位，所以由链式法则，对每种分割有 $\sum\Delta\le\HH(X+Y)-\HH(X)=o(M)$，末式用到 \eqref{eq:qsmall}。
+
+对单数字块，置 $f=\E\HH(\mu)$。我们证明有仅依赖 $p$ 的常数 $c_p>0$ 使
+\begin{equation}\label{eq:qlingain}
+ \Delta\ge c_p\min(f,1-f).
+\end{equation}
+先处理两个端点。若 $f\to0$ 且 $\Delta=o(f)$，由 $\E|\HH(\mu)-\HH(\nu)|\le 2\Delta$ 得 $\E|\HH(\mu)-f|=o(f)$。故以概率趋于一，$\HH(\mu),\HH(\nu)$ 均为 $(1+o(1))f$。固定这样的两分布，分别将最大原子平移至 $0$。独立抽取的数字 $U,V$ 各自非零的概率是 $O_p(f/\log(1/f))$，因为错误率 $q$ 满足二元熵 $\HH_{\rm b}(q)\le \HH(\mu)$ 或 $\HH_{\rm b}(q)\le \HH(\nu)$，且 $q\le 1-1/p$。若 $U+V\ne0$，给定和至多再支付一位，若和为零则只需判别两者是否均非零，再在均非零时支付一位。故令 $w=\pr(U+V=0,\ U\ne0)$，则
+\[
+ \HH(U,V\mid U+V)\le\pr(U+V\ne0)+\HH_{\rm b}(w)+w=o(f),
+\]
+这里 $w=O_p(f^2/\log^2(1/f))$。于是这些典型对上 $\HH(\mu*\nu)\ge (2-o(1))f$，与 $\Delta=o(f)$ 矛盾。
+
+若 $f\to1$，记均匀分布为 $u$。由均匀点处的二阶展开及单纯形紧性，
+$1-\HH(\mu)\asymp_p\|\mu-u\|_2^2$。从
+$\mu*\nu-u=(\mu-u)*(\nu-u)$ 及独立性得
+$1-\E\HH(\mu*\nu)\ll_p(1-f)^2$，故此端也成立。
+
+最后说明紧性论证。取有限概率单纯形上概率测度的弱极限，$\Delta$ 和各位条件熵的均值均连续。若极限 $\Delta=0$，熵的严格凹性要求几乎每一对 $\mu,\nu$ 中的 $\mu$ 都被 $\nu$ 支撑的差平移后保持不变，反之亦然。因此两者各自在同一子群的陪集上均匀，由独立性该子群固定。单数字情形只有 $f=0,1$ 两种可能，得到 \eqref{eq:qlingain}。二位情形的两个逐位条件熵均值只能是 $(0,0),(0,1),(1,1)$。特别是两位分别满足 $f_i\ge 3/4,\ f_{i+1}\le1/4$ 时，此块 $\Delta$ 有只依赖 $p$ 的正下界。
+
+令 $e_i=\ind_{\{f_i>1/2\}}$。分别用单数字分割和两种奇偶起点的二位分割，得到
+\begin{equation}\label{eq:qbinary}
+ \sum_{i<k}|e_i-f_i|=o(M),\qquad
+ \#\{0\le i<k-1:e_i\ne e_{i+1}\}=o(M).
+\end{equation}
+这里 $1$ 变 $0$ 的次数由二位块估计和第一式控制，$0$ 变 $1$ 至多多一次。
+
+\paragraph{众多位移。}
+对不同的 $r,s\in\mathcal R$ 置 $q=(r-s)/r_0$，$t=\vp(q)<\sigma k$。在 $X+qY$ 第 $i\ge t$ 位给定 $X_{<i},Y_{<i-t}$，此位是两独立数字分别乘以单位后相加再平移。因此其条件熵均值至少为 $\max(f_i,f_{i-t})$。对 $i<t$ 仅有 $X_i$。再由 \eqref{eq:qsmall} 得 $\sum_{t\le i<k}(f_{i-t}-f_i)_+=o(M)$。结合 \eqref{eq:qregular}、\eqref{eq:qbinary} 可知
+\begin{equation}\label{eq:qperiod}
+ \sum_{0\le i<k-t}|e_i-e_{i+t}|=o(M).
+\end{equation}
+记所有这样的 $t$ 构成 $\mathcal T$。从低位向高位读取 $\mathcal R$ 的数字树，只能在 $\mathcal T$ 所列的层次分支。因此 $|\mathcal T|\ge\log_p|\mathcal R|\ge c_0 H-o(M)$。
+
+
+\paragraph{把近似周期扩展为区间。}
+将 $e_i$ 延拓为实线上的阶梯函数 $e$，在 $[i,i+1)$ 上为 $e_i$，在 $[0,k)$ 外为零。则
+\begin{equation}\label{eq:qinterval}
+ \int_J e=h|J|+o(M)\qquad\big(J\subset[0,k)\text{ 为任意区间}\big).
+\end{equation}
+置 $a=(1-\sigma)/20$。可从长度 $ak$ 的一个区间中选取 $\mathcal T_0\subset\mathcal T$，使 $|\mathcal T_0|\ge c_1H$，其中 $c_1>0$ 只依赖 $c_0,\sigma$。令 $\mathcal D=\mathcal T_0-\min\mathcal T_0$，$L=\max\mathcal D\le ak$。由 \eqref{eq:qperiod}，对 $d=t-\min\mathcal T_0\in\mathcal D$，先比较 $e(x)$ 和 $e(x+t)$，再比较 $e(x+t)$ 和 $e(x+d)$，得
+\[
+ \int_0^{20ak}|e(x)-e(x+y)|\,dx=o(M)
+ \qquad(y\in U=\mathcal D+[0,1]).
+\]
+从 $d$ 到 $d+[0,1]$ 的延拓用到跃点总数为 $o(M)$。
+
+固定 $I=[5ak,10ak]$。以下对任一固定正整数 $m_0$ 构造实数位移集 $V$，其每个 $y$ 都满足
+\begin{equation}\label{eq:qmoved}
+ \int_I |e(x)-e(x+y)|\,dx=o(M).
+\end{equation}
+若 $m_0(L+1)\le ak$，取 $V=m_0 U$ 即 $m_0$ 重和集。逐次相加时中间位移均在 $[0,ak]$ 内，故 \eqref{eq:qmoved} 成立。其长度 $|V|\ge m_0|U|\ge m_0 c_1H$，因为实线上两个非空紧集之和的长度至少是两者长度之和，分别平移到两端即可。
+
+若 $m_0(L+1)>ak$，在周长 $L$ 的圆上取 $U\cap[0,L]$ 的 $m_0$ 重和集，再取其在 $[0,L)$ 内的代表为 $V$。每次累加后若需减 $L$，可用 $L\in\mathcal D$ 再作一次比较。全部中间位移不超过 $2L$，因而 \eqref{eq:qmoved} 仍成立。此时
+\[
+ |V|\ge\min\{L,\ m_0(|\mathcal D|-1)\}.
+\]
+这里圆上有限个区间的和集不等式可用素数阶等距网格证明。令网格点数 $q$ 为素数趋于无穷，将各输入限制到网格，使用 $|\mathcal A+\mathcal B|\ge\min(q,|\mathcal A|+|\mathcal B|-1)$，最后乘 $L/q$ 取极限。此有限不等式在两集大小之和超过 $q$ 时由平移求交即得，否则若和集能装进大小 $l=|\mathcal A|+|\mathcal B|-2$ 的集合 $C$，则 $\prod_{c\in C}(x+y-c)$ 在 $\mathcal A\times\mathcal B$ 上为零。其 $x^{|\mathcal A|-1}y^{|\mathcal B|-1}$ 项系数应由两次拉格朗日插值给出零值，却等于非零的 $\binom{l}{|\mathcal A|-1}$。插值时也可先按两个集合的消去多项式取余，最高总次数的目标系数不变。
+
+取子列使 $h$ 有极限。若 $h\to0$，则 $H=o(k)$，第二种构造中 $L>ak/m_0-1\gg k$，故两种情形均有 $|V|\ge m_0c_1H/2$。对每个 $y\in V$，由 \eqref{eq:qinterval}、\eqref{eq:qmoved} 得
+\[
+ \int_I e(x)e(x+y)\,dx\ge 5aH-o(M).
+\]
+然而对此式左边在整条实线上关于 $y$ 积分至多为 $(H+o(M))^2$。取固定 $m_0$ 足够大即矛盾。
+
+若 $h$ 的极限为正，则 $L\ge|\mathcal D|-1\gg k$。取足够大的固定 $m_0$，第二种构造给出 $V$ 在 $[0,L)$ 中满测度。对 $x\in I$ 且 $e(x)=1$，由 \eqref{eq:qinterval} 知
+$\int_0^L |e(x)-e(x+y)|\,dy=(1-h)L+o(M)$。这样的 $x$ 占 $5aH+o(M)$ 的长度。因此 \eqref{eq:qmoved} 左边在 $0\le y<L$ 上的平均值至少为
+$5ah(1-h)k-o(M)\gg M$，矛盾。这也覆盖了 $h\to1$ 的情形。
+\end{proof}
+
+
+
+\section{三条分支与中间区域的排除}
+\begin{lem}\label{lem:polar}
+存在只依赖于 $p$ 的常数 $C_p\ge1$，使得以下事件
+\[
+%
+ \mathcal E_k=\{d(R_k)\ge C_p U,\ A_k=1\}
+\]
+满足
+\[
+ \sum_{k\in\mathcal K}\pr(\mathcal E_k)=o(S).
+\]
+\end{lem}
+
+\begin{proof}
+若 $p=2$，两个不同样本在首次分歧时即与 \eqref{eq:jet} 的零阶公式矛盾。以下取 $p\ge3$。记 $\tau=C_p U$，可设 $\tau\le1/2$，否则结论显然。
+
+\paragraph{一次记录所有尺度的标志。}
+给定 $P$ 后，再给定所有 $k\in\mathcal K$ 的 $A_k$ 和 $\ind_{\mathcal E_k}$ 构成的标记 $C$。条件于 $(P,C)$，取原样本与另两份独立同分布的重抽样本。三条后缀记为 $W,V_1,V_2$，其长度 $l$ 的初段记为 $W_l,V_{1,l},V_{2,l}$。这三条完整样本与切口各自的联合分布均保持不变。记 $\lambda_i$ 为 $W,V_i$ 的首次分歧位置，相同时置为 $\infty$。所有尺度均使用这同一组三条后缀。
+
+标志至多有 $2^{O(D^2)}$ 种，故 $\pr(C\mid P)<p^{-D^3}$ 的样本总概率至多 $p^{-D^3/2}$。其余情形下，若 $\mathcal E_k$ 成立，给定 $(P,C)$ 后每个 $k$ 位初段的概率至多 $p^{-D^9+D^3}$。此时有只依赖 $p$ 的正常数概率满足
+\[
+ \lambda_1,\lambda_2\le k,\qquad\lambda_1\ne\lambda_2 . \tag{*}
+\]
+确实，在三者尚有相同初段时，给定这个初段，下一位的最大原子 $u$ 至少为 $1/p$。若 $u<1$，给定该位三者不全相同，则恰有两者相同的概率至少为
+$3u^2(1-u)/(1-u^3)\ge 1/p^2$。对首次不全相同的位置求和，由置换对称性，原样本属于相同两者的概率为 $2/3$。任意指定的两者在前 $k$ 位完全相同的概率至多 $p^{-D^9+D^3}$。因为 $\mathcal E_k$ 由标记确定，只需估计 $\mathcal E_k$ 与 $(*)$ 同时发生的概率之和。
+
+\paragraph{排除例外尺度。}
+设 $z$ 为共同整数前缀，令
+\[
+ F_i^*=F_{W,V_i},\qquad d_i=(F_i^*)',\qquad
+ \mathcal D=d_1'd_2-d_2'd_1.
+\]
+取只依赖于 $p$ 的充分小常数 $\epsilon>0$，最后确定其大小。舍弃切口左右不足 $2k$ 位的情形，概率总和 $O(e^{-S})$。由引理 \ref{lem:typical}，舍弃概率总和为 $o(S)$ 的例外后，在 $\mathcal E_k$ 上可同时使用
+\begin{equation}\label{eq:qtyp}
+ |\sg(Z_m,B_l)-(m+l)R_k|\le\epsilon k\min(R_k,1-R_k)
+ \quad(0\le m,l\le 2k),
+\end{equation}
+其中 $B$ 依次取 $W,V_1,V_2$。在计算联合概率时，各样本都使用自身的循环过去块。保留的切口上三者的过去块相同。
+
+再考虑下列与尺度无关的量
+\[
+ \lambda_i,\quad
+ \vp((F_i^*)^{[j]}(z)),\quad
+ \vp(\mathcal D^{[j]}(z))\qquad (i=1,2,\ 0\le j\le2p+2).
+\]
+对每个固定样本，每个量落在 $[t,T]$ 中的尺度数均为 $O(\log(1/(\epsilon\tau)))$，其中
+$t=\epsilon\tau k,\ T=k/(\epsilon\tau)$。这是对有限的正数取二进对数直接得到的，零与无穷都无需排除。故再舍弃概率总和为 $O_{p,\epsilon}(L)=o(S)$ 的例外，可以假定每个量均小于 $t$ 或大于 $T$。尤其是 $(*)$ 给出 $\lambda_i<t$。
+
+\paragraph{固定尺度及计数精度。}
+下面证明在每个 $k$ 上剩余的概率均小于 $k^{-2}$。反设不然，按 $R_k$ 分成宽度 $1/k$ 的小区间，取一格使概率至少为 $1/(2k^3)$。令 $h\in[\tau,1-\tau]$ 是该格内一个实际取值，置
+\[
+ \rho=\min(h,1-h),\qquad H=hk,\qquad n=p^H,\qquad
+ \Delta=\epsilon\rho k+2Uk+n_*+\log_p(2k).
+\]
+由 \eqref{eq:record} 和所选尺度，有 $n_*+\log_p(2k)=o(Uk)$。取 $C_p$ 足够大，由 $\rho\ge C_p U$ 可保证 $\Delta\le 2\epsilon\rho k$。本节余下用 $A\lesssim B$ 表示 $A\le Bp^{O_p(\Delta)}$，反向记为 $\gtrsim$。全部隐常数与 $\epsilon,\tau,h$ 无关，有限次相乘、取固定幂或吸收 $k$ 的固定幂仍服从这一约定。
+
+由 \eqref{eq:qtyp}，每个出现的 $(Z_m,B_l)$ 在原边际分布中的概率为 $p^{-h(m+l)+O_p(\Delta)}$，故共有 $\lesssim p^{h(m+l)}$ 种。固定 $B_a$ 后的 $B_{a+b}$ 至多有 $\lesssim p^{hb}$ 种，因为可用初段概率上界除以延伸概率下界。对 $Z_a$ 的低位固定后也有同样结论。另外，给定 $Z_l,W_l$ 后，$V_{i,l}$ 的选择至多为 $p^{O_p(\Delta)}$。事实上，可将整数前缀改成 $[Z_l]$，前 $l$ 层的差函数模 $p^l$ 不变，所有这些后缀与给定的 $W_l$ 组成一个等值集。由 \eqref{eq:fib} 可知基数至多为 $p^{2Uk+n_*}$。以下每次估计长度至多 $2k$ 的等值集纤维均用此界。
+
+\paragraph{一阶导数与导数比。}
+预先取 $\epsilon$ 足够小，使 $T/t=(\epsilon\tau)^{-2}$ 超过下文所需的各个只依赖 $p$ 的常数。先剔除 $\vp(d_i(z))>T$ 的情形。若 $p=3$，则 $\vp(d_i(z))=2\lambda_i-1<2t<T$，这一事件为空。若 $p\ge5$，由 \eqref{eq:jet}，在这种情形下，有最小的 $2\le j\le p-2$ 使 $\vp((F_i^*)^{[j]}(z))<t$，因为 $j=p-2$ 时的赋值不超过 $(p-1)t$ 且不在 $[t,T]$ 中。于是 $(F_i^*)^{[j-1]}(z)$ 模 $p^{2k}$ 为零，导数的赋值小于 $t$。仅用 $W_k,V_{i,k}$ 即可计算这个同余，因截断误差赋值至少 $j(k+1)-1$。由根计数，$Z_{2k}$ 至多有 $p^{O_p(\Delta)}$ 种选择，允许枚举 $j$ 和导数的赋值。因此 $(Z_{2k},W_k)$ 至多有 $\lesssim n^2$ 种，每种概率 $\lesssim n^{-3}$，例外概率 $\lesssim n^{-1}$。
+
+此后 $\vp(d_i(z))<t$。为控制 $\mathcal D$，取 $n_1=p-2,n_2=2p-3$。依 \eqref{eq:jet}，
+\[
+ \vp(d_i^{[a-1]}(z))=(a+1)\lambda_i-1+\vp(a)
+ \qquad (a=n_1,n_2).
+\]
+上述四个系数构成的二阶行列式中，两项的赋值不同，因为 $\lambda_1\ne\lambda_2$，故行列式赋值为 $O_p(t+1)$。若 $\mathcal D$ 在 $z$ 的第 $0$ 至 $2p$ 阶系数赋值均大于 $T$，由 $(d_1/d_2)'=\mathcal D/d_2^2$，$d_1/d_2$ 的第 $1$ 至 $2p$ 阶系数赋值均至少为 $T-O_p(t+1)$。这是因为 $1/d_2^2$ 的第 $j$ 阶系数赋值至少为 $-(j+2)\vp(d_2(z))$。乘回 $d_2$ 即与上述行列式矛盾。
+
+故若 $\vp(\mathcal D(z))>T$，取最小的 $j\ge1$ 使 $\vp(\mathcal D^{[j]}(z))<t$。此时 $\mathcal D^{[j-1]}(z)$ 模 $p^k$ 为零，导数的赋值小于 $t+O_p(1)$。$\mathcal D$ 的各因子至少含一个导数，故只要 $W_{k/2},V_{1,k/2},V_{2,k/2}$ 即可计算此同余。给定 $Z_{k/2},W_{k/2}$，两个 $V$ 块至多有 $p^{O_p(\Delta)}$ 种选择，根计数使 $Z_k$ 至多也有 $p^{O_p(\Delta)}$ 种选择。这样 $(Z_k,W_{k/2})$ 至多有 $\lesssim n$ 种，而每种的概率 $\lesssim n^{-3/2}$。总例外概率 $\lesssim n^{-1/2}$。选取 $\epsilon$ 充分小时，以上例外总和小于 $1/(4k^3)$。余下均有
+\begin{equation}\label{eq:qwr}
+ \vp(d_1(z)),\ \vp(d_2(z)),\ \vp(\mathcal D(z))<t .
+\end{equation}
+
+\paragraph{在稍低精度上分离斜率。}
+由余下概率及单个概率上界，有 $\gtrsim n^4$ 对不同的 $(W_{2k},Z_{2k})$。每对取一个实现它的样本，按
+\[
+ (W_k,Z_k,V_{1,k},V_{2,k})
+\]
+分组，称为首段记录。这样的记录至多有 $\lesssim n^2$ 个，每个记录的延伸对至多有 $\lesssim n^2$ 个。因此至少有 $\gtrsim n^2$ 个记录各自拥有 $\gtrsim n^2$ 个延伸对。此处用到的初等事实是，若总和至少为 $L$，项数至多为 $m$，每项至多为 $u$，则至少 $L/(2u)$ 项不小于 $L/(2m)$。
+
+固定 $W_k=w$，使仍有 $\gtrsim n$ 个这样的记录。再固定
+$(Z_{3k/4},V_{1,3k/4},V_{2,3k/4})$，由前面的选择数界，仍可保留 $\gtrsim n^{1/4}$ 个记录。每个 $Z_{7k/8}$ 值对应 $\lesssim n^{1/8}$ 个记录，因为 $Z_k$ 可按低位延伸来计数，两个 $V$ 块的选择数均至多为 $p^{O_p(\Delta)}$。故可保留 $\gtrsim n^{1/8}$ 个记录，其 $Z_{7k/8}$ 两两不同。
+
+用 $z_0=[Z_k],v_i=[V_{i,k}]$ 表示记录内的整数，$w$ 也表示整数。记 $f_i$ 为 $F_i^*$ 截至 $k$ 层的差函数，置 $u_i=f_i'(z_0)$。令 $q_i$ 为 $F_i^*$ 截至 $3k/4$ 层后的导数，故 $q_i$ 在所有记录上是同一个函数。由截断界，
+\[
+ u_i\equiv q_i(z_0)\pmod {p^{3k/2}},\qquad
+ \vp((q_1'q_2-q_2'q_1)(z_0))<t,
+\]
+第二式用到 \eqref{eq:qwr} 以及 $z\equiv z_0\bmod p^k$。故 $e_i=\vp(u_i)<t$ 对所有记录有同一取值，因为低 $3k/4$ 位已经固定。定义单位
+\[
+ r=\frac{u_1/p^{e_1}}{u_2/p^{e_2}}\pmod {p^k}.
+\]
+对两个记录有 $3k/4\le s=\vp(z'_0-z_0)<7k/8$。将 $q_i(z'_0)$ 在 $z_0$ 展开，得
+\[
+ \vp(q_1(z'_0)q_2(z_0)-q_2(z'_0)q_1(z_0))<s+t .
+\]
+确实，一阶项的赋值小于 $s+t$，其余项赋值至少为 $2s$。改回各自的 $u_i$ 不影响该估计。除以相应的 $p$ 幂及单位得到 $\vp(r'-r)<7k/8+t<15k/16$。因此有至少 $p^{H/16}$ 个单位斜率在模 $p^{15k/16}$ 下两两不同。
+
+\paragraph{固定一组集合。}
+对整数前缀 $a\ge0$ 及 $0\le x<p^k$，写
+\[
+ T_a(x)=p^{k-1}H_{ap^k+x}-H_a/p\pmod {p^k}.
+\]
+减去 $H_a/p$ 后为 $p$ 进整数。这里保留之前所有完整块中分母不被 $p^k$ 整除的项，故 $T_a(0)$ 不一定为零。令 $x$ 为 $W$ 的第 $k+1$ 至 $2k$ 位的整数，$y_i$ 为两个 $V_i$ 对应的整数，$z\equiv z_0+p^kb\bmod p^{2k}$。则
+\[
+ T_{v_i}(y_i)\equiv T_w(x)+u_i b+c_i\pmod {p^k},\qquad
+ c_i=f_i(z_0)/p^k\bmod p^k .
+\]
+事实上 $F_i^*(z)$ 模 $p^{2k}$ 为零，前 $k$ 层等于 $f_i(z_0)+p^kbu_i$ 模 $p^{2k}$，故 $c_i$ 有定义。第 $k+1$ 至 $2k$ 层除以 $p^k$ 后，在分母中丢掉 $p^l z$ 不影响模 $p^k$ 的值，恰得到 $T_w(x)-T_{v_i}(y_i)$。更后各层模 $p^{2k}$ 消失。
+
+令 $A$ 为全部保留记录及其延伸中 $T_w(x)$ 的并集。对一个记录，令 $B_i$ 为 $T_{v_i}(y_i)$ 的集合，$C_0$ 为 $b$ 的集合。各集合的大小均 $\lesssim n$，这是给定 $k$ 位后的延伸数界。$T_w$ 的每个纤维由等值集假设至多有 $p^{O_p(\Delta)}$ 个点。因此每个记录都有 $\gtrsim n^2$ 个不同的 $(s,b)\in A\times C_0$ 满足
+\[
+ s+u_i b+c_i\in B_i\qquad (i=1,2),
+\]
+尤其 $|A|\gtrsim n$。还要注意 $T_w(x)$ 模 $p^j$ 只依赖 $x$ 的前 $j$ 位，恰为用 $j$ 替换 $k$ 后的同一映射。这由逐层展开直接得到。该映射的纤维大小仍为 $p^{O_p(\Delta)}$ 以内。给定 $w$ 后，$x$ 的前 $j$ 位至多有 $\lesssim p^{hj}$ 种，每种至多有 $\lesssim p^{h(k-j)}$ 个典型延伸。因此
+\[
+ |A\bmod p^j|\lesssim p^{hj},\qquad
+ \max_{a\bmod p^j}\#\{s\in A:s\equiv a\bmod p^j\}\lesssim p^{H-hj}
+ \qquad(0\le j\le k).
+\]
+
+\paragraph{能量矛盾。}
+对每个记录，先按 $b$ 用柯西不等式，得到 $\gtrsim n^3$ 个三元组 $(s_1,s_2,b)\in A^2\times C_0$，使 $s_i+u_i b+c_i\in B_i$。再按两个像在 $B_1\times B_2$ 中的位置求平方和，得到 $\gtrsim n^4$ 个解满足
+\[
+ s_i-s'_i\equiv u_i(b'-b)\pmod {p^k}\qquad(i=1,2).
+\]
+给定四元组 $(s_1,s_1',s_2,s_2')$，至多有 $|C_0|p^{e_1}\lesssim n$ 对 $(b,b')$。因而有 $\gtrsim n^3$ 个不同四元组满足
+\[
+ (s_1-s_1')/p^{e_1}\equiv r(s_2-s_2')/p^{e_2}
+ \pmod {p^{k-\max(e_1,e_2)}}.
+\]
+
+取模 $p^k$ 的最小非负代表，令 $A_i^*=\{\lfloor s/p^{e_i}\rfloor:s\in A\}$。所计两对数的低位分别相同，故上式正是取整后的差同余。每个取整后四元组至多合并了 $p^{O_p(\Delta)}$ 个原四元组。把同余的精度提升到 $k$，解数至多再损失 $p^{\max(e_1,e_2)}$ 倍，因为可将低精度下每个 $x-ry$ 的表示数按高位分组，再用柯西不等式比较平方和。因此
+\[
+ \#\{(x,x',y,y')\in(A_1^*)^2\times(A_2^*)^2:x-x'=r(y-y')\bmod p^k\}\gtrsim n^3.
+\]
+并集 $A^*=A_1^*\cup A_2^*$ 与记录无关，且 $\gtrsim n$、$\lesssim n$ 两个基数界及前述的两条低位投影界对它都成立。确实，舍去 $e_i$ 位后可先枚举这 $e_i$ 位并应用原集合在 $\min(k,j+e_i)$ 位上的界，损失至多 $p^{O_p(\Delta)}$ 倍。
+
+综上，$A^*$ 的能量 $E(A^*,rA^*)\gtrsim n^3$ 对至少 $p^{H/16}$ 个模 $p^{15k/16}$ 互异的单位 $r$ 成立。各计数界中的指数误差均不超过 $C'_p\Delta$，常数 $C'_p$ 与 $\epsilon$ 无关。先取 $\epsilon$ 充分小，再取本引理中的 $C_p$ 充分大，便有 $C'_p\Delta\le 2C'_p\epsilon\min(H,k-H)$，满足引理 \ref{lem:quantenergy} 取 $c_0=1/16$、$\sigma=15/16$ 时的误差要求，矛盾。
+
+由此每一尺度剩余概率小于 $k^{-2}$，其和为 $o(1)$。加回前面舍弃的例外并使用 $(*)$，即得所求。
+\end{proof}
+
+
+\section{反例的矛盾与原题}
+记 $G_k=\min(2,\sg(W_k\mid P)/(Uk))$。对于 $k\in\mathcal K$，由引理 \ref{lem:right} 的 \eqref{eq:end}，取 $K=C_p$，两个端点区域的 $\E G_k$ 之和为 $O_p(L)=o(S)$。在余下区域有 $d(R_k)>C_pU$。若 $A_k=0$ 则 $G_k\le D^9/(Uk)$，若 $A_k=1$ 则应用引理 \ref{lem:polar}，得到
+\[
+ \sum_{k\in\mathcal K}\E G_k=o(S).
+\]
+另一方面，令 $\alpha_i$ 为第 $i$ 位给定全部更早数字的条件信息量。逐样本有 $\sum_i\alpha_i=\log_p|\cS|=N\delta_N$，且 $\E\alpha_i\le1$。在不回绕的切口上，$\sg(W_k\mid P)$ 是相应的 $k$ 个 $\alpha_i$ 之和。对所有不回绕起点求平均，每个位置应出现 $k$ 次，边界总计少于 $2k^2$ 次。因此
+\[
+ \E[\ind_{\{I\le N-k\}}\sg(W_k\mid P)]\ge k\delta_N-2k^2/N.
+\]
+给定前缀后支撑至多为 $p^{Uk}$，所以信息量超过 $Uk+t$ 的条件概率至多为 $p^{-t}$。除以 $Uk$ 并截到 $2$ 只损失 $O_p(1/(Uk))$ 的期望。由 $k/(NU)=o(1)$ 得
+\[
+ \E G_k\ge\delta_N/U-o(1)\ge 1/2-o(1)
+\]
+对 $k\in\mathcal K$ 一致。这与 $|\mathcal K|\asymp S$ 及前面的总和上界矛盾，证明了 \eqref{eq:goal}。
+
+取 $b=0$，$N=\lfloor\log_p X\rfloor+1$，将 $0$ 及全部满足条件的正整数下标写成 $N$ 位串，就得到一个大小为 $1+J_p(X)$ 的等值集。用 $N\log p=\log X+O_p(1)$ 和 $\log N=\log\log X+O_p(1)$ 即得定理 \ref{th:main}。对于任意固定 $A>0$，$A\log y=o(\sqrt y)$，取 $y=\log\log X$ 便得到所述的小 $o$ 推论。\hfill$\square$
+
+\paragraph{结论的边界。}
+这里的 $c_p$ 是存在性常数。论证没有给出对特定 $p$ 有效的数值或起始 $X$。即使具有这样的上界，仍可能有无限个很稀疏的下标。消除所有无限分支需要额外的约束。
+
+\paragraph{起点与核查。}
+本稿沿用 \href{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d/boyd.tex}{luyifan314，调和数的模素数等值集与 Boyd 猜想，研究稿 03，提交 \texttt{b4b67c7}} 的差函数与随机切口框架，并发展上轮研究稿《调和数等值集的分支限制与计数常数》中的三分支方法。本文重证所需的辅助结果。建议重点核查式 \eqref{eq:part} 的变长恢复、式 \eqref{eq:oneside} 的尺度求和、引理 \ref{lem:quantenergy} 在 $h$ 趋近两端时的误差，以及最后的斜率分离。
+
+
+\clearpage
+\appendix
+\section{两项代数核验}
+下列实验只用于发现有限参数下的计算错误。程序不参与正文的逻辑推导，不能验证极限、条件化与能量估计。
+
+\paragraph{前缀恢复。}
+设 $q=p^k$，给定 $0\le v<w<q$ 和 $0\le z<q$。直接计算
+\[
+ \Phi(T)=p^{k-1}\sum_{v<t\le w}\frac1{q(z+T)+t}\pmod {p^k}.
+\]
+若 $t=p^e u$ 且 $p\nmid u$，先约去 $p^e$，再将
+$p^{k-1-e}/(u+p^{k-e}(z+T))$ 在 $T=0$ 展开。程序枚举每个 $z,w$，按常数项将下标分组，逐对检查 $\Phi(0)\equiv0$ 的情况。若前 $p-2$ 个正阶中首次非零者为 $j$，其赋值为 $b'$，则按 $(w,v,b',j)$ 分组，检查 $z\bmod p^{k-b'}$ 至多出现 $p-1-j$ 类。这直接检验引理 \ref{lem:recover} 证明中的逐阶计数。
+
+\begin{center}\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{ccl}
+\hline
+素数 $p$ & 枚举的 $k$ & 所有长度合计的 $(z,w)$ 数\\
+\hline
+$3$ & $1$ 至 $5$ & $66\,429$\\
+$5$ & $1$ 至 $4$ & $406\,900$\\
+$7$ & $1$ 至 $3$ & $120\,099$\\
+$11$ & $1$ 至 $2$ & $14\,762$\\
+$13$ & $1$ 至 $2$ & $28\,730$\\
+\hline
+\end{tabular}
+\end{center}
+合计 $636\,920$ 组输入，遇到 $1\,206\,772$ 对常数项相等的下标，其中 $448\,356$ 对可以恢复正长度的过去。这批小参数中，可恢复的情况均使用一阶导数。
+
+\paragraph{一个需要二阶导数的例子。}
+另取 $p=29$，$k=3$，$w=5046$，$v=927$，$z=9$，直接展开得到
+\[
+ \big(\Phi(0),\Phi^{[1]}(0),\Phi^{[2]}(0)\big)
+ \equiv (0,0,19343)\pmod {29^3},\qquad 19343=23\cdot29^2 .
+\]
+因此第一阶不够，第二阶恢复一位。程序遍历 $0\le z<29$，常数项与一次项同时消失的剩余类只有 $9$。
+
+\paragraph{第二个数字块的线性化。}
+再按固定随机种子，对 $(p,k)=(3,3),(5,2),(7,2),(11,1),(13,1)$ 各抽取 $300$ 组参数。程序用原始调和差逐项求和，同第 7 节除去等值假设前的展开比较。即对 $z=z_0+p^k b$，比较
+\begin{align*}
+ &p^{2k-1}(H_{zp^{2k}+wp^k+x}-H_{zp^{2k}+vp^k+y})\\
+ &\qquad\equiv F_k(z_0)+p^k\big(bF_k'(z_0)+T_w(x)-T_v(y)\big)\pmod {p^{2k}},
+\end{align*}
+其中 $F_k$ 由 $w,v$ 表示的两个 $k$ 位串给出。全部 $1\,500$ 次比较相符。复跑命令为 \texttt{python3 check\_decay.py}，需要开启断言。
+
+\end{document}

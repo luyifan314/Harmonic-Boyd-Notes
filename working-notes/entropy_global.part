@@ -1,0 +1,51 @@
+\section{全局推论：固定素数的首项常数}
+\begin{thm}\label{th:global}
+对于每个固定素数 $p$，所有满足 \eqref{eq:equal} 的集合均有
+\[
+ \boxed{\ \log_p|\cS|\le(2\log 2+o_p(1))\,\frac{N}{\log N}\ } .
+\]
+特别地，若 $J_p(X)=\#\{1\le n\le X:\vp(H_n)\ge1\}$，则
+\[
+ \limsup_{X\to\infty}
+  \frac{\log(1+J_p(X))\log\log X}{\log X}\le 2\log2=1.38629436\ldots .
+\]
+\end{thm}
+
+\begin{proof}
+引理 \ref{lem:fiber} 给出 $G_k$ 的一致尾界。若越过串尾，只需把回绕部分视为已知，再把尚未知的部分作为一个连续块；$k<N/2$ 时这一处理有效。因而对 $N^a\le k\le N^b$，存在常数 $C=C_{p,a}$ 使
+$\pr(G_k>C+t)\le p^{-tk/\log N}$。由推论 \ref{cor:main}，
+\begin{equation}\label{eq:low}
+ \E\big[G_k\,\ind_{\{R_k>\tau\}}\big]=o(1)\qquad(\tau>0).
+\end{equation}
+这里仍然对随机二进尺度取平均。
+
+现在将引理 \ref{lem:full} 中的信息量截断反过来用。取 $0<\beta,\tau<1/2$，仍令 $B_k=E_k\cap\{L_k>\beta k\}$、$A_k=E_k\setminus B_k$，但改取 $f(t)=\min(t,\tau)$。由 \eqref{eq:code} 逐样本有
+\begin{align*}
+ \ind_{A_k}\ind_{\{\sg(V)\le\tau k\}}
+ \frac{\sg(V\mid P)}k
+ &\le \ind_{A_k}\left[f(\sg(V)/k)-f(\sg(Z)/k)\right]\\
+ &\quad+\frac{(\sg(Z)-\sg(Z\mid W))_++\ind_{A_k}L_k}{k}
+ +D'_k,\quad \E D'_k\ll_p\frac{\log(2k)}k .
+\end{align*}
+当 $\sg(V)>\tau k$ 时方括号非负，其余情形只对被减项作上截断，不会减小右端。由于 $V,W$ 同分布，\eqref{eq:low} 保证恢复左端被删去的高信息量部分后，在全部所选尺度求和只增加 $o(1)$。具体地，$G_k$ 的定义多出 $\log N$ 因子，平均换成求和时只乘 $O(\log N)$。如引理 \ref{lem:full}，低概率的 $B_k$、相同后缀及边界所造成的损失合计为 $o(1)$，恢复代价合计 $\ll_p\beta$，方括号的贡献合计至多 $O_p(\tau+\tau/\beta)$。
+
+正部互信息项无需截断。将其负部的期望 $O_p(1)$ 除以 $k$ 后求和为 $o(1)$，因此其总贡献至多
+\[
+ \sum_{k=2^s,\ N^a\le k\le N^b}\frac{2h_k-h_{2k}}k+o(1)
+ =2\left(\frac{h_{k_{\min}}}{k_{\min}}
+ -\frac{h_{2k_{\max}}}{2k_{\max}}\right)+o(1)\le2+o(1).
+\]
+链式法则给出的左边下界是
+\[
+ \left(\frac{(b-a)\log N}{\log2}+O(1)\right)\frac{\log_p|\cS|}{N}-o(1).
+\]
+取 $\tau=\beta^2$，依次令 $N\to\infty$、$\beta\to0$、$a\downarrow0$、$b\uparrow1$ 得第一式。第二式只需取 $M=0$，令 $N$ 为满足 $p^N>X$ 的最小正整数，在下标集合中加入 $0$，并利用 $N\log p=\log X+O_p(1)$。
+\end{proof}
+
+\paragraph{比较及限度。}
+作为比较，起点稿定理 C 对 $5\le p\le10^6$ 的计算辅助渐近常数是 $\log32+\tfrac12$；本文推导中的 $2\log2$ 不使用有限素数枚举。这里的改善只涉及渐近常数，没有给出有效的起始 $X$。若想把 $O_p(N/\log N)$ 改进为 $o_p(N/\log N)$，仍需进一步控制低信息量区域的互信息总贡献。循环群引理的傅里叶质量含有 $h(1-h)$，不能把 $h=0$ 代入。本文没有排除无限分支。
+
+\medskip
+\noindent\textbf{起点文献。}
+\href{https://github.com/luyifan314/Boyd-Rigidity/blob/b4b67c757272c3d621efbe76f490c3ba38525b9d/boyd.tex}{luyifan314，调和数的模素数等值集与 Boyd 猜想，研究稿 03}，2026 年 12 月 30 日。本文沿用其切口、差函数和等值集框架；有关新推导的正确性和首创性仍需核查。
+\end{document}
