@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={整数计算与解树复核}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}整数计算与解树复核}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数的调和等值集\qquad 第七稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}固定素数的整数运算与解树复核}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+这部分独立于前文的渐近推导。程序以零前缀、零目标直接枚举正整数解。对 $p<1000$ 的 $167$ 个奇素数，除 $397$ 外，本次均走到了空层。这 $166$ 个素数的正整数解数合计为 $69\,887$，同一个整数若对应不同素数则分别计数。下表列出其中的一些例子。对 $p=2$，正整数的首位只能是 $1$，而 $H_1$ 不是解，故无正整数解。
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{r|rrrrrrr}
+$p$ & $3$ & $7$ & $11$ & $83$ & $127$ & $631$ & $661$\\\hline
+首个无解的位数 & 4&7&30&339&146&94&174\\
+全部正整数解数 &3&13&638&43\,038&3\,515&1\,865&8\,545
+\end{tabular}
+\end{center}
+对 $397$，本次单独计算到 $650$ 位，累计 $185\,150$ 个解，第 $650$ 层仍有 $410$ 个。该行仅为截断计数。作为外部对照，Carofiglio、Cherubini、Gambini 在
+\href{https://doi.org/10.1017/S0004972725100154}{Bull. Aust. Math. Soc. 113 (2026), 15--25} 的观察 2.1 中已报告 $p=397$ 的完整计数 $701\,533$，也给出上表中 $11,83,127$ 的结果。本次计算用于检验相同问题下的递推实现，不主张刷新枚举纪录。
+
+\section{为什么可以在第一空层停止}
+对 $z\ge0$，$0\le e<p$，定义
+\[
+ L_e(z)=H_{pz+e}-H_z/p=\sum_{1\le j\le pz+e,\ p\nmid j}1/j\in\Z_p .
+\]
+若 $pz+e$ 是解，则 $H_z=p(H_{pz+e}-L_e(z))\in p\Z_p$。故所有较短的非空前缀均是解。从根 $(0,0)$ 开始，首位禁止 $0$，之后每一位允许 $0$。若给定 $y=-H_z/p$，则子节点存在当且仅当 $y\equiv L_e(z)\equiv H_e\pmod p$，新状态为
+\[
+ (pz+e,\ (y-L_e(z))/p).
+\]
+计划检验至第 $N$ 层时，父状态在第 $i$ 层只需模 $p^{N-i}$ 保存，每次除法恰好损失一位精度。无正节点的层以后的全部层都空，因而这种终止给出的是精确有限性证明。若仅达到预设精度且仍有节点，则不能作此推断。
+
+\section{大整数上的计算}
+设 $f(z)=L_0(z)$。模 $p^N$ 下按单位块展开，
+\[
+ f(z)\equiv\sum_{r=0}^{N-1}(-p)^r
+ \left(\sum_{a=1}^{p-1}a^{-r-1}\right)
+ \sum_{j=0}^{z-1}j^r\pmod{p^N}.
+\]
+幂和在 $r=0$ 时按 $z$ 理解。右端是次数至多 $N$ 的有理系数多项式。为高效求值，使用牛顿基 $\binom{z}{k}$。
+
+\paragraph{直接幂和实现。}
+\texttt{verify.py} 和 \texttt{extend.py} 使用
+\[
+ \sum_{j=0}^{z-1}j^r=\sum_{k=0}^{r}k!\,S(r,k)\binom{z}{k+1},
+\]
+其中 $S(r,k)$ 为第二类斯特林数。由第二类斯特林数展开和逐项求和得到。前者在小整数上还用精确有理数的分子检验所有正整数至 $400$，另把完整单位块求值与直接求逆相比较。后者先按模 $p$ 筛选可用数字，再对部分块通分。它对 $p=83$ 算到第 $220$ 层，每层新增与累计数均和下述实现一致。
+
+\paragraph{有限差分实现。}
+\texttt{fast.cpp} 和 \texttt{powers.cpp} 直接在 $z=0,\ldots,N$ 取值，牛顿系数是 $\Delta^k f(0)$。将其除以 $k!$ 转成降阶乘基时，多保留 $\vp(N!)$ 位计算原值，即总精度为 $N+\vp(N!)$ 位。除法合法，因上式中每个 $k\ge1$ 的牛顿系数来自 $r\ge k-1$，各项至少含 $p^{k-1}(k-1)!$ 的整倍数，且 $k-1\ge\vp(k)$。这里把几何展开先延长到防护精度再比较差分。降阶乘系数转换后保留 $N$ 位即可，在整数点与原函数模 $p^N$ 一致。再以普通幂基分组求值。第一份程序对末尾 $e$ 个单位现场通分，另一份事先对各 $e$ 加入
+\[
+ \sum_{a=1}^e\sum_{j=0}^{N-1}(-p)^j a^{-j-1}z^j.
+\]
+这两种版本都只做整数运算。对 $p=397$，前一个版本运行到 $640$ 位，后一个运行到 $650$ 位。重叠的 $640$ 层计数逐层相符。各个深度首个数字到末位的树计数见压缩包内逐层日志。
+
+\section{对局部引理的复核}
+\texttt{verify.py} 同时枚举 $3\le p\le31$ 的奇素数，取 $z\bmod p^2$、$w\ne v$ 和平移 $a$，共 $57\,854\,324$ 组。按三层单位和分拆逐组检验《用三个数字检验跨区间的线性混合》定理 1 所禁止的构型，出现数为零。先以首位同余排除不可能的组，再检查每一行的调和值像集能否包含所需平移，允许最后一位任意变化。另用列举的小型前缀树检验主文第 2 节的循环覆盖不等式，共 $9\,394$ 次。小树的对数使用浮点数和容差，不参与精确解树计数。这些检验不能代替全体素数或无限尺度的证明。
+\end{document}

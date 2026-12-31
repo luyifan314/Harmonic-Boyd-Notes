@@ -1,0 +1,38 @@
+Three-digit obstruction
+p= 3  cases=       162  pass_first=      54  forbidden=0
+p= 5  cases=      2500  pass_first=     500  forbidden=0
+p= 7  cases=     14406  pass_first=    2058  forbidden=0
+p=11  cases=    146410  pass_first=   29282  forbidden=0
+p=13  cases=    342732  pass_first=   43940  forbidden=0
+p=17  cases=   1336336  pass_first=  117912  forbidden=0
+p=19  cases=   2345778  pass_first=  178334  forbidden=0
+p=23  cases=   6156502  pass_first=  316342  forbidden=0
+p=29  cases=  19803868  pass_first= 1268228  forbidden=0
+p=31  cases=  27705630  pass_first= 1847042  forbidden=0
+Circular covering
+covering checks 9394 binary-model bound 0.2852971100
+Original Boyd tree through 80 digits or exhaustion. Positive roots only.
+p= 3  levels=  4  nodes=     3  end=    0  closed=True  max=22
+p= 5  levels=  3  nodes=     3  end=    0  closed=True  max=24
+p= 7  levels=  7  nodes=    13  end=    0  closed=True  max=102728
+p=11  levels= 30  nodes=   638  end=    0  closed=True  max=1011849771855214912968404217247
+p=13  levels=  3  nodes=     3  end=    0  closed=True  max=168
+p=17  levels=  3  nodes=     3  end=    0  closed=True  max=288
+p=19  levels=  8  nodes=    25  end=    0  closed=True  max=848874360
+p=23  levels=  3  nodes=     3  end=    0  closed=True  max=528
+p=29  levels=  5  nodes=    18  end=    0  closed=True  max=695552
+p=31  levels=  7  nodes=    26  end=    0  closed=True  max=886725671
+p=37  levels=  4  nodes=    15  end=    0  closed=True  max=50641
+p=41  levels=  3  nodes=     3  end=    0  closed=True  max=1680
+p=43  levels=  5  nodes=    27  end=    0  closed=True  max=2359785
+p=47  levels=  7  nodes=    24  end=    0  closed=True  max=10776888210
+p=53  levels=  6  nodes=    17  end=    0  closed=True  max=414839198
+p=59  levels=  7  nodes=    23  end=    0  closed=True  max=42176361744
+p=61  levels=  4  nodes=    13  end=    0  closed=True  max=226972
+p=67  levels=  3  nodes=     3  end=    0  closed=True  max=4488
+p=71  levels=  8  nodes=    45  end=    0  closed=True  max=9094138358932
+p=73  levels=  3  nodes=     3  end=    0  closed=True  max=5328
+p=79  levels=  3  nodes=     3  end=    0  closed=True  max=6240
+p=83  levels= 80  nodes=  3605  end=   78  closed=False  max=3359135147690165784603883739402741994204486060787830834949849131834034186938828915069057839004701702937526713395960856351130988252274466709100068224964447
+p=89  levels=  4  nodes=     7  end=    0  closed=True  max=704942
+p=97  levels= 11  nodes=    74  end=    0  closed=True  max=73068455829392952709

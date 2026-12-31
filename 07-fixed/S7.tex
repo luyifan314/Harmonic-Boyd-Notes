@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={调和状态的多次回访与逆向恢复}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}调和状态的多次回访与逆向恢复}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数的 Boyd 计数\qquad 第七稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}利用三次回访消去未知的调和状态}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+固定奇素数 $p$。记 $H_n=\sum_{a=1}^n1/a$，$H_0=0$。将 $0\le n<p^N$ 写成长 $N$ 的数字串 $e_1\ldots e_N$，高位在前，允许前导零。令 $z_0=0$，$z_{i+1}=pz_i+e_{i+1}$，$y_i=-H_{z_i}/p$。对 $H_n\in p\Z_p$ 的解，所有 $y_i\in\Z_p$，因为
+\[
+ y_i-py_{i+1}=L_{e_{i+1}}(z_i),\qquad L_e(z)=H_{pz+e}-H_z/p\in\Z_p .
+\]
+\section{不要求回访间距的界}
+\begin{thm}\label{main}
+令 $M,S,R\ge1$ 为整数。对每个位置 $i=0,\ldots,N$，预先给出至多 $R$ 个函数组成的表 $\mathcal F_i$，各函数形如
+\[
+ F(x)=a x+b+pQ(x),\qquad a\in\Z_p^\times,\quad b\in\Z_p,\quad Q\in\Z_p[X].
+\]
+允许次数任意大。计数满足下述条件的解，即存在至多 $S$ 个状态参数 $\theta_1,\ldots,\theta_S\in\Z_p$，使得除至多 $B$ 个例外位置外，每个 $i$ 均满足
+\[
+ y_i\equiv F_i(\theta_{c_i})\pmod{p^M},\qquad
+ F_i\in\mathcal F_i,\quad 1\le c_i\le S .
+\]
+参数、选择及例外均可逐串决定。这样的解数 $\mathcal N$ 满足
+\[
+ \boxed{\displaystyle
+ \log_p(1+\mathcal N)\ll_p S+B+(1+N/M)\log(2NR).}
+\]
+\end{thm}
+取表中只有恒等函数。此时只需要整条轨道模 $p^M$ 出现至多 $S$ 个不同值，出现位置完全任意。若取 $M=\lceil N^{1/2}\rceil$、$S=\lceil N^{1/2}\rceil$、$B=0$，这部分解的对数为 $O_p(\sqrt N\log(2N))$。若 $M=N$，该界改为 $O_p(S+\log(2N))$。
+
+\paragraph{三次回访为何有用。}
+最简单的情形是 $y_i\equiv y_j\equiv y_\ell\bmod p^M$，$i<j<\ell$。此时
+\[
+ y_i-p^{j-i}y_j\equiv\frac{1-p^{j-i}}{1-p^{\ell-j}}(y_j-p^{\ell-j}y_\ell)\pmod{p^M}.
+\]
+等式两侧都只需区间内的数字及左侧前缀作为输入。右侧前缀又比左侧多出至少一位，从而产生严格的高次项赋值差。这个消元步骤无需先写下任何状态值，也允许 $\ell=N$。
+
+\newpage
+\section{允许任意未来区间的恢复引理}
+对一段数字 $U=u_1\ldots u_d$，记 $w_a$ 为其前 $a$ 位的整数值，$w_0=0$。置
+\[
+ T_U(X)=\sum_{a=1}^d p^{a-1}L_{u_a}(p^{a-1}X+w_{a-1}).
+\]
+若 $U$ 为第 $i+1$ 位至第 $j=i+d$ 位，则 $T_U(z_i)=y_i-p^d y_j$。下文称系数均属于 $\Z_p$ 且趋于零的幂级数为整收敛级数。该类级数对复合封闭，由模每个 $p^m$ 先取多项式再复合即可。
+
+\begin{lem}\label{root}
+令 $r=p(p-1)$。固定非空数字串 $U,V$，取 $d=|U|$，任意整收敛级数 $P$。若 $M\ge2r$，则
+\[
+ T_U(x)\equiv P\big(T_V(p^d x+w_d)\big)\pmod {p^M}
+\]
+中的 $x\in\Z_p$ 在模 $p^h$ 下至多有 $r$ 种取值，其中 $h=\lfloor M/(2r)\rfloor$。
+\end{lem}
+\begin{proof}
+按同稿《调和状态的线性递推与临界轨道》引理 1，$L_e$ 为整收敛级数，在任意中心展开的 $k$ 次系数（$k\ge1$）赋值至少 $k-1-\vp(k)$，当 $p-1\mid k$ 时取等。故 $T_U$ 的首项在阶 $r$ 的系数赋值恰为 $r-2$，所有更高阶系数赋值均较大。后者在 $r<k<p^2$ 时用 $\vp(k)\le1$，在 $k\ge p^2$ 时用 $k-1-\vp(k)\ge p^2-3$。其余项各自的 $k$ 次系数赋值至少 $k+1$。右侧在任意中心的 $k$ 次系数赋值至少 $dk\ge k$，对 $P$ 的次数无要求。故两侧之差 $f$ 也有同样的阶 $r$ 结论。
+
+把 $f$ 除去系数公共的 $p$ 幂后，模 $p$ 的非零多项式次数至多 $r$。在任一深度 $a<h$ 的球上，$f(c+p^a X)$ 的 $r$ 次系数赋值为 $r-2+ar<M$，故归一化后模 $p$ 的根包含所有可能子球。重数为 $s$ 的根所给子球在再次归一化后次数至多 $s$，因为在该根平移展开时 $s$ 次系数为单位、缩放后所有更高次系数都被 $p^{s+1}$ 整除。逐层累加次数可得深度 $h$ 处至多有 $r$ 个候选球。
+\end{proof}
+
+\paragraph{更一般的形式。}
+引理中的右侧还可换成任意多个未来区间增量 $y_j-p^{\ell-j}y_\ell$ 的整系数多项式，只要每个 $j>i$。每个输入中的 $x$ 都以 $p^{j-i}x$ 的形式出现，因而右侧阶 $k$ 系数仍被 $p^k$ 整除。
+
+\newpage
+\section{消元与逆序计数}
+\begin{proof}[定理 \ref{main} 的证明]
+设 $M\ge2r$，否则直接计数全部 $p^N$ 种数字串。对每条可行串固定一套见证。每一类 $c_i$ 中，只留下最后两个位置作为无法使用的位置，若不足两个则全部留下。计入原本的例外，总共至多 $2S+B$ 个位置无法使用。对其余每个 $i$ 都有 $i<j<\ell\le N$，三位置同类且非例外，设 $d=j-i$，$s=\ell-j$。记
+\[
+ D_1=F_i-p^d F_j,\qquad D_2=F_j-p^s F_\ell .
+\]
+$D_2$ 仍形如 $aX+b+pQ(X)$，$a$ 是单位。它有整收敛级数逆映射。事实上以 $X_0=0$ 开始，作
+\[
+ X_{m+1}(Y)=a^{-1}(Y-b-pQ(X_m(Y))).
+\]
+相邻两次多项式之差的所有系数都被 $p^m$ 整除，故极限为整收敛级数，代入即得逆映射，唯一性由压缩性给出。令 $P=D_1\circ D_2^{-1}$，则
+\[
+ y_i-p^d y_j\equiv P(y_j-p^s y_\ell)\pmod {p^M}.
+\]
+这条同余只用三位置及三函数，不需记录类号或该类参数。
+
+现在从 $i=N$ 向左走，保持第 $i+1$ 至第 $N$ 位数字已知。每一步先写一个标志。若 $i$ 无法使用，则直接存第 $i$ 位，令 $i$ 减一。否则写下 $j,\ell$、三函数的表内编号。两段数字 $U,V$ 已由后缀确定，用引理 \ref{root} 再写一个至多 $r$ 种的候选球编号，即恢复截至 $i$ 的末 $\min(h,i)$ 位。使 $i$ 相应减少，至零停止。
+
+每个无法使用的位置最多付常数位，成功步骤每次付 $O_p(\log(2NR))$ 位，至多 $1+N/h$ 次。给定各表后该描述可从右向左唯一解码，取固定宽度字段便得计数界。
+\end{proof}
+\paragraph{全体解必须面对的另一种情形。}
+例如取 $R=1$、恒等函数表，$M=\lceil N^\sigma\rceil$，$0<\sigma<1$。若沿某子列 $\log_p(1+J_p(p^N-1))=N^{1-o(1)}$，则对任何固定 $0<\tau<1$，该子列上除比例至多 $p^{-N^{1-o(1)}}$ 的解以外，所有解都必须见到超过 $N^{1-\tau}$ 个不同的模 $p^M$ 状态。定理没有给出这些少回访轨道的上界，因此未解决原问题的无条件固定幂次节约。
+\end{document}

@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={固定素数下的分支集中与短块熵}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}固定素数下的分支集中与短块熵}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数下的全体解\qquad 第七稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}分支集中的代价与短块熵的乘积界}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+设 $p$ 为固定奇素数，$H_a=\sum_{i=1}^a1/i$，$H_0=0$，$J_p(Y)$ 计数 $1\le a\le Y$ 中满足 $\vp(H_a)\ge1$ 的整数。给定任一非负整数 $b$，设 $\cS$ 为长 $n$ 的 $p$ 进制串集，高位在前，允许前导零，$[w]$ 表示整数值。只要求
+\[
+ \vp(H_{bp^n+[w]}-H_{bp^n+[v]})\ge1\qquad(w,v\in\cS).
+\]
+取 $b=0$，把零和不超过 $Y$ 的全部解写成长 $n=\lfloor\log_p Y\rfloor+1$ 的串，即得 $|\cS|=1+J_p(Y)$。下文假定 $|\cS|>1$。所有不标底的对数均为自然对数。
+
+\paragraph{两个可从解集计算的量。}
+均匀取 $X\in\cS$，令 $g=n^{-1}\log_p|\cS|$。以 $\sg(U\mid V)$ 表示实际取值的负 $p$ 底条件对数概率。令
+\[
+ \alpha_i=\sg(X_i\mid X_{1:i-1}),\quad
+ \mu(B)=\sum_{i\in B}\alpha_i,\qquad \sum_i\alpha_i=ng.
+\]
+$B$ 表示位置段，也用来指其数字。取独立均匀循环起点读取 $K$ 位块 $V_K$。记 $I(w)=-\log_p\PP(V_{|w|}=w)$，$h_K=\E I(V_K)/K$。定义
+\[
+ A_K=1+\E\left[\frac{\mu(V_K)}{Kg}\log\frac{\mu(V_K)}{Kg}\right],
+ \qquad B_K=1+\log(1+h_K/g).
+\]
+按 $0\log0=0$ 解释。$A_K-1$ 是按新增信息抽取窗口起点相对均匀起点的平均相对熵，$h_K$ 还计入了过去的数字在窗口中再次出现所提供的信息。
+\begin{thm}\label{main}
+令 $L=1+\log(1/g)$。对每个整数 $1\le K\le n$，均有
+\[
+ \boxed{\displaystyle \log(n/K)\ll_p L+A_K B_K.}
+\]
+\end{thm}
+对任何固定 $0<\sigma<1$，若有一个 $K\le n^{1-\sigma}$ 满足 $\min(A_K,B_K)\le C$，则存在 $\eta=\eta(p,\sigma,C)>0$ 使 $\log_p|\cS|\ll_{p,\sigma,C} n^{1-\eta}$。更一般地，若该最小值为 $O(L^\gamma)$，$0\le\gamma<1$，则
+\[
+ g\ll\exp\{-c(\log n)^{1/(1+\gamma)}\}.
+\]
+这些是有条件的推论。对原题的全部解尚未证明其中任何一个额外假设。本文沿用第三稿第 4 节的部分恢复和第 8 节的三分支局部排除。两项输入的原始证明随源文件附上。研究稿未经过同行评议或形式化验证。
+\newpage
+\section{可直接推出的无条件限制}
+由凸性 $1\le A_K\le A_1$。单个数字的条件信息满足 $\PP(\alpha_i>1+s)\le p^{-s}$，故 $\E\alpha_i^2\ll_p1$。在按质量加权的分布下用对数凹性，
+\[
+ A_K\le1+\log\frac{\E\mu(V_K)^2}{K^2g^2}\ll_p L,\qquad 1\le B_K\le 1+\log(1+1/g)\ll L.
+\]
+这证明第一页的条件推论。一般情形给出 $g\ll_p\exp(-c_p\sqrt{\log n})$。
+
+\begin{cor}\label{nec}
+若某列解集满足 $L=o(\log n)$，则对任意固定 $0<\sigma<1$，所有 $K\le n^{1-\sigma}$ 均须满足
+\[
+ A_K\gg_{p,\sigma}\frac{\log n}L,\qquad
+ \frac{h_K}{g}\ge \exp\left(c_{p,\sigma}\frac{\log n}{A_K}\right).
+\]
+\end{cor}
+第六稿的均方根估计允许罕见但信息很大的窗口拉高均方根。这里第二个限制直接涉及香农熵的一次平均。证明的关键是用实际的 $\mu$ 与 $I$ 相除，再按质量取样。
+
+\paragraph{只看条件支撑和一次熵的版本。}
+记 $f(K)$ 为所有固定前缀下长 $K$ 等值集的最大 $p$ 底对数基数除以 $K$。不回绕的段给定之前的全部数字后，条件支撑至多 $p^{K f(K)}$。这是因为 $H_{pa+d}-H_a/p\in\Z_p$，删除等长末段仍保持等值性质。为避免假定短串可延长，取
+\[
+ C_K=\max_{1\le j\le K} j f(j).
+\]
+将回绕段分为两段，条件支撑尾界给 $\PP(\mu(V_K)>2C_K+2s)\le 2p^{-s}$。用 $\E\mu(V_K)=Kg$，在 $a=2C_K+C_p(1+\log^+(1/(Kg)))$ 以上积分该尾界，取 $C_p$ 足够大，得 $\E\mu(V_K)^2\ll_p aKg$。因而
+\[
+ A_K\ll_p 1+\log\left(1+\frac{1+C_K}{Kg}\right).
+\]
+若 $\log_p|\cS|=nf(n)$ 且 $f(j)j^\theta\le f(n)n^\theta$ 对 $j\le n$ 成立，$0<\theta<1$，则 $C_K\le gK(n/K)^\theta$。因此在 $Kg\ge1$ 时有 $A_K\ll_p1+\theta\log(n/K)$。
+
+\section{以分支质量抽样}
+反设定理不成立，沿一列反例记
+\[
+ m=n/K,\quad D=\log m\to\infty,\quad L+A_KB_K=o(D),\quad F=\log(2n),\quad U=g/D^2.
+\]
+则 $g=m^{-o(1)}$。先取串，再以概率 $\alpha_x/(ng)$ 取点，切口在 $x$ 之后，记为星号分布。独立取 $T$ 在 $[Km^{1/4},Km^{1/2}]$ 上按 $\dd T/T$ 归一化抽样，允许两端乘固定正常数。令 $k=16\lfloor T/16\rfloor$。
+所涉长度在 $[Km^{1/5},Km^{3/5}]$ 内，故至少 $n^{1/5}$。因 $\E\alpha_i\le1$，星号点距任一端点不足 $C Km^{3/5}$ 的概率为 $O_C(m^{-2/5}/g)$。除概率 $O_p(n^{-12})$ 的整串外，所有循环段及其拆分同时满足
+\[
+ I(B)\le|B|+O_p(F),\quad I(B_1B_2)\le I(B_1)+I(B_2)+O_p(F),\quad
+ I(B)\ge\mu(B)-O_p(F)
+\]
+其中末式只对不回绕段使用。第一式由支撑尾界，后二式分别用边际概率乘积除以联合概率、边际概率除以条件概率的期望至多为一，再对多项式个选择取并。由均匀循环起点，信息量在包含下单调。
+
+\paragraph{一次熵给出的尾界。}
+记 $I_x(t),M_x(t)$ 为以 $x$ 结束、长 $\lfloor t\rfloor$ 的左块的 $I,\mu$。定义
+\[
+ J_x(t)=I_x(t)+U\lfloor t\rfloor,\quad N_x(t)=M_x(t)+U\lfloor t\rfloor,
+ \qquad Q_x(t)=\log^+\frac{J_x(t)}{N_x(t)} .
+\]
+对于 $K\le l\le n/4$ 的整数，$s\ge0$，有
+\begin{equation}\label{weak}
+ \PP_*(Q_x(l)>s)\ll (h_K/g)e^{-s}.
+\end{equation}
+固定一条串，把右端点分在两个半圆中，各自从右向左贪心选取最靠右的坏点，选到 $x$ 后删去以它结束的长 $l$ 段中全部坏点。每组内选中段互不相交，包含该组所有坏点，且每段有 $M_x(l)<e^{-s}I_x(l)$。
+每个选中段含于至少 $l$ 个长 $2l$ 的循环块中，每个大块至多含每组的两个选中段。故坏点总质量至多为
+$4e^{-s}l^{-1}\sum_{y=1}^n I_y(2l)$。除以 $ng$ 并取平均，用 $h_{2l}\le h_K$ 即得 \eqref{weak}。这里熵率单调来自循环平稳性和给定更多过去使条件熵不增。于是对任意随机长度 $l$ 只要它独立于星号样本，任意概率为 $a>0$ 的事件 $E$（可依赖长度及样本）都有
+\begin{equation}\label{rare}
+ \E_*\ind_E Q_x(l)\ll a(B_K+\log(2/a)).
+\end{equation}
+这是将尾界与 $a$ 取小后积分。星号期望此后也包括独立长度。
+
+\paragraph{邻域内质量和信息缺口。}
+对长 $d$ 的循环块取权重 $\mu(B)/(dng)$，等于星号点给定后均匀取含它的块。若 $d$ 为偶数，按质量比例 $q_i$ 选半块，得到相同规则的半长分布。写 $u=(1/2,1/2)$，$\mathcal K$ 为自然对数的相对熵。由平均对数密度的增量，在长度 $2^j K\le n$ 的链上
+\[
+ \sum_{j\ge1}\E_{\rm block}\mathcal K(q\mid u)\le A_K-1.
+\]
+确实每项恰好是 $A_{d/2}-A_d$。
+
+定义 $d(B)=1+U-I(B)/|B|$，在好串的所用长块上介于 $U/2$ 与 $2$。父块记 $d_0$，子块记 $d_i$，置 $q'_i=d_i/(d_1+d_2)$。
+恒等式
+\[
+ \sum_i q_i\log(d_0/d_i)=
+ \mathcal K(q\mid q')-\mathcal K(q\mid u)+\log\frac{2d_0}{d_1+d_2}
+\]
+末项负部为 $O_p(F/(U|B|))$，由次可加性即得。在上述长度链中只用长于 $Km^{1/5}$ 的部分，先固定好串求和再平均。左边望远镜，故 $\mathcal K(q\mid q')$ 和末项正部的总期望均为 $O_p(A_K+\log(2/U))=o(D)$。
+
+固定 $H>2$，当 $2^jK\le T<2^{j+1}K$ 时取长 $2^{j+a}K$ 的随机根，$2^a>16H$。根以至少 $1/2$ 的条件概率含 $[x-HT,x+HT]$。各 $j$ 权重 $O(1/D)$。根质量低于根长乘 $g/D$ 的概率至多 $1/D$。在任一固定深度之内，所有分割同时有 $q_i=1/2+o(1)$、$d_i/d_0=1+o(1)$，按概率理解。事实上抽到首次失败的节点前每步路径概率至少 $1/4$，故此结论由上一段和相对熵非负且仅在相等时为零推出。只要求所有 $q_i\ge1/4$ 时，例外概率为 $O_{H,a,\mathrm{depth}}(A_K/D)$。
+
+对邻域内任意连续段 $B$，按固定深度的网格向内外逼近，先让 $n$ 再让深度趋于无穷。记 $B_x=(x-k,x]$。同时得到
+\begin{align}
+ \mu(B)&=(|B|/k+o(1))\mu(B_x),\qquad \mu(B_x)\ge kg/(10D),\label{mass}\\
+ (1+U)|B|-I(B)&=(|B|/k+o(1))k\,d(B_x).\label{def}
+\end{align}
+式 \eqref{def} 下界将内部网格段缺口相加，上界从根中扣除补段，下界未覆盖残段缺口至少 $-O_p(F)$。相对根缺口，网格误差为 $O(2^{-\mathrm{depth}})+o(1)$。结论只涉及原邻域，故根覆盖的概率下界可以消去附加抽样。若某位置性质在星号点失败的概率为 $e$，每一段固定相对长度 $\rho T$ 内都能找到满足它的位置，例外概率 $O_{H,\rho}(e+A_K/D)$。因为根内失败质量占比的均值恰为 $e$，而固定深度分割比例都至少 $1/4$ 时每个这样的区间都含根质量的一个固定正比例。称此为位置转移。
+
+\section{比较共同右端点的两个长度}
+\paragraph{同时控制一整个长度区间。}
+固定 $0<\tau<1/20$。对星号点 $y$，除概率 $O_{p,\tau}(A_K/D)$ 外，每个整数 $0.8T\le l\le T$ 同时满足
+\begin{equation}\label{witness}
+ I(X_{y-d+1:y+l})\le 2I(X_{y+1:y+l})+C_p F,\qquad d=\lfloor(1-\tau)l\rfloor .
+\end{equation}
+下面给出证明，使用每个二倍区间只选一个失败长度的方法。令 $h=\lceil K m^{1/6}\rceil$。除星号概率 $O_p(m^{-1/10})$ 外，$y+h\le n$ 且 $\mu((y,y+h])>F^5$。事实上对每条串分成长 $h$ 的段，每段第一个右侧质量不超过 $F^5$ 的位置及其后位置的质量至多 $\max_i\alpha_i+F^5$。末端按边界处理。除原概率 $O(n^{-12})$ 外 $\max_i\alpha_i\ll F$，这是单个数字的支撑尾界。除以 $ng$ 后用  $h g\ge n^{1/6-o(1)}$ 即得上述估计。
+
+对每个固定切口，给定过去后，把后缀标记如下。在 $[K m^{1/5},K m^{3/5}]$ 内每个二倍区间记录使 \eqref{witness} 失败的最小内部长度 $l$（若无则记空），以及右块信息量的整数部分。标记总数至多 $p^{O(F^2)}$。除可忽略例外，实际标记的条件概率至少 $p^{-F^4}$。因此有另一条同过去、同标记的串，在右侧前 $h$ 位内已分歧。对这同一对后缀，记第三稿部分恢复引理中的正阶赋值为 $b_j$，$1\le j\le p-2$。某个 $b_j$ 位于 $[\tau l,l]$ 的二倍区间合计至多 $O_{p,\tau}(1)$ 个。在其余区间，因 $b_{p-2}\le(p-1)h-1<l$，首个小于 $l$ 的 $b_j$ 小于 $\tau l$，所以两条长 $l$ 右块把过去末 $d$ 位限制到 $O_p(l)$ 种。
+
+若记录桶号为 $v$，则右块对至多有 $p^{2v+2}$ 种。每个因此可恢复且违反 \eqref{witness} 的联合块概率至多 $p^{-2v-C_pF}$，对所有长度、桶号、切口并合仍可将原概率限制为 $O_p(n^{-10})$。标记质量的例外可同样并合。故一条好串在每个符合右侧质量要求的切口至多有 $O_{p,\tau}(1)$ 个二倍区间发生失败。随机 $T$ 碰到其一的概率为 $O_{p,\tau}(1/D)$，即得 \eqref{witness}。
+
+\paragraph{对数增量。}
+将位置转移用于 \eqref{witness}，在 $[x-(1-\tau)T,x-(1-2\tau)T]$ 选取好点 $y$，取 $l=x-y$。由包含关系，令 $c=2-6\tau$，有
+\[
+ J_x(cT)\le 2J_x(T)+C_p F+O(U)
+\]
+除概率 $O_{p,\tau}(A_K/D)$ 外成立。由于 $UT\gg F^2$，在此好事件上
+\[
+ (Q_x(cT)-Q_x(T))_+
+ \le\left(\log 2-\log\frac{N_x(cT)}{N_x(T)}\right)_++o(1).
+\]
+右边有界，且由 \eqref{mass} 趋于 $\log(2/c)$。在坏事件上用 \eqref{rare}，其对正部期望的贡献为
+\[
+ O_{p,\tau}\left(\frac{A_K}{D}\left(B_K+\log(2D/A_K)\right)\right)=o(1).
+\]
+这一步是乘积出现的唯一地方。
+
+总有 $(Q_x(2T)-Q_x(cT))_+\le\log(J_x(2T)/J_x(cT))$。在这里，$J_x(t)$ 单调，并且
+\[
+ \E_*|\log(J_x(t)/t)|\ll_p L+\log(2D)
+\]
+对每个所用长度成立。下界用 $U$，上界用 $I_x(t)\le\lfloor t\rfloor+O_p(F)$，坏串上 $I_x(t)\le n+\log_p n$。平移 $\log T$ 的积分区间，两端各只剩宽 $\log(2/c)$ 的条带，$\log t$ 项相减后得到
+$\E_*\log(J_x(2T)/J_x(cT))=\log(2/c)+o(1)$。同理由 \eqref{rare}，有符号的 $\E_*(Q_x(2T)-Q_x(T))=O(B_K/D)$。先令 $n$ 增大再令 $\tau$ 趋零，得到
+\[
+ \E_*|Q_x(2T)-Q_x(T)|=o(1).
+\]
+又因 $I_x(t)\ge M_x(t)-O_p(F)$ 在内部好串成立，$Q_x(t)=\log(J_x(t)/N_x(t))+o(1)$ 依概率成立。由 \eqref{mass}，$N_x(2T)/N_x(T)\to2$，因而 $J_x(2T)/J_x(T)\to2$。
+\paragraph{从同一端点推向两侧。}
+令 $k=16\lfloor T/16\rfloor$。取整改变至多常数个数字，除可忽略的坏串外，任一固定长度的段增加的信息至多 $O(F)$，由支撑尾界及并集界即得。更一般地，同时有 $I(B_1B_2)\le I(B_1)+I(B_2)+O(F)$ 和 $I(B)\ge\mu(B)-O(F)$（后一式仅用于不回绕块）。记 $R_y=J_y(k)/k$，$R=R_x$。上一步和任意固定倍数的抽样范围给出，对每个固定的有限二进倍数表 $b=2^j$，同时有
+\begin{equation}\label{dilate}
+ J_x(bk)=(1+o(1))bkR .
+\end{equation}
+本节小量按概率理解。由局部质量结论，$R\gg g/D$ 以趋一概率成立，因此 $U=o(R)$。
+
+为完整起见，重述第三稿第 7 节按信息率归一化的转移。固定大的二次幂 $A>32$ 和小的 $\zeta>0$。由与上文相同的积分平移，
+\[
+ \PP_*\{\log(J_x((A+10)k)/J_x((A-10)k))>\zeta\}
+ \ll (A\zeta)^{-1}+o(1).
+\]
+这里固定 $A$ 后取极限，上极限中的隐常数与 $A$ 无关。若 $|y-x|\le9k$ 且 $y$ 满足把 \eqref{dilate} 换成该右端点的估计，倍数表含 $16,A$，则在上式事件之外
+$|R_y/R-1|\ll\zeta+1/A+o(1)$。当 $y\le x$ 时用
+$J_x(Ak)-J_x(16k)-O(F)\le J_y(Ak)\le J_x((A+10)k)$，当 $y\ge x$ 时用
+$J_x((A-10)k)\le J_y(Ak)\le J_x(Ak)+J_y(16k)+O(F)$，移项即得。
+
+取小二进分数 $\rho$，再取远小于 $\rho$ 的二进分数 $\nu$，把 $\rho,4\nu,8$ 都放入倍数表。以 $x$ 为基准，在 $[x-8k,x+8k]$ 作步长 $\lfloor\rho k\rfloor$ 的网格。由位置转移，对每个所需端点 $v$，可在 $[v,v+\nu k]$ 选满足上段估计的 $y$。把网格段移到以 $y$ 结束的等长段，两个边缘各可放入以某个好点结束、长 $\lfloor4\nu k\rfloor$ 的段，故两段信息量相差 $O(\nu kR+F)$。所以网格段的信息量为
+\[
+ \rho k R\big(1+O(\zeta+1/A+\nu/\rho)+o(1)\big).
+\]
+任意位于 $[x-2k+1,x+2k]$ 内的段向外取整到网格得上界。下界用一个以 $[x+2k,x+3k]$ 中好点结束、长 $8k$ 的大段，减去两边补段的网格上界。对任意容差先选 $\zeta,\rho,\nu/\rho$ 足够小，再选 $A$ 任意大，便得
+\begin{equation}\label{all}
+ \sup_{B\subseteq[x-2k+1,x+2k]}|I(B)-|B|R|=o(kR),
+\end{equation}
+只取连续段。所有固定网格上的 $O(F)$ 误差均可吸收，因 $kR\gg kg/D\gg F^2$。
+
+\section{两端的误差与三分支排除}
+记 $Z_k$ 为切口前、$W_k$ 为切口后各 $k$ 位。要以 $\min(r,1-r)$ 而非 $r$ 控制误差，其中 $r=I(W_k)/k$。先说明
+\[
+ I(Z_k W_k)\le 2I(W_k)-\mu(W_k)+o(Uk)
+\]
+以趋一概率成立。用第三稿第 4 节同时比较引理的证明，先固定 $T=sK2^j$ 的相位 $1\le s<2$，把所有内部长度的 $\lfloor I(W_k)\rfloor,\lfloor\mu(W_k)\rfloor$ 记为同一标记。标记数为 $p^{O(F^2)}$，故其给定过去的质量除极小例外外至少 $p^{-F^3}$。给定过去和标记独立重抽一次，所得 $V$ 用在所有长度上。$\mu(W_k)>F^9$ 时，重抽命中实际 $W_k$ 的概率至多 $p^{1-F^9+F^3}$。由 \eqref{mass}，所抽长度满足这个质量要求的概率趋一。
+
+若两个桶号为 $a,d$，部分恢复的损失为 $b(k)$，则 $(Z_k,W_k,V_k)$ 至多 $O_p(1)p^{2a+2+b(k)}$ 种。每个三元组在标记质量足够事件上的普通联合概率至多 $p^{-I(Z_kW_k)}p^{-d+F^3}$，因为给定过去和标记后，最后一个块的任一可能取值均有该条件概率上界。对桶号、长度和损失求并，得 $I(Z_kW_k)\le2I(W_k)-\mu(W_k)+b(k)+O_p(F^3)$，例外概率小于 $n^{-10}$。这里普通概率对独立均匀切口取平均，且只计内部事件。转为星号最多乘 $n/g$。
+对固定后缀对，在已分歧的尺度上 $b(k)>U^2k$ 的层数为 $O_p(1+\log(1/U))=o(D)$。这是因为 $b(k)$ 取自有限个固定赋值，或全部赋值不小于 $k$，后一种情况由首分歧位置和第 $p-2$ 阶赋值限制为 $O_p(1)$ 层。固定相位时重抽分布不依赖层号。因 $U^2 k+O_p(F^3)=o(Uk)$ 得证。
+
+由 $I(W_k)\le k+O_p(F)$ 与 \eqref{mass}，上式说明长 $2k$ 的中心块缺口至少为 $c_0 kg/D$，其中 $c_0>0$ 为绝对常数。用 \eqref{def} 得 $d(B_x)\gg g/D$，以及 $1-r=(1+o(1))d(B_x)\gg U$。用 \eqref{all} 则 $r=(1+o(1))R\gg U$。因此令 $d_r=\min(r,1-r)$，同时有
+\[
+ \sup_{B\subseteq[x-2k+1,x+2k]}\big|I(B)-|B|r\big|=o(kd_r).
+\]
+在切口给定过去后取三条独立后缀 $W,V_1,V_2$，无需继续给定标记。星号密度 $\alpha_x/g$ 在给定过去时已知，故三条样本均有原星号边际。由公共的 $Z_k$ 校准，三条样本的 $r$ 相差 $o(d_r)$，可共用第一条的 $r$。这给出第三稿第 8 节局部排除引理第一组条件，包括 $d_r k\gg\log_p^2(2k)$。联合信息按均匀循环起点计算，正是本文的 $I$。
+由局部质量结论，右侧长 $k$ 的条件信息量以趋一概率超过 $F^2$。任意两条右块相同的概率趋零，因为给定过去后一条实际右块的概率就是另一条命中它的条件概率。在首个三者不全相同的位置，若单数字最大概率为 $v<1$，给定三者不全相同，恰有两者相同的概率至少 $3v^2(1-v)/(1-v^3)\ge1/p^2$。再由置换对称性，以正概率两处分歧位置 $\lambda_i$ 互异且均不超过 $k$。
+
+记两个差函数的导数为 $d_i$，置 $\mathcal D=d'_1d_2-d'_2d_1$。固定完整三元组和切口后，$\lambda_i$、两差函数及 $\mathcal D$ 在共同前缀处第 $0$ 至 $2p+2$ 阶展开系数的赋值均不随 $T$ 变化。故其中任一量落在 $[\epsilon Uk,2k)$ 的概率是 $O_{p,\epsilon}((1+\log(1/U))/D)=o(1)$，$\epsilon$ 取第三稿局部排除引理的常数。这里该引理的小赋值门槛 $\epsilon d_r k/r$ 至少是 $\epsilon Uk$。于是全部要求同时满足的星号概率有正下界。
+
+然而按均匀切口及相同的条件重抽，该引理的概率上界为 $k^{-2}$。除去 $\max_i\alpha_i\gg F$ 的尾部例外，改为星号分布后至多为
+\[
+ O_p\left(\frac{F}{gk^2}\right)\ll_p\frac{F e^L}{K m^{1/2}}=o(1).
+\]
+极小尾部坏串的整串概率在星号分布下不变。矛盾，定理 \ref{main} 得证。
+
+\newpage
+\section{截断后仍有多少分支质量}
+量 $A_K$ 可以由极小一部分高度集中的质量抬高。下面的结论另行限制没有集中的部分。令 $Y_K=\mu(V_K)/(Kg)$，对 $t\ge1$ 记 $\beta_t=\E\min(t,Y_K)$。有 $0<\beta_t\le1$。特别地，$\beta_1$ 是均匀抽取窗口与按分支质量抽取窗口这两个联合分布的重叠量，等于一减去两者的全变差距离。
+\begin{thm}\label{trunc}
+对每个 $t\ge1$ 有
+\[
+ \boxed{\displaystyle D\ll_p L+
+  \left(1+\log\frac{t}{\beta_t}\right)
+  \left(B_K+\log\frac1{\beta_t}\right).}
+\]
+特别地，若 $L=o(D)$，则对该列上充分大的 $D$，
+\begin{equation}\label{overlap}
+ \beta_1\le \exp\{-c_p\min(\sqrt D,D/B_K)\}.
+\end{equation}
+\end{thm}
+\begin{proof}
+把整串从左到右分成长度 $K$ 的块，末块可短。在每个块中依次保留 $\alpha_i$，累计到 $tKg$ 后停止，临界项允许部分保留。记所得质量为 $\nu_i$，它在第 $i$ 位已读后即可确定。定义 $g'=\E\sum_i\nu_i/n$。每个循环窗口至多碰到三个分块，每个分块至多被 $2K$ 个起点的窗口碰到。于是
+\[
+ \nu(V_K)\le3tKg,\qquad \tfrac12\beta_t g\le g'\le g .
+\]
+这里 $\nu(V_K)$ 表示窗口内 $\nu_i$ 的和。第二式用到每个窗口的截断质量至多为与之相交的分块各自截断质量之和。
+令 $L'=1+\log(1/g')$，$A'_K$ 以 $\nu,g'$ 代替 $\mu,g$，$B'_K=1+\log(1+h_K/g')$。有
+\[
+ A'_K\le1+\log(6t/\beta_t),\quad B'_K\le B_K+\log(2/\beta_t),\quad
+ L'\le L+\log(2/\beta_t).
+\]
+说明前面证明给出 $D\ll_p L'+A'_KB'_K$ 即可。若不成立，照原证明取 $L'+A'_KB'_K=o(D)$，用联合分布 $\PP(X)\nu_x/(ng')$。这时整串边际可能变化，前缀条件下的未来分布仍不变，整串坏集的概率增加至多 $g/g'=m^{o(1)}$ 倍。具体地有以下替换。
+
+\begin{enumerate}
+\item 取 $U=g'/D^2$，位置质量、根、$M_x,N_x$ 的定义都用 $\nu$。各长度归一化密度的联合均值仍为一，故凸性和相对熵望远镜仍成立。根质量下界及位置转移只需联合平均，对 $d(B)$ 的望远镜可先对好串逐串相加，此时每串端项界乘 $\sum_i\nu_i/(ng')$，再取平均即得原界。式 \eqref{weak} 的覆盖直接用 $\nu$，分母换为 $ng'$，分子的信息量仍按原分布计算。
+\item 位置边界用 $\E\nu_i\le1$；右侧质量不足的切口可按 $\nu$ 判断，因 $\nu_i\le\alpha_i$，满足要求时实际条件信息至少同样大。所有恢复引理、标记与算术重抽始终使用原始条件概率和真正的 $\mu$。从普通概率到新分布的密度为 $\nu_x/g'\le n/g'$，最终三分支估计在好串上只乘 $O_p(F/g')$。
+\item 在内部，$I(B)\ge\mu(B)-O_p(F)\ge\nu(B)-O_p(F)$。所以 $Q$ 去掉正部、信息率下界及中心块缺口下界都仍然有效。其余各步只涉及与长度独立的联合抽样和确定性不等式，得到同一矛盾。
+\end{enumerate}
+取 $t=1$，若 $L=o(D)$，则 $B_K\ll L=o(D)$。展开乘积，$\log(1/\beta_1)$ 的平方与它乘 $B_K$ 的两项中至少一项为 $\gg_p D$，即得 \eqref{overlap}。
+\end{proof}
+
+\paragraph{直接用于原题的上界。}
+取 $t=1$。对 $Y=Y_K$，由 $\E Y=1$、$\E Y^2\ll_p g^{-2}$，柯西不等式给
+$\PP(Y\ge1/2)\ge1/(4\E Y^2)\gg_p g^2$。故 $\log(1/\beta_1)\ll_p L$。用 $B_K\ll L$，可把定理 \ref{trunc} 写成下面的简式。其中 $\beta(K)=\beta_1$ 按原题全体解及零的均匀分布计算，$n=\lfloor\log_p Y_0\rfloor+1$。
+\[
+ \boxed{\displaystyle
+ \log_p(1+J_p(Y_0))\ll_p n\left(\frac K n\right)^{c_p/\log(e/\beta(K))}.}
+\]
+这里 $Y_0$ 指计数上限。当 $J_p(Y_0)=0$ 时无须定义 $\beta(K)$。
+\paragraph{只用一层的固定幂次判据。}
+令 $K\le n^{1-\sigma}$。若固定 $a,b>0$ 使 $\PP\{\mu(V_K)\ge aKg\}\ge b$，则 $\beta_1\ge b\min(a,1)$。定理 \ref{trunc} 与 $B_K\ll L$ 给出 $\log_p|\cS|\ll n^{1-\eta}$，$\eta>0$ 仅依赖 $p,\sigma,a,b$。无须限制其余位置有多集中。
+
+\paragraph{用前缀计数直接检验。}
+令 $n\ge4$，$K=\lfloor\sqrt n\rfloor$，$M=1+J_p(Y_0)>1$。在包含零的 $M$ 条串中均匀取一条 $X$，记 $C_i(X)$ 为有相同前 $i$ 位的串数，$C_0=M$。独立均匀取 $0\le i\le n-K$，定义
+\[
+ P=\PP\left\{\frac{C_i(X)}{C_{i+K}(X)}\ge M^{K/(2n)}\right\}.
+\]
+由于 $\mu((i,i+K])=\log_p(C_i/C_{i+K})$，故 $\beta(K)\ge P/4$，其中一个因子 $1/2$ 来自不回绕的概率。于是存在只依赖于 $p$ 的 $c'_p>0$ 使
+\[
+ \boxed{\displaystyle \log_p M\ll_p n^{1-c'_p/\log(e/P)}.}
+\]
+$P=0$ 时按指数为一解释。只需在 $\log_p M>n^{1-\xi}$ 的情形证明 $P$ 一致有正下界，就有固定幂次节约，$0<\xi<1$ 可任意预先固定。若在该情形只能证明 $P\gg(\log n)^{-C}$，也会给出 $\log_p M\ll n\exp(-c\log n/\log\log n)$，强于平方根指数界。
+
+\paragraph{若一般的固定幂次失败。}
+对原题全部解和零取均匀分布。若不存在所求的正 $\eta$，沿某列可取 $g=n^{-o(1)}$。在该列上对每个固定 $0<\sigma<1$，存在 $c=c(p,\sigma)>0$，使所有 $K\le n^{1-\sigma}$ 同时有
+\[
+ \rho=\exp(-c\log n/L),\qquad
+ \PP\{Y_K\ge\sqrt\rho\}\le\sqrt\rho,\qquad
+ \E[Y_K\,\ind_{\{Y_K\le1/\sqrt\rho\}}]\le\sqrt\rho .
+\]
+确实，由第 1 节的无条件界 $L\gg_p\sqrt{\log n}$，故 \eqref{overlap} 给出 $\beta_1\le\rho$。第一式概率直接由截断取平均，第二式用 $Y_K\le\min(1,Y_K)/\sqrt\rho$ 在指定事件上成立。
+
+\paragraph{可进一步同时控制所有短区间。}
+令 $K_0=\lfloor n^{1-\sigma}\rfloor$，仍取上式 $\rho$。存在绝对常数 $C$，对任意 $0<\lambda<1$，
+\begin{align*}
+ \PP_{\rm unif}\{\exists B\ni i,\ |B|\le K_0:\ \mu(B)\ge\lambda g|B|\}
+ &\le C\rho/\lambda,\\
+ \PP_*\{\exists B\ni x,\ |B|\le K_0:\ \mu(B)\le g|B|/\lambda\}
+ &\le C\rho/\lambda .
+\end{align*}
+第一行按均匀位置取样，第二行用本来未截断的星号取样，均包含对串的平均。取 $\lambda=\sqrt\rho$，可见几乎所有均匀点和几乎所有质量点在每个短区间上的局部密度相差一个趋于无穷的因子。这里不对长度数目付费。
+
+具体地，在圆上取随机平移的分块，除末块外长度均为 $K_0$，记分块 $C_j$，质量 $m_j$。由均匀平移和短块可扩充，
+\[
+ \E\sum_j\min(m_j,gK_0)\le 2ng\beta_1\le 2ng\rho .
+\]
+称 $m_j\ge gK_0$ 的块为大块。离大块距离至多 $K_0$ 的位置个数至多 $3K_0$ 乘大块数。其余位置若触发第一行，则见证段只用小块的质量。按长度递减贪心选取两两不交的见证段，所有原段都落在所选段的三倍扩大中，故所涉点数至多 $3\sum_{\rm small}m_j/(\lambda g)$。这证明第一行。
+第二行中落在小块的质量总和已经足够小。对每一大块，把包含该块内某个所求点的见证段提升到直线上，全部位于长至多 $3K_0$ 的邻域。选一个保留其并集的极小子族，则覆盖重数至多二，否则三个区间有公共点，必可删去一个。故所需点的质量至多为 $6gK_0/\lambda$。累加大块并取平均，即得第二行。
+
+\paragraph{尚未闭合的一步。}
+若能在上述大基数情形对固定 $p$ 的全体解证明存在 $\sigma>0$，使某个 $K\le n^{1-\sigma}$ 的 $\beta_1$ 一致远离零，就有固定幂次节约。上面给出的是反方向的必要条件，仍允许分支集中在相距很远的短区间里。后文分析了重合、复制、混合及调和状态等不同情形，尚不能覆盖全部此类解。
+\end{document}

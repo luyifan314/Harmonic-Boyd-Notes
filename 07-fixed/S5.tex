@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={所有长后段上的同时区分}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}所有长后段上的同时区分}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数的调和等值集\qquad 第七稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}所有长后段上的同时区分与任意置换的复制模型}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+\noindent\textbf{摘要}\quad
+若固定等值集足够大，就能从同一前缀下抽出大量分支，使它们在一整族互相交叠或互不相交的后段上同时逐对不同。证明只用算术恢复定理和一维区间覆盖。在递归复制模型中，两个不相交的后段足以排除每块任意重排旧数字的情形。
+
+\section{同一批分支在每一个后段上逐对不同}
+固定奇素数 $p$。沿用《从具有未知共同后段的多条分支恢复过去》的记号，
+$b=2(p-1)$，$D=(p-1)(b-1)-1$，$A_p=(2p)^b$。设 $\cS$ 为长 $n$ 的非空串集，在共同整数前缀 $a$ 下有
+$\vp(H_{ap^n+[U]}-H_{ap^n+[V]})\ge1$ 对所有 $U,V\in\cS$ 成立。记
+$g=n^{-1}\log_p|\cS|>0$，数字均按高位在前排序。
+\begin{thm}\label{main}
+存在常数 $C_p>1$。任取整数 $q,h$ 满足
+\[
+ C_p\log(2n)\le gq,\qquad q\le h\le gn/C_p.
+\]
+则有长度介于 $h$ 和 $n-h$ 之间的同一前缀 $P$，以及以 $P$ 开头的至少 $p^{gq/8}$ 条串构成的子集。在 $P$ 之后重新从 $1$ 编号，这些串在 $[1,q]$ 上逐对不同，并且在每个满足
+\begin{equation}\label{range}
+ k\ge q,\qquad t\ge C_p k/g,\qquad k+t\le h
+\end{equation}
+的整数区间 $(k,k+t]$ 上也逐对不同。子集的选择与 $(k,t)$ 无关。
+\end{thm}
+
+\begin{proof}
+均匀抽取 $Y\in\cS$。记 $\alpha_i=-\log_p\PP(Y_i\mid Y_{1:i-1})$ 为实际自信息，$\mu(B)=\sum_{i\in B}\alpha_i$。逐串有 $\mu([1,n])=ng$。再以概率 $\alpha_i/(ng)$ 取切口 $i$，此联合分布记作星号分布。给定切口和已读前缀后，未读部分的条件分布不变。
+
+\paragraph{所有左段的质量下界。}
+对任意固定串，把具有某一长度 $1\le u\le i$ 满足
+$\mu((i-u,i])<gu/16$ 的切口 $i$ 称为坏点。从最右坏点起选一条见证区间，划掉该区间内的所有坏点，再从剩下的最右坏点重复。选出的区间两两不交，故所有坏点的质量之和至多为 $ng/16$。于是以至少 $15/16$ 的星号概率，同时对所有 $u\le i$ 有
+\begin{equation}\label{lower}
+ \mu((i-u,i])\ge gu/16 .
+\end{equation}
+又因 $\E\alpha_j\le1$，切口落在两端各 $h$ 位内的星号概率至多 $2h/(ng)$。
+
+\paragraph{下一段能提供许多选择。}
+除去原概率 $O_p(n^{-5})$ 的整串，有 $\max_j\alpha_j\le 10\log_p(2n)$，由单个数字的支撑尾界即得。星号抽样不改变整串分布。把各切口按位置分成至多 $\lceil n/q\rceil$ 段，每段至多 $q$ 个切口。在一段内，取首个满足 $i+q\le n$ 但 $\mu((i,i+q])<gq/4$ 的切口。该切口及本段内随后各切口的总质量至多为
+$10\log_p(2n)+gq/4$。故这类切口的星号概率至多
+\[
+ O_p(n^{-5})+\frac{\lceil n/q\rceil}{ng}
+ \big(10\log_p(2n)+gq/4\big)<1/3 ,
+\]
+其中取 $C_p$ 充分大。另有，若一个前缀后可行的 $q$ 位串不足 $p^{gq/5}$ 个，则条件概率不超过 $p^{-gq/4}$ 的原子合计质量不超过 $p^{-gq/20}$。因此除上述例外及概率 $p^{-gq/20}$ 外，实际前缀有至少 $p^{gq/5}$ 个可行的 $q$ 位延伸。
+
+\paragraph{所有后段同时只有常数个逆像。}
+固定 $i,k,t$ 满足 $h\le i\le n-h$ 及 \eqref{range}，令 $u=\lfloor t/(2D)\rfloor$。考虑存在某条长 $t$ 的串 $X$，使至少 $A_p$ 条不同的长 $k$ 的串 $W$ 都能令 $PWX$ 成为某解前缀的情形。由《从具有未知共同后段的多条分支恢复过去》推论 1，选全部 $p^k$ 个短串为字典，所有这种 $P$ 的末 $u$ 位共至多
+$C'_p(u+1)p^{bk}$ 种。
+固定 $Y_{1:i-u}$ 后，每个使 \eqref{lower} 成立的这样的末段，条件概率至多 $p^{-gu/16}$。于是兼有这两种性质的原概率至多
+\[
+ C'_p(u+1)p^{bk-gu/16}\le n^{-8}
+\]
+只要 $C_p$ 充分大，因为 $gu\ge C_p k/(2D)-1$，$k\ge q\ge C_p\log(2n)$。对所有三元组取并，所得整串例外在星号分布下仍可忽略。
+
+\paragraph{抽取公共子集。}
+综上可选一个前缀 $P$，它有至少 $p^{gq/5}$ 种 $q$ 位延伸，并且对全部 \eqref{range} 及全部 $X$，可行的 $W$ 不足 $A_p$ 个。每种 $q$ 位延伸选一条代表串。对任一固定后段，落在同一取值中的代表串也不足 $A_p$ 个，因为它们的前 $k$ 位不同。若两条代表串在某个上述后段上相同就连一条边，所得图的最大度不超过 $n^2 A_p$。每步保留一个顶点并删去它及其邻点，可保留至少
+$p^{gq/5}/(1+n^2 A_p)\ge p^{gq/8}$ 个互不相邻的顶点。
+\end{proof}
+
+\begin{cor}
+任取固定整数 $m\ge1$，置 $\eta=1/(m+3)$。要么 $\log_p|\cS|\ll_{p,m}n^{1-\eta}$，要么存在同一前缀及至少 $p^{n^\eta}$ 条延伸，使其后连续 $m+1$ 个互不相交的数字块各自都能区分这批延伸的全部成员。第一块长 $q=\lceil n^{2\eta}\rceil$，各后续右端点为 $k_j=q\lceil n^\eta\rceil^j$，$1\le j\le m$，均相对前缀末端编号。
+\end{cor}
+\begin{proof}
+若 $g>C_{p,m} n^{-\eta}$，取 $h=k_m\le 2^{m+1}n^{1-\eta}$。常数取足够大且 $n$ 充分大时，定理适用，$gq/8\ge n^\eta$，且以 $k_0=q$ 起算有 $k_{j+1}-k_j\ge C_p k_j/g$。有界的 $n$ 可并入第一种情形。
+\end{proof}
+这里没有证明每个等值集都不能包含上述分支。后段可以把此前的选择混合写入，每个后段上都能区分同一批分支，并不直接限制可出现这种现象的次数。
+
+\section{任意置换仍不能实现完整的递归复制}
+取《从具有未知共同后段的多条分支恢复过去》第 5 节的模型并把每个自由数字限制在两个预定的不同数字之间，$L_s=2^{s^2+1}$，$M_s=L_s/4^s=L_{s-1}/2$。第 $s$ 级块在前半段存放同一父块中所有较早兄弟块的全部自由数字，中间四分之一补零，末四分之一排列下级块，第一级末位是自由数字。顶层由 $L_{s+1}/(4L_s)$ 个第 $s$ 级块组成。允许在每块的前半段将待写的自由数字作任意预先指定的单射排列，每个只写一次，未用位置补零。排列可依赖于块的位置。以下还允许每个复制位对该数字施加固定双射。
+\begin{thm}
+当 $s$ 足够大时，任意如此安排的完整语言均不可能包含在一个调和等值集中。
+\end{thm}
+\begin{proof}
+取倒数第二个顶层块末尾的长 $q=L_{s-3}$ 的子块，称作 $V$，切口取在 $V$ 之前。将下一个顶层块开头的两个连续段分别记作 $X_0,X_1$，令
+\[
+ t_0=2D L_{s-2},\quad t_1=2D L_{s-1},\qquad
+ k_0=q,\quad k_1=q+t_0,
+\]
+其中 $|X_j|=t_j$。因为 $t_0+t_1<L_s/2$，两段都在复制区内。对 $j=0,1$，有 $k_j=o(t_j)$，令 $u_j=t_j/(2D)$。
+
+切口左边的 $u_j$ 位中含有至少 $u_j/3$ 个互相独立的旧数字。事实上 $V$ 是其各层祖先的末尾子块。取末尾长度为 $u_j$ 的那个祖先块，它在前半段存放 $u_j/2-M_{s-2+j}$ 个不同的旧自由数字，因为这个祖先是其父块的最后一个子块。去掉末尾长 $q$ 的 $V$ 后，前半段仍在切口左边的 $u_j$ 位中，而 $M_{s-2+j}=o(u_j)$。所以这些左段至少有 $2^{u_j/3}$ 种取值。
+
+若 $V$ 中有不少于 $\lceil\log_2 A_p\rceil$ 个自由数字没有被写入 $X_j$，则对每个可行的过去，都可以固定其余自由数字、改变这些数字，从而得到至少 $A_p$ 种长 $k_j$ 的延伸共享同一 $X_j$。当 $j=1$ 时允许 $X_0$ 跟着改变，它已经包含在长 $k_1$ 的延伸内。依前述推论 1，切口左边的 $u_j$ 位至多有
+\[
+ p^{bk_j+O_p(\log L_s)}=p^{o(u_j)}
+\]
+种取值，矛盾。因此两个后段各自都必须写入除 $O_p(1)$ 个之外的所有 $V$ 的自由数字。然而 $V$ 共有 $M_{s-3}\to\infty$ 个自由数字，两个后段不相交，且每个旧数字在该顶层块的复制区内只写一次，故不可能。
+\end{proof}
+
+该论证依赖独立自由数字与预先指定的写入位置。它允许倒序、交错和逐块不同的排列。一般的非线性混合与由自由数字决定排列的情形仍需另证。
+\section{非线性编码至少需要改变多少个输出}
+用一个任意单射代替每个块前半段中的复制，把本父块中所有较早兄弟的二元自由输入编码为该半段。允许任意混合，编码器可随块而异。保留末四分之一的递归排列。取
+\[
+ a=\lceil\sqrt{3\log_2 s}\rceil+2,
+\]
+令 $V$ 为倒数第二个顶层块末尾的 $a$ 级块。在全部二元输入上均匀取值，再均匀翻转 $V$ 中一个自由位。若完整语言为调和等值集，则以概率 $1-o(1)$，仅最后一个顶层块的前半段就至少要改变 $s-a-1$ 个数字。
+
+\begin{proof}
+令切口在 $V$ 之前。把最后一块开头依次分成长 $t_j=2DL_j$ 的连续段 $X_j$，其中 $a<j<s$。总长小于 $L_s/2$，并且 $k_j=L_a+\sum_{a<r<j}t_r=o(L_j)$，误差在这些 $j$ 上一致。左侧的 $L_j$ 位含有 $V$ 所在末尾第 $j$ 级祖先块的全部记忆，编码单射性保证其任一取值概率至多为 $2^{-L_j/3}$，所用的输入数与上一节相同。
+
+依多分支恢复推论 1，某个 $X_j$ 输出能与至少 $A_p$ 个不同的 $V$ 输入相容的过去，其总概率至多为
+\[
+ C_p(L_j+1)p^{bk_j}2^{-L_j/3}.
+\]
+这是对该 $j$ 所有坏过去一起计数，所用短串字典为全部 $k_j$ 位串。将此界对 $j$ 求和为 $o(1)$。对其余过去，每个输出至多对应 $A_p-1$ 个输入。给定过去及当前 $V$ 的取值，改变一个自由位却仍在同一输出中的概率至多 $A_p/M_a$。由于 $M_a=2^{(a-1)^2}\ge s^3$，再对 $j$ 取并即得所述结论。
+\end{proof}
+因此，即使允许随输入改变存储位置，只要上述翻转在最后一个顶层块记忆中平均只影响 $o(s)$ 位，也不能产生完整的调和等值集。一般的高敏感度混合仍可能满足这条必要条件。
+\end{document}

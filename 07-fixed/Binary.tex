@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={混合历史数字的局部障碍}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}混合历史数字的局部障碍}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数的调和等值集\qquad 第七稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}用三个数字检验跨区间的线性混合}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+固定奇素数 $p$，记 $H_0=0$，$H_a=\sum_{j=1}^a1/j$。先证明一条对全部解成立的三位限制，再用它处理一个能满足前面若干必要条件的二元编码。这里的二元是指独立输入只有两种选择，输出仍是 $p$ 进制数字。
+
+\section{两条分支后不能接任意平移的满方阵}
+以 $\oplus$ 表示单个数字在 $\mathbb F_p$ 中相加后取标准代表。对 $z\ge0$ 置
+\[
+ N(z,w,x,y)=p^3 z+p^2w+px+y .
+\]
+\begin{thm}\label{pair}
+固定 $w\ne v$、数字 $a$ 和一个模 $p^2$ 的类 $z_0$。不可能对所有 $0\le x,y<p$ 都能选出 $z\equiv z_0\bmod p^2$ 和数字 $y'$，使
+\begin{equation}\label{three}
+ \vp(H_{N(z,w,x,y)}-H_{N(z,v,x\oplus a,y')})\ge1 .
+\end{equation}
+这里 $z,y'$ 均可依赖 $x,y$，甚至不要求 $y\mapsto y'$ 单射。
+\end{thm}
+\begin{proof}
+把调和数之差乘 $p^2$，按分母中 $p$ 的次数拆开。原式等价于
+\[
+ C(z)+p\big(U(z,w,x)-U(z,v,x\oplus a)\big)
+   +p^2(H_y-H_{y'})\equiv0\pmod{p^3},
+\]
+其中 $C(z)=H_{pz+w}-H_{pz+v}$，
+$U(z,w,x)=\sum_{1\le j\le pw+x,\ p\nmid j}(p^2 z+j)^{-1}$。最后一层的完整单位块模 $p$ 的和为零。$C(z)$ 模 $p^3$ 已固定，$U$ 模 $p^2$ 与 $z$ 无关。
+先模 $p^2$ 比较，则函数 $h(x)=H_x\bmod p$ 满足 $h(x\oplus a)-h(x)$ 为常数。若 $a\ne0$，沿 $a$ 生成的加法群迭代，$h$ 必是仿射函数。然而 $h(0)=h(p-1)=0$ 且 $h(1)=1$，矛盾。故 $a=0$。
+
+再固定 $x$，改变 $y$。有 $h(y')-h(y)=c_x$。非空像集 $h(\mathbb F_p)$ 平移 $c_x$ 后包含于自身，因它不是全集，必有 $c_x=0$。于是 $U(z,w,x)-U(z,v,x)$ 模 $p^2$ 与 $x$ 无关。但从 $x=0$ 到 $x=1$，改变量模 $p^2$ 为
+\[
+ \frac1{1+pw}-\frac1{1+pv}\equiv p(v-w)\not\equiv0\pmod{p^2},
+\]
+矛盾。
+\end{proof}
+若两条解在这三位之后还有任意长的尾段，删去等长尾段保持等值性，故定理仍然适用。也可只要求 $y$ 遍历 $h$ 的一组像代表。具体地，若每个 $x$ 都出现，则 $a=0$。当 $a=0$ 时，对任意给定的 $z_0,w,v$，至少有一行缺少某个 $h$ 值，因为 $x=0,1$ 两行无法同时完整。
+
+\paragraph{对任意二元仿射编码的限制。}
+设改变一个新输入不改变此前的整个前缀，并使当前数字分别为固定的互异值 $w,v$。其余可变的远处输入独立取 $0,1$，不改变分支前的低两位。若随后两个数字是这些输入和新输入的仿射函数，则在远处输入对应的二维列向量中，不可能同时有两个不同方向各含至少 $p-1$ 个非零列。
+事实上，每个方向上的 $p-1$ 个非零列的子集和充满直线，因为每加一个二元选择都使真子集至少扩大一。两个方向一起充满平面，新输入的改变仅对第一个输出作固定平移，从而触犯定理 \ref{pair}。特别地，除一个方向外，合计至多 $p(p-2)$ 个非零列。这一限制不假设整串编码为线性，只用到所选的两个输出。
+
+\section{一个同时通过两个计数检验的二元模型}
+接下来给出有意构造的非算术模型。其用途是区分三位限制、共同后段的双计数和熵的乘积限制。它不提供 Boyd 问题的下界。
+
+置 $L_j=2^{j^2+1}$、$M_j=L_j/4^j=2^{(j-1)^2}$，$n=L_{s+1}/4$。顶层排列 $n/L_s$ 个长 $L_s$ 的块。每个 $j$ 级块的前三分之四写记忆，末四分之一由 $j-1$ 级块组成，第一级末位则为自由位。自由位独立选 $0$ 或 $p-1$。每个 $j$ 级块含 $M_j$ 个自由位。给定一列 $a_d\in\mathbb F_p$，$d\ge1$。每个记忆位置 $v$ 写入
+\[
+ X_v=\sum_{u}a_{v-u}X_u\pmod p,
+\]
+其中 $u$ 遍历所在块的同一父块中更早兄弟的全部自由位，顶层的父块为整串。记所得集合为 $\mathcal C_s$。它有 $\log_p|\mathcal C_s|=n4^{-s}\log_p2=n^{1-o(1)}$。
+
+\begin{thm}
+存在一列系数使对所有充分大的 $s$，以下结论同时成立。
+\begin{enumerate}
+\item 对任意切口，给定全部过去和再跳过 $k$ 位后的连续 $12k$ 位，跳过的 $k$ 位唯一确定。这里只考虑长度足够的切口。
+\item 对所有 $1\le K\le n$，主文的量满足 $\log(n/K)\ll_p L+A_KB_K$，这里 $L=1+\log(1/g)$，$g=n^{-1}\log_p|\mathcal C_s|$。
+\item $\mathcal C_s$ 不可能是任何固定前缀下的调和等值集，且仅用定理 \ref{pair} 即可排除。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+取 $a_d$ 独立均匀。先证明第一项的全尺度失败概率小于 $0.286$。若两串在中间 $k$ 位首次分歧于 $r$，则 $r$ 是自由位。取从 $r$ 到中间段末端的自由数字差向量 $\Delta$，非自由处填零。其长度 $j\le k$ 且 $\Delta_0\ne0$。从 $r$ 后开始的余串依次是从小到大各层祖先的后续兄弟块，每一块前三分之四都读取 $r$。故紧跟 $r$ 的任何初段至少四分之三的位置读取 $r$。若后段 $12k$ 位完全相同，则其中至少 $9k-(j-1)/4\ge35k/4$ 个位置 $v$ 读取 $r$。每个这样的位置还读入全部非零 $\Delta$，因为它所在块的起点至它都为记忆位，此前从 $r$ 起的自由位都在同一父块的较早兄弟中。后段内所有自由数字之差为零。这就要求
+\[
+ \sum_{\ell=0}^{j-1}a_{d-\ell}\Delta_\ell=0,\qquad
+ d=v-r\in[j,j+12k-1]
+\]
+至少成立 $\lceil35k/4\rceil$ 次。
+固定向量后按 $d$ 递增，每项都引入新独立系数 $a_d$，所以这 $12k$ 个值独立均匀。长度不超过 $k$、首项非零的向量共有 $p^k-1$ 个。条件已经只涉及相对距离，不对位置或 $s$ 取并。写 $\mathcal H(x)=-x\log x-(1-x)\log(1-x)$，则失败概率至多
+\[
+ \sum_{k\ge1}p^k\binom{12k}{\lceil35k/4\rceil}p^{-35k/4}
+ \le\sum_{k\ge1}\big(\exp(12\mathcal H(13/48))\,3^{-31/4}\big)^k<0.286 .
+\]
+
+第二项中，对顶层后半数的每个块，至少有 $L_s/4$ 个旧自由输入。对该块中任意连续 $K\le L_s/8$ 个记忆位置，其线性映射的行秩以很高概率为 $K$。固定非零行组合，各输入列按自由位置从右到左取，组合中最右非零行的系数下标每次都刷新最大值，故组合为零的概率不超过 $p^{-L_s/4}$。对每个 $s$，所有选择的失败概率至多 $O(L_s^3p^{-L_s/8})$，在 $s$ 上可求和，故几乎必然对所有充分大 $s$ 同时满秩。给定非主元输入后，主元输入的 $K$ 个独立二元选择仍能完全区分。落在这种记忆段内的起点占正比例，所以 $h_K\gg_p1$，$B_K\gg_p s$。
+
+又设 $r$ 是满足 $K\le L_r$ 的最小正整数。循环窗口碰到自由位的概率至多 $2\cdot4^{r-s}$，因为共有 $n4^{-s}/M_r$ 个 $r$ 级块，每个至多牵涉 $2L_r$ 个起点。
+在自由位以外新增质量为零，故由凸性 $A_K\ge1+(s-r)\log4-\log2$。合用 $\log(n/K)\ll s(s-r+1)$ 即得所需不等式。若 $K>L_s/8$，直接用 $\log(n/K)\ll s\ll L$。
+
+第三项中，选择最后一个顶层块的前两个位置。把倒数第二块的末位作为分支 $w,v=0,p-1$，固定该块末四分之一的其余自由输入。分支前的低两位由块内的输入确定。对更早顶层块的每个自由位 $u$，其在随后两个位置上的列向量形如 $(a_d,a_{d+1})$，因自由位相距至少四，这些列相互独立。随着 $s$ 增大，可用列至少为 $L_s/4$ 个。两个指定向量 $(1,0),(0,1)$ 每个出现少于 $p-1$ 次的概率均为 $O_p(\exp(-c_p L_s))$，由二项分布前 $p-1$ 项求和即得。故几乎必然对所有充分大的 $s$，两方向的列都足够多，由第 1 节的限制得到矛盾。与第一项的正概率事件相交即可选出同一列系数。
+\end{proof}
+第一项使得在 $t\ge2(D+1)k$ 的范围内，要求许多短分支共享后段的计数检验自动通过，因为 $2(D+1)\ge12$。它也保证任意共同过去下不同的短延伸，在所有这样长的后段上都能区分。三位同余额外检验了分支之间如何一起改变数字。当前仍缺从一般解集抽出这样一个局部构型的论证。
+\end{document}

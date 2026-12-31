@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={共同后段与过去的恢复}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}共同后段与过去的恢复}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数的调和等值集\qquad 第七稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}从具有未知共同后段的多条分支恢复过去}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+\noindent\textbf{摘要}\quad
+若若干条分支在一段短串后重新写出同一段长串，那么即便不提供这段长串，也可以从各分支的短串将过去的末 $u$ 位限制在一张长度为 $O_p(u+1)$ 的名单内。证明在两种不同阶数上对分支的整数值做差商，比较历史变化和共同后段变化的赋值。由此可限制传递大量旧信息的区间所能遗失的新信息。本篇不要求独立数字编码或随机目标。
+
+\section{算术结论}
+固定奇素数 $p$，令 $H_n=\sum_{j=1}^n 1/j$、$H_0=0$。数字串均为高位在前的 $p$ 进制串，允许前导零，用方括号表示整数值，串的并置表示拼接。置
+\[
+ b=2(p-1),\quad D=(p-1)(b-1)-1 .
+\]
+取 $b$ 条互异的长 $k\ge1$ 的串 $W_0,\ldots,W_{b-1}$，设每个 $W_i$（$i>0$）与 $W_0$ 的首个分歧位置 $\lambda_i$ 两两不同。考虑非负整数 $z$ 和一条长 $t\ge1$ 的串 $X$，要求
+\begin{equation}\label{eq}
+ \vp\big(H_{p^{k+t}z+[W_iX]}-H_{p^{k+t}z+[W_0X]}\big)\ge1
+ \qquad(1\le i<b).
+\end{equation}
+不同 $z$ 所采用的 $X$ 可以任意变化。
+\begin{thm}\label{root}
+置 $\lambda_*=\max_{1\le i<b}\lambda_i$，$M=k+t$。若整数 $u\ge1$ 满足
+\[
+ (D+1)\lambda_*+Du\le M,
+\]
+那么给定上述 $W_i$ 而不给定 $X$，所有可行的 $z\bmod p^u$ 合计至多有
+\[
+ C_p(u+1)
+\]
+种。特别地，当 $t\ge2(D+1)k$ 时可取 $u=\lfloor t/(2D)\rfloor$。
+\end{thm}
+单用两条分支恢复过去通常需要读入之后的数字。本结论的关键在于把共同后段当作一个未知量，同时消去它与过去可能产生的高阶抵消。
+
+\section{在两个阶数上消去共同后段}
+对长 $M$ 的两条串 $A,B$，记其前 $l$ 位的整数为 $a_l,b_l$，令
+\[
+ F_{A,B}(Z)=\sum_{l=1}^M p^{l-1}
+ \sum_{\substack{b_l<j\le a_l\\p\nmid j}}\frac1{j+p^lZ}.
+\]
+内层为有向和。在非负整数 $z$ 上它等于两调和数之差乘 $p^{M-1}$，由拆出分母中的 $p$ 幂即得。记 $f^{[j]}(z)=[T^j]f(z+T)$，以下所用展开系数在 $\Z_p$ 中，且在 $T\in\Z_p$ 上收敛。若首个不同位置为 $\lambda$，则
+\begin{equation}\label{jet}
+ \vp F_{A,B}^{[j]}(z)\ge (j+1)\lambda-1 ,
+ \quad\text{当 }p-1\mid j+1\text{ 时取等号。}
+\end{equation}
+事实上首个分歧层有 $1$ 至 $p-1$ 个单位，每个逆 $j+1$ 次幂在所述条件下模 $p$ 为一，后面各层估值严格更高。
+
+分别取 $m=p-1$ 和 $m=b$。写 $w_i=[W_i]$，用前 $m$ 条分支定义
+\[
+ e_m=\max_{0\le i<m}\sum_{\substack{0\le a<m\\a\ne i}}\vp(w_i-w_a),
+ \qquad c_i=\frac{p^{e_m}}{\prod_{0\le a<m,\ a\ne i}(w_i-w_a)} .
+\]
+这些系数属于 $\Z_p$，至少一个是单位。由多项式插值，$\sum_i c_i=0$，所以在 $i>0$ 中也必有单位。定义
+\[
+ G_m(Z,X)=\sum_{i=1}^{m-1}c_i F_{W_iX,W_0X}(Z).
+\]
+所有解满足 $\vp G_m(z,X)\ge M$。对 $j\ge1$，令 $d_j=\vp G_m^{[j]}(z,X)$，只对第一变量取系数。
+
+\paragraph{一个低阶系数必非退化。}
+令 $A(a)=\min_{1\le i<m}(\vp(c_i)+a\lambda_i-1)$。由 \eqref{jet}，$d_j\ge A(j+1)$。在 $a=(p-1),2(p-1),\ldots,(m-1)(p-1)$ 中，至少有一个使极小点唯一。因为 $m-1$ 条不同斜率的直线的下包络至多有 $m-2$ 个折点。对这个 $a$，$j_*=a-1$ 满足
+\begin{equation}\label{leading}
+ 1\le j_*\le D,\quad
+ d_{j_*}=A(a)\le (D+1)\lambda_*-1,\qquad
+ d_j\ge d_{j_*}+j-j_*\quad(j>j_*).
+\end{equation}
+最后一步只用各斜率至少为一。
+
+\paragraph{改变共同后段时的精确估值。}
+设 $X,X'$ 首次在第 $h$ 位不同，各自前 $l$ 位整数为 $x_l,x'_l$。由部分分式恒等式，
+\begin{align*}
+ G_m(Z,X)-G_m(Z,X')
+ &=(-1)^{m-1}p^{k+e_m}\sum_{l=1}^t p^{ml-1}
+ \sum_{\substack{x'_l<j\le x_l\\p\nmid j}}
+ \frac1{\prod_{i=0}^{m-1}(j+p^l(w_i+p^k Z))}.
+\end{align*}
+这里先将每条分支的两种后段作差，再利用
+$\sum_i c_i/(v+p^lw_i)=(-1)^{m-1}p^{e_m+l(m-1)}/\prod_i(v+p^l w_i)$。由于两个 $m$ 均为 $p-1$ 的倍数，首个不同层中各单位的逆 $m$ 次幂仍模 $p$ 为一。于是对于任意 $j\ge0$，
+\begin{equation}\label{tail}
+ \vp\left(G_m^{[j]}(z,X)-G_m^{[j]}(z,X')\right)
+ \ge k+e_m+mh-1+j(k+h),
+\end{equation}
+且 $j=0$ 时取等号。两后段相同时令右边为无穷。
+
+\section{两个解之间的距离}
+
+\begin{proof}[定理 \ref{root} 的证明]
+给每个解 $(z,X)$ 记 $d_{m,j}=\vp G_m^{[j]}(z,X)$。只用一个整数分组，记录 $m=b$ 时一次项开始严格占优的最小尺度
+\[
+ a_0(z,X)=\min\big\{a\in\{0,\ldots,u\}:
+ d_{b,1}+a<d_{b,j}+ja\quad(2\le j\le D)\big\}.
+\]
+若集合为空，记作 $u+1$。严格不等式一旦成立，在更大的整数尺度仍成立。共有至多 $u+2$ 组。
+
+固定一组中的任意解 $(z,X)$，考察同组其他解 $(z',X')$ 与它的距离 $s=\vp(z'-z)<u$。取
+$C=1+\lfloor\log_p D\rfloor$，$E=3DC$。先排除 $s\le E$、$s+C>u$ 及满足下式的整数 $s$，
+\[
+ |(d_{m,j}+js)-(d_{m,j'}+j's)|\le E
+ \quad\text{对某个 }m\text{ 和某对 }1\le j<j'\le D .
+\]
+只比较两项均有限的情形。每对不同斜率至多排除 $2E+1$ 个整数，合计仅 $O_p(1)$ 个。排除的集合允许随所固定的解而变。
+
+对其余 $s$，分别考虑两个 $m$，暂略下标 $m$。由 \eqref{leading} 和 $u$ 的选取，
+\[
+ \phi=\min_{1\le j\le D}(d_j+js)\le d_{j_*}+j_*s<M .
+\]
+极小指标 $r$ 唯一。对所有 $j\ne r$、$j\ge1$ 有 $d_j+js>\phi+E$，其中 $j>D$ 时用 \eqref{leading} 和 $s>E$。因此在 $z$ 展开得
+\[
+ \vp(G_m(z',X)-G_m(z,X))=\phi .
+\]
+两解的函数值均被 $p^M$ 整除，故 $X\ne X'$。令其首个分歧位置为 $h$。由 \eqref{tail} 在 $z'$ 处取零阶，
+\begin{equation}\label{balance}
+ \phi=d_r+rs=k+e_m+mh-1 .
+\end{equation}
+
+现在只对 $m=b$ 证明 $r=1$。若 $r\ge2$，由于 $d_1+s>\phi+E$ 且 $E>(r-1)C$，在 $a=s+C\le u$ 处仍有 $d_1+a>d_r+ra$，故 $a_0(z,X)>a$。
+
+另一方面，记 $d'_j=\vp G_b^{[j]}(z',X')$。先固定后段，平移第一变量，写作
+\[
+ G_b^{[j]}(z',X)=\sum_{\ell\ge j}
+ \binom{\ell}{j}G_b^{[\ell]}(z,X)(z'-z)^{\ell-j}.
+\]
+当 $j=1$，第 $r$ 项赋值为 $\phi-s+\vp(r)$，其余项赋值均大于 $\phi-s+E$。当 $j\ge2$，各项赋值至少为 $\phi-js$。再从 $X$ 换为 $X'$，由 \eqref{tail} 与 \eqref{balance}，第 $j$ 阶系数的改变量赋值至少为 $\phi+j(k+h)$。因 $s>E$，得到
+\[
+ d'_1=\phi-s+\vp(r),\qquad d'_j\ge\phi-js\quad(j\ge2).
+\]
+这给出 $d'_1+a=\phi+C+\vp(r)<\phi+2C\le d'_j+ja$ 对所有 $j\ge2$ 成立，故 $a_0(z',X')\le a$，与两解同组矛盾。
+
+恢复下标，令 $r$ 现指 $m=p-1$ 的极小指标。两式 \eqref{balance} 成为
+\[
+ d_{p-1,r}+rs=k+e_{p-1}+(p-1)h-1,\qquad
+ d_{b,1}+s=k+e_b+b h-1 .
+\]
+因为 $b=2(p-1)$ 且 $2r-1\ne0$，每个 $1\le r\le D$ 至多给出一个 $s$。连同排除的距离，任何固定解与同组其他解之间小于 $u$ 的距离赋值均只有 $O_p(1)$ 种。
+
+将组内的 $z\bmod p^u$ 按低位到高位排列成树。对任一叶子，取一个对应的解。通向该叶子的每个分叉高度，都可用另一子树中的解实现为上述距离赋值。故每条根叶路径至多分叉 $O_p(1)$ 次，尽管分叉高度可随路径而变。压缩所有单子节点后，树高至多 $O_p(1)$，每个节点至多有 $p$ 个子节点。于是每组的叶数至多 $p^{O_p(1)}$，对 $u+2$ 组求和即得结论。
+\end{proof}
+
+\section{对任意调和等值集的后果}
+
+固定非负整数 $a$。设 $\cS$ 为一组长度 $n$ 的数字串，任意 $U,V\in\cS$ 满足
+\[
+ \vp(H_{ap^n+[U]}-H_{ap^n+[V]})\ge1.
+\]
+每个固定素数的原问题满足这个条件，取 $a=0$ 即可。由 $H_{pq+d}-H_q/p\in\Z_p$（$0\le d<p$），删去相同长度的末段后仍满足该条件。以下固定切口 $i$，并取 $k,t\ge1$ 满足
+\[
+ i+k+t\le n,\qquad t\ge 2(D+1)k,\qquad i\ge u=\lfloor t/(2D)\rfloor.
+\]
+记 $P$ 为前 $i$ 位，$Z$ 为 $P$ 的末 $u$ 位，$W$ 为接下来的 $k$ 位，$X$ 为再接下来的 $t$ 位。
+
+\begin{cor}\label{count}
+任取一个含 $L$ 个 $k$ 位串的字典，及整数 $A\ge A_p=(2p)^b$。考虑所有这样的前缀 $P$，存在某条 $X$，使得字典中至少 $A$ 个不同的 $W$ 都让 $PWX$ 成为 $\cS$ 中某条串的前缀。则相应 $Z$ 的不同取值至多有
+\[
+ C_p(u+1)(L/A)^b.
+\]
+这里每个 $P$ 可以单独选择 $X$。
+\end{cor}
+\begin{proof}
+在任意 $N\ge (2p)^m$ 条互异的等长串中，可选出 $\gg_{p,m}N^m$ 组有序的 $m$ 元组，使第一条与其余各条的首次分歧位置互异。对 $m$ 归纳，$m=1$ 显然。沿前缀树每次走向叶子最多的子树，首次到达叶数至多 $N/2$ 的节点。该节点至少含有 $N/(2p)$ 条串，内部归纳选取 $m-1$ 条，最后一条从外部选，它与第一条分歧得更早。
+
+对每个不同的 $Z$ 选定一组见证 $P,X$，由前段可选出 $\gg_p A^b$ 组有序元组。每组元组由定理 \ref{root} 对 $z=ap^i+[P]$ 至多对应 $C_p(u+1)$ 个 $Z$，共有至多 $L^b$ 组，双计数即得。
+\end{proof}
+
+\paragraph{任意条件下的信息估计。}
+在 $\cS$ 上取任意分布，令 $B$ 为任意离散辅助变量，允许与整条串相关。记 $\sg(Y\mid B)=-\log_p\PP(Y\mid B)$ 为实际取值的条件信息。在概率 $1-O_p(n^{-10})$ 的事件上，同时对全部合规的 $i,k,t$ 至少有下列两式之一成立，
+\begin{align}
+ \sg(W\mid P,X,B)&\le C_p\log(2n),\label{small}\\
+ \sg(Z\mid B)&\le b\big(\sg(W\mid B)-\sg(W\mid P,X,B)\big)+C_p\log(2n).\label{info}
+\end{align}
+允许对每个切口和长度分别选择辅助变量。特别地，可以取此前任选的一段前缀作为 $B$。
+
+为证此式，固定 $i,k,t$，令 $r,s$ 分别是 $\sg(W\mid B)$、$\sg(W\mid P,X,B)$ 的整数部分。由支撑大小，二者超过 $2n$ 的概率合计至多 $2p^{-n}$。再舍弃给定 $P,X,B$ 时标记 $(r,s)$ 的条件质量小于 $(2n)^{-30}$ 的情形，代价至多 $(2n+1)^2(2n)^{-30}$。在余下情形下，同标记的 $W$ 至少有 $p^s(2n)^{-30}$ 个。若其下取整小于 $A_p$，即得 \eqref{small}。否则固定 $B$ 的取值，将满足 $\sg(W\mid B)<r+1$ 的所有 $W$ 作字典，容量至多 $p^{r+1}$。按推论 \ref{count}，这一标记对应的 $Z$ 总数至多
+\[
+ C_p(u+1)\big(2p^{r+1-s}(2n)^{30}\big)^b .
+\]
+任意给定的 $Q$ 种取值中，条件信息超过 $\log_p Q+30\log_p(2n)$ 的概率至多 $(2n)^{-30}$。按标记及切口参数求并集界，得到 \eqref{info}。
+
+\section{检验递归复制模型}
+
+考虑仓库工作笔记 \href{https://github.com/luyifan314/Harmonic-Boyd-Notes/blob/1ca7b354700c937eb151553d8b68cb501bcfdf6f/working-notes/mi_final.txt}{\texttt{mi\_final.txt}} 第七节的模型。置
+$L_s=2^{s^2+1}$、$M_s=L_s/4^s=2^{(s-1)^2}$。全长 $n=L_{s+1}/4$，由 $B=n/L_s$ 个长 $L_s$ 的块组成。每个块的前半依次记下同一父块中较早各兄弟块的全部自由数字，不足补零，中间四分之一补零，最后四分之一递归排列下一级块。第一级末位为一个自由数字。这里还限制每个自由数字仅取两个预先指定的不同值。故每个第 $s$ 级块恰有 $M_s$ 个自由数字。
+
+此模型的完整语言在 $s$ 充分大时违反推论 \ref{count}。取第 $j=B/2+1$ 个顶层块，令 $W$ 为其末 $k=L_{s-2}$ 位，$X$ 为下一块的前 $t=L_s/4$ 位。因为 $(j-1)M_s=t$，$X$ 只记录前 $j-1$ 块的信息，与第 $j$ 块内部的选择无关。$W$ 是完整的第 $s-2$ 级块，故对每个给定的过去都有至少 $2^{M_{s-2}}\ge A_p$ 种选择共享 $X$。按推论 \ref{count}，取全部 $p^k$ 个短串作字典，$W$ 前的 $u=\lfloor t/(2D)\rfloor$ 位至多有
+$p^{bk+O_p(\log n)}$ 种。
+
+另一方面，这 $u$ 位在第 $j$ 块的末四分之一内，含至少 $\lfloor u/L_{s-1}\rfloor-1$ 个完整的第 $s-1$ 级块，因而有至少
+\[
+ 2^{(\lfloor u/L_{s-1}\rfloor-1)M_{s-1}}\ge p^{c_p M_s}
+\]
+种取值。但 $L_{s-2}/M_s=2^{4-2s}$ 且 $\log n=o(M_s)$，矛盾。这直接排除了该笔记中的完整复制模型。若把存储顺序改为优先写入最新数字，共同后段的存在还需单独证明。
+
+\section{一类路径的固定幂次节约}
+
+称一条串在切口 $i$ 满足重合条件，若取该串的前缀 $P$ 后，存在某个共同 $X$ 允许至少 $A_p$ 个不同的 $W$。此处仅要求 $PWX$ 在集合中出现，允许所选 $X$ 与原串的对应段不同。由推论 \ref{count} 取 $L=p^k$ 知，这种切口前的 $u$ 位有一个公用字典，在固定切口下描述这些数字只需 $bk+O_p(\log(2u))$ 位。
+
+\begin{cor}\label{power}
+固定合规长度 $k,t$，给定整数 $G\ge1$。设 $\cS'$ 为 $\cS$ 中满足以下要求的串集。在 $[u,n-k-t]$ 的每个连续 $G$ 个切口中，至少一个切口满足重合条件。则
+\[
+ \log_p(1+|\cS'|)\ll_p t+(1+n/t)\big(k+G+\log(2t)\big).
+\]
+特别地，取 $k,G\asymp n^{1/3}$、$t\asymp n^{2/3}$，该部分的对数计数为 $O_p(n^{2/3})$。
+\end{cor}
+\begin{proof}
+从右向左描述一条串，先存下末 $k+t$ 位。设尚未描述的部分长 $v$，若 $v\ge u+G-1$，则在 $[v-G+1,v]$ 中选一个满足条件的切口 $i$，存下偏移量、它右侧的 $v-i$ 位以及其左侧 $u$ 位的字典编号。将 $v$ 改为 $i-u$，重复直至剩下少于 $u+G-1$ 位，直接存下余串即可。每一步可由已存数据反解，字典只依赖 $\cS$ 及切口参数。每步的偏移量及右侧数字至多用 $O_p(G)$ 位，字典编号至多用 $bk+O_p(\log(2u))$ 位。操作次数至多 $n/u$，由 $u\asymp_p t$ 得证。
+\end{proof}
+
+没有证明所有解都满足推论 \ref{power} 的条件。若一个区间不存在这种切口，给定过去和后一长段时，中间短段总只有常数个可能值。这仍允许后一长段随中间短段而改变。要完成一般固定幂次节约，尚需限制这种持续的依赖。
+\end{document}

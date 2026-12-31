@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={调和状态的线性递推与临界轨道}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}调和状态的线性递推与临界轨道}
+\fancyhead[R]{\sffamily\small\color{sea}第七稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数的 Boyd 计数\qquad 动力系统方法\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}调和状态的线性递推与临界轨道}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+固定奇素数 $p$，令 $H_n=\sum_{a=1}^n a^{-1}$，$H_0=0$，$v=\vp$。将 $0\le n<p^N$ 写成长 $N$ 的数字串 $e_1\cdots e_N$，高位在前。置 $z_0=0$，$z_{i+1}=pz_i+e_{i+1}$，
+\[
+ y_i=-H_{z_i}/p,\qquad A_i=H_{z_{i+1}}-H_{z_i}/p=y_i-py_{i+1}
+ \qquad (0\le i<N).
+\]
+每个 $A_i$ 都在 $\Z_p$ 中。若 $H_n\in p\Z_p$，从 $y_N$ 逆推可知全部 $y_i$ 都在 $\Z_p$ 中，这样的下标称为解。记 $J_p(X)$ 为不超过 $X$ 的正整数解数。
+
+\section{有限状态序列的递推条件}
+令 $M,d\ge1$ 为整数。长 $s$ 的序列 $a_0,\ldots,a_{s-1}\in\Z_p$ 若存在至少一个系数为单位的 $C(T)=\sum_{j=0}^d c_jT^j\in\Z_p[T]$，使
+\begin{equation}\label{rec}
+ \sum_{j=0}^d c_j a_{i+j}\equiv0\pmod{p^M}\qquad(0\le i<s-d),
+\end{equation}
+则称满足递推条件。允许系数依赖完整的串，不要求首尾系数为单位。也可以把它看成相邻长度 $d+1$ 的滑动窗口排成的矩阵在模 $p^M$ 下有一个本原零向量。
+
+\begin{thm}\label{main}
+存在 $C_p>0$，使当 $M\ge C_p d^2$ 时，对每个固定的起始非负整数 $z_0$，任一满足递推条件的增量序列 $(A_i)_{0\le i<N}$ 所对应的数字串，由其前 $2d$ 位和最后 $\lceil C_pd\rceil$ 位唯一确定。若所取位数超过全长，读取全串即可。
+\end{thm}
+\begin{cor}\label{bound}
+若 $M\ge C_pd^2$，则从 $z_0=0$ 出发、状态序列 $(y_i)_{0\le i\le N}$ 满足递推条件的解至多有 $p^{O_p(d)}$ 个，界与 $N$ 无关。更一般地，若允许 \eqref{rec} 中至多 $B$ 个起点例外，$0\le B\le N$，则解数至多
+\[
+ p^{O_p((B+1)d+B\log(2N/(B+1)))} .
+\]
+\end{cor}
+例如 $M=N$、$d=\lfloor\sqrt{N/C_p}\rfloor$、$B=0$ 时这部分解的对数为 $O_p(\sqrt N)$。目前没有证明一般 Boyd 解都满足递推条件。定理 \ref{main} 的证明甚至不需要终点是解。
+
+\newpage
+\section{由两端数字确定增量值}
+令
+\[
+ L_e(X)=H_{pX+e}-H_X/p\quad (X\in\Z_{\ge0},\ 0\le e<p).
+\]
+于是 $A_i=L_{e_{i+1}}(z_i)$。我们用到第六稿《允许逐条路径自选多项式的回访计数》的插值计算，并补出平移后的精确界。
+\begin{lem}\label{series}
+每个 $L_e$ 都延拓为 $\Z_p$ 上的收敛整系数幂级数。对任意 $c\in\Z_p$ 写
+$L_e(c+T)=\sum_{h\ge0}a_h T^h$，则
+\[
+ v(a_h)\ge h-1-v(h)\quad(h\ge1),\qquad
+ v(a_h)=h-1-v(h)\quad(p-1\mid h,\ h\ge1).
+\]
+\end{lem}
+\begin{proof}
+把单位分母逐块展开，
+\[
+ L_e(X)=\sum_{j\ge0}(-p)^j\left(\sum_{s=1}^{p-1}s^{-j-1}\right)
+ \sum_{\nu=0}^{X-1}\nu^j+\sum_{s=1}^e(pX+s)^{-1},
+\]
+其中 $j=0$ 时内层幂和为 $X$。置 $\sum B_aT^a/a!=T/(e^T-1)$。由 $v((j+1)!)\le j/(p-1)$，形式求逆给出 $v(B_a)\ge-a/(p-1)$。幂和多项式的 $X^h$ 系数为
+$\binom{j}{h-1} B_{j+1-h}/h$（$1\le h\le j+1$），可由生成函数 $(e^{XT}-1)/(e^T-1)$ 得到。故 $j\ge h$ 时各项的系数赋值至少为 $j-v(h)-(j+1-h)/(p-1)>h-1-v(h)$，且随 $j$ 一致趋于无穷。末尾不完整块贡献的赋值至少为 $h$。当 $j=h-1$ 且 $p-1\mid h$ 时，单位逆幂和模 $p$ 为 $-1$，故 $c=0$ 时结论成立。平移时每个更高次 $k>h$ 的贡献赋值至少为
+\[
+ k-1-v(k)+v\binom{k}{h}\ge k-1-v(h)>h-1-v(h),
+\]
+用到 $\binom{k}{h}=(k/h)\binom{k-1}{h-1}$，故等号保持。
+\end{proof}
+
+\begin{lem}\label{anchor}
+若两串有相同起始整数、相同的前 $2d$ 位及长 $L>2d$ 的相同后缀，且增量序列各自满足递推条件，则所有对应增量都模 $p^h$ 相同，其中 $h=\min(M,L-2d)$。
+\end{lem}
+\begin{proof}
+记 $S$ 为前移算子，$SA_i=A_{i+1}$。两递推多项式的乘积 $P$ 模 $p$ 非零，因为 $\mathbb F_p[T]$ 是整环。增量差序列 $u$ 在所有起点 $0\le i<N-2d$ 都满足 $P(S)u_i=0\bmod p^M$，即使两个多项式不同也成立。前 $2d$ 个增量差为零，末 $2d$ 个增量差被 $p^h$ 整除，因为相应 $z_i$ 末 $h$ 位相同且 $L_e$ 为整系数幂级数。
+
+模 $p$ 时取 $P$ 中系数为单位的最高次 $b$。从左往右用该项解出 $u_{i+b}$，配合两端的零值可得全部 $u_i=0\bmod p$。若 $N\le4d$，只用两端即足够。其余情形将差序列除以 $p$，再用同一证明，直到模 $p^h$ 为止。
+\end{proof}
+
+\newpage
+\section{沿周期数字的解析序列不能满足低阶递推}
+\begin{lem}\label{cycle}
+固定整数 $\ell_0,J\ge1$。存在仅依赖 $p,\ell_0,J$ 的 $C$，使以下情形不可能发生。增量序列满足递推条件且 $M\ge C d^2$，其中有长至少 $C d$ 的连续数字段按周期 $\ell\le\ell_0$ 重复。该段从 $e_{u+1}$ 开始，令 $w$ 为首个周期的整数值，$c=w/(1-p^\ell)$，并要求 $v(z_u-c)\le J$。
+\end{lem}
+\begin{proof}
+先将递推转到间隔 $\ell$ 的子序列上。设 $C_0(T)$ 为原本原递推多项式。取遍特征零代数闭包中全部 $\ell$ 次单位根，置
+\[
+ P(T^\ell)=\prod_{\zeta^\ell=1} C_0(\zeta T).
+\]
+因为对 $T\mapsto \zeta T$ 不变，且系数为单位根的对称整式，$P\in\Z_p[T]$，次数至多 $d$。在含这些单位根的有限扩张的剩余域中，每个因子约化后非零，故 $P$ 仍有单位系数。右端含因子 $C_0(T)$，其余乘积次数至多 $(\ell-1)d$，系数为整元，因此 $P(S^\ell)A_i=0\bmod p^M$ 在 $i+\ell d<N$ 时成立。
+
+写 $x=z_u-c$，$0\le v(x)\le J$，令 $e=e_{u+1}$。在该段内每个周期开始处
+\[
+ z_{u+k\ell}=c+p^{k\ell}x,\qquad A_{u+k\ell}=L_e(c+p^{k\ell}x).
+\]
+用引理 \ref{series} 的展开，在所涉各周期均在该段内时，
+\begin{equation}\label{sum}
+ \sum_{h\ge0} b_h p^{k\ell h}\equiv0\pmod{p^M},\qquad
+ b_h=a_hx^hP(p^{\ell h}).
+\end{equation}
+令 $r=2(p-1)(d+1)$。在 $d+1$ 个点 $t_i=p^{\ell(p-1)i}$，$1\le i\le d+1$，使用拉格朗日插值。各分母的赋值至多 $\ell r d/2$，因为 $v(t_i-t_j)=\ell(p-1)\min(i,j)$。若所有 $P(t_i)$ 赋值均超过此界，则 $P$ 的全部系数都被 $p$ 整除，矛盾。因此有某个 $h=(p-1)i\le r/2$ 满足
+\begin{equation}\label{upper}
+ v(b_h)\le (J+1)r/2+\ell rd/2.
+\end{equation}
+
+另一方面，取 $K=(J+8)r$，将 \eqref{sum} 用于 $K\le k<K+r$。只要原段长度至少 $\ell(K+r+d)$，这些式子就全部可用。设 $M\ge K\ell r$，则截去 $h\ge r$ 的项后，余式仍模 $p^{K\ell r}$ 为零。对未知量 $b_h p^{K\ell h}$，$0\le h<r$，系数矩阵是以 $p^{\ell h}$ 为节点的转置范德蒙德矩阵。其逆元的每个条目赋值至少为 $-\ell r^2$，因为相应插值基多项式的分子整系数，各分母赋值都是至多 $r-1$ 个小于 $\ell r$ 的数之和。故 $h\le r/2$ 时
+\[
+ v(b_h)\ge K\ell r/2-\ell r^2>(J+1)r/2+\ell rd/2 .
+\]
+这与 \eqref{upper} 矛盾。由 $r\ll_p d$，引理所需的长度和精度假设可由同一常数保证。
+\end{proof}
+
+\newpage
+\section{临界点的有向图与唯一性}
+\begin{proof}[定理 \ref{main} 的证明]
+由引理 \ref{series}，$L'_e$ 不是零函数，其在 $\Z_p$ 内的零点只有有限个。事实上非零整系数收敛幂级数除去系数公有的 $p$ 幂后，模 $p$ 为非零多项式。代入根对应的子球并再次归一化，约化次数至多为该根的重数，故任一深度含根的球数至多为初始约化次数。这证明了有限性。
+
+取全部这些零点的并集 $\mathcal C$ 作顶点。若 $L'_e(c)=0$ 且 $pc+e=c'\in\mathcal C$，则画有向边 $c\to c'$，标号 $e$。每个顶点入度至多一，因为 $c'$ 的模 $p$ 剩余决定了 $e$，进而决定了 $c$。记 $b=1+|\mathcal C|$。取足够大的整数 $R$，使
+\[
+ \mathcal C\ \cup\ \{pc+e:c\in\mathcal C,\ 0\le e<p\}
+\]
+中的不同元素模 $p^R$ 仍不同。由 $\Z_p$ 的紧性，可固定 $J\ge R$，使 $v(L'_e(z))\ge J$ 时 $z$ 必与某个 $L'_e$ 的零点模 $p^R$ 同余。这里 $b,R,J$ 均仅依赖 $p$。
+
+假如有定理中两条不同的串，取它们最长公共后缀的长度 $L$，置 $t=N-L$。于是 $z_t-z'_t$ 为单位。由引理 \ref{anchor}，全部增量模 $p^h$ 一致，$h=\min(M,L-2d)$。在公共后缀中 $z_{t+j}-z'_{t+j}$ 赋值恰为 $j$。取 $J\le j\le\lfloor h/2\rfloor$，令 $e=e_{t+j+1}$，对 $L_e$ 作泰勒展开，由二次及以上项都被 $p^{2j}$ 整除，得
+\[
+ v(L'_e(z_{t+j}))\ge j.
+\]
+故 $z_{t+j}$ 有对应的临界点 $c_j$。连续两点满足
+$c_{j+1}\equiv pc_j+e\bmod p^R$，按 $R$ 的选取这就是精确相等。由此产生一条长至少 $\lfloor h/2\rfloor-J$ 的有向路径。
+
+入度至多一的有限有向图中，充分长的路径从第一点就在一个环上，且除去至多 $b$ 条末边后沿该环重复。因为首次重复的顶点若不是首点，就会出现两个不同的入边；一旦离环则不能再碰到任何环。环上边的标号由有序顶点对唯一决定。因此从 $u=t+J$ 处起有长至少 $\lfloor h/2\rfloor-J-b$ 的周期数字段，周期 $\ell\le b$。首个周期的整数值 $w$ 满足 $p^\ell c_J+w=c_J$。两串中至少一条满足 $v(z_u-c_J)\le J$，否则 $v(z_u-z'_u)>J$。将引理 \ref{cycle} 用于这一条串即可矛盾，因 $M\ge C_pd^2$ 且 $L\ge C_pd$，常数可取充分大。
+\end{proof}
+
+\begin{proof}[推论 \ref{bound} 的证明]
+将状态递推在相邻两位置作差，后一式乘 $p$，得到增量递推。给定例外起点后，将 $0,\ldots,N-d$ 中其余起点分成至多 $B+1$ 个连续段。每段若有 $s$ 个起点，取这 $s$ 个起点所对应的 $s$ 个数字（起点 $i$ 对应 $e_{i+1}$），则其增量满足该段所需的全部递推，因为 $d\ge1$。从左到右依次计数，每段的初始前缀由已读数字确定，定理 \ref{main} 给出每段至多 $p^{O_p(d)}$ 种。例外起点和末尾不足 $d$ 个数字直接枚举。再乘以至多 $\sum_{j\le B}\binom{N}{j}$ 种例外位置选择即得。
+\end{proof}
+\newpage
+\section{任意精度与固定幂次判据}
+\begin{thm}
+对所有 $d,M\ge1$、$0\le B\le N$，从零出发、状态满足递推条件但允许至多 $B$ 个起点例外的解数 $\mathcal N$ 满足
+\[
+ \boxed{\displaystyle
+ \log_p(1+\mathcal N)\ll_p (B+1)d+N/M+B\log(2N/(B+1)).}
+\]
+若固定 $0<\sigma\le1$ 且全体解都能达到 $M\ge N^\sigma$、$(B+1)d\le N^{1-\sigma}$，则 $\log_p(1+J_p(p^N-1))\ll_{p,\sigma}N^{1-\sigma/2}$。若 $B=0$，可把右端改为 $O_p(N^{1-\sigma})$。
+\end{thm}
+\begin{proof}
+按推论 \ref{bound} 的分段法，只须证明给定起始整数时，增量满足无例外递推的长 $N$ 串至多有 $p^{O_p(d+N/M)}$ 种。对 $M\ge C_pd^2$ 已证。设 $M<C_pd^2$。取 $r=p(p-1)$，$a=r-2$。引理 \ref{series} 表明对每个 $L_e$，平移到任意中心后 $r$ 次系数赋值为 $a$，更高次系数赋值严格大于 $a$。对后者，$r<k<p^2$ 时 $v(k)\le1$，$k\ge p^2$ 时 $k-1-v(k)\ge p^2-3>a$。
+
+任给 $h\ge2r$ 及目标 $b_0\in\Z_p$，则
+\[
+ L_e(z)\equiv b_0\pmod{p^h}
+ \quad\Longrightarrow\quad
+ z\bmod p^{\lfloor h/(2r)\rfloor}\text{ 至多有 } r \text{ 种选择}.
+\]
+事实上，初始归一化次数至多为 $r$。在深度 $l<\lfloor h/(2r)\rfloor$ 的球上，将 $L_e-b_0$ 平移、缩放后，其第 $r$ 次系数赋值为 $a+lr<h$。故模 $p^h$ 的解只能继续进入归一化后模 $p$ 的根所给的子球。由第 4 节的重数计数，任一所需深度上的球数至多为 $r$。
+
+若 $M<2r$，直接用全部 $p^N$ 条串。否则先指定前 $2d$ 位及末 $2d+2r$ 位。已知长 $L\ge2d+2r$ 的后缀时，取 $h=\min(M,L-2d)$，$t=N-L$。由引理 \ref{anchor}，在所有可行候选中 $A_t$ 模 $p^h$ 相同，且 $e_{t+1}$ 已知。因此上式允许至多 $r$ 种后缀加长方式，每次增加 $\lfloor h/(2r)\rfloor$ 位或直接读完。达到 $L-2d\ge M$ 之前，$L-2d$ 至少按 $1+1/(4r)$ 的比率增长，其后每步可读至少 $M/(4r)$ 位，最后一步除外。总步数为 $O_p(1+\log(2M)+N/M)$。由于 $M<C_pd^2$，对数项为 $O_p(d)$，故得结论。
+\end{proof}
+\paragraph{当前限制。}
+增量条件的计数在任意数字串上成立。对于固定 Boyd 解，额外可用的是全部 $y_i$ 同时为 $p$ 进整数以及精确的起始值 $y_0=0$。尚无证明据此迫使状态满足所需阶数和精度的递推。该判据不假定中间状态可表示为前缀的低次多项式。
+\end{document}
