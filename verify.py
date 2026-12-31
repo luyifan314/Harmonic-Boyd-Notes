@@ -29,7 +29,23 @@ def main():
         result = subprocess.check_output([sys.executable, "-B", *command], cwd=base, text=True)
         if result != (base / command[0]).with_suffix(".log").read_text():
             raise ValueError(f"Reference output mismatch: {command[0]}")
-    print("All three archives and finite checks match.")
+    base = ROOT / "07-fixed"
+    archive = "Boyd-Round7.zip"
+    path = ROOT / "archives" / archive
+    if sha256(path.read_bytes()).hexdigest() != hashes[archive]:
+        raise ValueError(f"Archive checksum mismatch: {archive}")
+    with zipfile.ZipFile(path) as z:
+        for name in z.namelist():
+            local = Path(name).relative_to("Boyd-Round7")
+            # The published README has links to the repository and its own checksum.
+            if str(local) not in ("README.md", "SHA256SUMS") and (base / local).read_bytes() != z.read(name):
+                raise ValueError(f"Archive differs from {base / local}")
+    for line in (base / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        if sha256((base / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Round 7 checksum mismatch: {name}")
+    subprocess.run([sys.executable, "-B", "audit.py"], cwd=base, check=True)
+    print("All archives, reference checks and round 7 logs match.")
 
 
 if __name__ == "__main__":

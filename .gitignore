@@ -12,3 +12,8 @@ __pycache__/
 !check_decay.log
 !check_scales.log
 .DS_Store
+
+!07-fixed/*.log
+!07-fixed/trees/*.log
+07-fixed/fast
+07-fixed/powers
