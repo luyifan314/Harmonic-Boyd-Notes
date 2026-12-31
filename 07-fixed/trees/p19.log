@@ -1,0 +1,9 @@
+1 1 1
+2 2 3
+3 4 7
+4 3 10
+5 6 16
+6 3 19
+7 6 25
+8 0 25
+p 19 depth 8 end 0 closed True total 25 maximum 848874360
