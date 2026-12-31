@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,geometry,fancyhdr,xcolor,hyperref}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\geometry{left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt}
+\definecolor{ink}{HTML}{132E45}\definecolor{sea}{HTML}{006B67}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={固定素数下的短块信息与总计数}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}固定素数下的短块信息与总计数}
+\fancyhead[R]{\sffamily\small\color{sea}第六稿\quad 2026.12.31}
+\fancyfoot[R]{\sffamily\small\thepage}
+\linespread{1.06}\setlength{\parindent}{1.8em}\raggedbottom
+\newtheorem{thm}{定理}\newtheorem{lem}{引理}\newtheorem{cor}{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}\newcommand{\MI}{\mathsf I}
+\newcommand{\R}{\mathcal R}\newcommand{\cS}{\mathcal S}
+\newcommand{\sg}{\mathsf i}\newcommand{\vp}{v_p}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\mathrm d}
+\newcommand{\ssb}{\subseteq}
+\newcommand{\sect}[1]{\section{#1}}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{sea}\bfseries 固定素数下的全体解\qquad 第六稿\hfill 2026 年 12 月 31 日}\par
+\medskip\noindent{\sffamily\bfseries\fontsize{21}{29}\selectfont\color{ink}短块信息的均方根与整个等值集的密度}\par
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+固定奇素数 $p$。使用主文的一重等值集定义，任取共同前缀和任一长 $n$ 的一重等值集 $\cS$，令 $g=n^{-1}\log_p|\cS|>0$。均匀取一条解和一个独立的均匀循环起点。对从该处读取的 $K$ 位块 $V$，用这个联合抽样给出的块边际概率定义 $I(V)=-\log_p\PP(V)$。置
+\[
+ H_K=\frac{1+\sqrt{\E I(V)^2}}{K},\qquad m=n/K.
+\]
+\begin{thm}\label{rms}
+有正常数 $c_p,C_p$，使当 $m\ge\log^{100}(2n)$ 时
+\[
+ \boxed{\displaystyle g\le C_p H_K\exp\big(-c_p\sqrt{\log m}\big).}
+\]
+因此若 $M_K$ 为所有固定位置的非回绕 $K$ 位块取值数的最大值，则
+\[
+ g\ll_p\frac{1+\log_p n+\log_p M_K}{K}\exp\big(-c_p\sqrt{\log(n/K)}\big).
+\]
+\end{thm}
+最后一式由循环块支撑至多 $nM_K^2$ 及信息量的支撑尾界得到。取 $K=1$ 得第三稿的数值量级。新结论允许 $K$ 随 $n$ 增大，并按短块实际分布计费。例如若 $K=\lfloor n^{1/2}\rfloor$ 且 $H_K\ll n^{-\sigma}$，便有 $\log_p|\cS|\ll_p n^{1-\sigma}\exp(-c'_p\sqrt{\log n})$。定理本身没有这个附加条件。对一般 Boyd 解集尚未得到这样的 $H_K$ 界。
+
+\paragraph{所用的第三稿结果。}
+本篇使用第三稿第 4 节部分恢复引理和第 8 节三分支局部排除引理，后者的全部假设在末节核对。采用第三稿第 5 至 7 节的取样方式，但只从 $K$ 以上的长度累计质量失衡，并在恢复时直接检验每个二倍区间里最早的失败长度。这样当 $K$ 很大、信息率很低时，无须用单个数字的支撑大小来估计总损失。
+
+\section{尺度、质量和信息量}
+反设存在一列反例使 $m\to\infty$，并记
+\[
+ D=\log m,\quad F=\log(2n),\quad
+ L=1+\log(2+H_K/g)+\log(2+D)=o(\sqrt D).
+\]
+只须排除此种序列。事实上 $g\le 2H_K$，因为每个长 $K$ 块的实际逐位条件信息量之和的期望，不超过两段非回绕部分的熵之和，每段熵均不超过该固定起点的整块熵。再对起点平均，用去掉起点条件后熵不减即得。故有界 $m$ 可用绝对常数处理。以下有 $Kg\ge\exp(-L)$，$F\le m^{1/100}$。第三稿已有固定素数的上界 $g\ll_p\exp(-c_p\sqrt F)$，因此 $H_K^2/g=o(1)$。
+
+记 $\alpha_i$ 为第 $i$ 位给定实际全体过去的自信息，$\mu(B)=\sum_{i\in B}\alpha_i$，在循环段上也按原位置相加。逐串总量为 $ng$。先取串，再以概率 $\alpha_x/(ng)$ 取点，写作星号分布。切口在 $x$ 之后。对一切 $u\ge K$、$u\le n$，在均匀循环位置上有
+\begin{equation}\label{rmsbound}
+ \|I(B_u)\|_2+\|\mu(B_u)\|_2\ll uH_K.
+\end{equation}
+对 $I$，将循环段分成长 $K$ 的块和一段余数。联合自信息超过各段边际自信息之和 $t$ 以上的概率至多 $p^{-t}$，因为各段边际概率之积对所有串求和至多为一。各段按均匀起点都有相应边际，短段可按投影控制，故用三角不等式即可。对 $\mu$，非回绕段有 $\PP(\mu(B_u)>I(B_u)+t,\text{不回绕})\le p^{-t}$，由边际概率除以给定过去后的条件概率并求和得到。回绕时将其拆成两段，对各个固定起点用同样的概率比，每段用自己长度的循环边际，再用投影上界 $I(B_u)$。这也给出上述 $g\ll H_K$。
+
+\paragraph{星号取点后的上尾。}
+置 $I_x(t)=I(X_{x-\lfloor t\rfloor+1:x})$，按循环读取。对 $K\le l\le n/2$ 的整数有
+\begin{equation}\label{star}
+ \E_* I_x(l)\ll lH_K^2/g.
+\end{equation}
+事实上给定 $x$，在包含这段的所有长 $2l$ 的块中等概率选一个，按投影其信息量不小于原段。每个大块得到的权重至多为 $\mu(B_{2l})/(lng)$。用 \eqref{rmsbound} 及柯西不等式即可。对以 $x$ 为切口向右的长 $l$ 的块也成立，用包含 $x$ 和右块的 $l$ 个大块。
+令 $U=g/D^2$，$J_x(t)=I_x(t)+U\lfloor t\rfloor$，$Q_x(t)=\log(J_x(t)/(gt))$。在 $K m^{1/5}\le t\le K m^{3/5}$ 上，$Q_x(t)\ge-O(\log D)$，且由 \eqref{star} 和倍增网格的并集界，
+\begin{equation}\label{tailrms}
+ \PP_*\{\sup_t Q_x(t)>C L+s\}\le D^{-3}e^{-s}\qquad (s\ge0).
+\end{equation}
+网格至多 $O(D)$ 点，每个 $t$ 向上扩到网格只损失常数倍。
+
+\section{附近有足够多可用切口}
+取 $T$ 在 $[K m^{1/4},K m^{1/2}]$ 上按 $\dd T/T$ 归一化抽样。以下均允许区间两端乘任意固定正常数。星号点距任一端不足 $l=\lceil C K m^{1/2}\rceil$ 的概率为 $O_C(m^{-1/4}H_K/g)$。事实上每条固定的长 $l$ 边界段都被至少 $l$ 个长 $2l$ 的循环块覆盖。对这些块的质量取平均，用 \eqref{rmsbound} 和柯西不等式得边界段的期望质量至多 $C'\sqrt{nl}\,H_K$。除以 $ng$ 即得。
+
+\paragraph{质量失衡的代价。}
+对长 $b$ 的循环块 $B$，用 $\mu(B)/(bng)$ 作为该块起点给定整串的权重。这相当于先取星号点，再均匀选取含它的块。若 $b$ 是偶数，按两个半块的质量比例 $q_i$ 选一个，得到同样规则下的半长块。于是
+\[
+ \E_{\rm block}\sum_i q_i\log(2q_i)
+\]
+恰为从父至子 $\log(\mu(B)/(gb))$ 的平均增量。此对数在任一长度的加权平均非负，因 $t\log t$ 凸。对 $b\ge K$，用对数凹性和 \eqref{rmsbound}，其平均至多 $\log(C H_K^2/g^2)=O(L)$。故在任一准确倍增的整数长度链上，只累加到最细块长仍不小于 $K$，失衡量总期望为 $O(L)$。
+\paragraph{局部结论。}
+固定 $A>2$、$0<\rho<1$。除联合概率 $O_{A,\rho}(L/D)$ 外，$[x-AT,x+AT]$ 内每段长 $\rho T$ 的区间都具有至少 $c_{A,\rho}$ 倍于一个共同大块的质量，而大块质量至少 $c_A gT/D$。具体地，在 $2^j\le T<2^{j+1}$ 时选长 $2^{j+b}$ 的上述随机根块，$2^b>16A$。它包含指定邻域的概率至少为一半。选固定深度 $b'$ 使每段都含一个完整的该层子块。若整棵有限树上每次分割的两比例均至少 $1/4$ 即满足所需比较。根质量低于 $g2^{j+b}/D$ 的概率至多 $1/D$，由加权公式直接求和。若有首次失衡，沿质量路径走到这样一个结点的概率至少 $4^{-b'}$，此时该结点的失衡量有正下界。对 $j$ 求和再平均得所称概率。使用根包含邻域的条件概率下界，可将结论转回不带根的抽样。
+
+同样，如果某个依赖 $X,T$ 及位置的性质在星号点失败的概率为 $e$，则上述每段同时含有一个满足性质的位置，例外概率 $O_{A,\rho}(e+L/D)$。这是因为根内失败质量占比的期望恰为 $e$。下文称此事实为位置转移。
+
+\paragraph{同时控制一整个长度区间。}
+固定 $0<\tau<1/20$。对星号点 $y$，除概率 $O_{p,\tau}(L/D)$ 外，每个整数 $0.8T\le l\le T$ 同时满足
+\begin{equation}\label{witness}
+ I(X_{y-d+1:y+l})\le 2I(X_{y+1:y+l})+C_p F,\qquad d=\lfloor(1-\tau)l\rfloor .
+\end{equation}
+下面给出证明，使用每个二倍区间只选一个失败长度的方法。令 $h=\lceil K m^{1/6}\rceil$。除星号概率 $O_p(m^{-1/10})$ 外，$y+h\le n$ 且 $\mu((y,y+h])>F^5$。事实上对每条串分成长 $h$ 的段，每段第一个右侧质量不足的位置及其后位置的质量至多 $\max_i\alpha_i+F^5$。末端按边界处理。除原概率 $O(n^{-12})$ 外 $\max_i\alpha_i\ll F$，这是单个数字的支撑尾界。除以 $ng$ 后用 $h g\ge m^{1/6}e^{-L}$、$F\le m^{1/100}$ 即得上述估计（更精确地，$F^5/(hg)\le m^{-7/60+o(1)}$）。
+
+对每个固定切口，给定过去后，把后缀标记如下。在 $[K m^{1/5},K m^{3/5}]$ 内每个二倍区间记录使 \eqref{witness} 失败的最小内部长度 $l$（若无则记空），以及右块信息量的整数部分。标记总数至多 $p^{O(F^2)}$。除可忽略例外，实际标记的条件概率至少 $p^{-F^4}$。因此有另一条同过去、同标记的串，在右侧前 $h$ 位内已分歧。对这同一对后缀，记第三稿部分恢复引理中的正阶赋值为 $b_j$，$1\le j\le p-2$。某个 $b_j$ 位于 $[\tau l,l]$ 的二倍区间合计至多 $O_{p,\tau}(1)$ 个。在其余区间，因 $b_{p-2}\le(p-1)h-1<l$，首个小于 $l$ 的 $b_j$ 小于 $\tau l$，所以两条长 $l$ 右块把过去末 $d$ 位限制到 $O_p(l)$ 种。
+
+若记录桶号为 $v$，则右块对至多有 $p^{2v+2}$ 种。每个因此可恢复且违反 \eqref{witness} 的联合块概率至多 $p^{-2v-C_pF}$，对所有长度、桶号、切口并合仍可将原概率限制为 $O_p(n^{-10})$。标记质量的例外可同样并合。故一条好串在每个符合右侧质量要求的切口至多有 $O_{p,\tau}(1)$ 个二倍区间发生失败。随机 $T$ 碰到其一的概率为 $O_{p,\tau}(1/D)$，即得 \eqref{witness}。
+
+\section{共同右端点的信息率}
+将位置转移用于 \eqref{witness}，在 $[x-(1-\tau)T,x-(1-2\tau)T]$ 选取好点 $y$，取 $l=x-y$。由包含关系，令 $c=2-6\tau$，有
+\[
+ J_x(cT)\le 2J_x(T)+C_p F+O(U)
+\]
+除概率 $O_{p,\tau}(L/D)$ 外成立。$UT\ge m^{1/4}e^{-L}/D^2\gg F$。由 \eqref{tailrms}，例外对正对数增量的期望贡献至多 $O_{p,\tau}(L^2/D)+o(1)=o(1)$。故
+\[
+ \E_*(Q_x(cT)-Q_x(T))_+\le\log(2/c)+o(1),
+\]
+这里及下文期望也包括长度。由于 $J_x$ 单调，平移 $\log T$ 积分区间给出
+$\E_*\log(J_x(2T)/J_x(cT))\ll\log(2/c)$。具体地，积分只剩两端宽 $\log(2/c)$ 的区间，$\log J_x(t)=\log g+\log t+Q_x(t)$ 中的常数抵消，$\log t$ 的变化为 $O(D)$，其余由 \eqref{tailrms} 控制。同理有符号的 $\E_*(Q_x(2T)-Q_x(T))=O(L/D)$。先令 $m$ 增大，再令 $\tau$ 下降至零，得到
+\[
+ \E_*|Q_x(2T)-Q_x(T)|=o(1).
+\]
+
+\paragraph{从同一端点推向两侧。}
+令 $k=16\lfloor T/16\rfloor$。取整改变至多常数个数字，除可忽略的坏串外，任一固定长度的段增加的信息至多 $O(F)$，由支撑尾界及并集界即得。更一般地，同时有 $I(B_1B_2)\le I(B_1)+I(B_2)+O(F)$ 和 $I(B)\ge\mu(B)-O(F)$（后一式仅用于不回绕块）。记 $R_y=J_y(k)/k$，$R=R_x$。上一步和任意固定倍数的抽样范围给出，对每个固定的有限二进倍数表 $b=2^j$，同时有
+\begin{equation}\label{dilate}
+ J_x(bk)=(1+o(1))bkR .
+\end{equation}
+本节小量按概率理解。由局部质量结论，$R\gg g/D$ 以趋一概率成立，因此 $U=o(R)$。由 \eqref{star} 和 $H_K^2/g=o(1)$ 知 $R=o(1)$。
+
+为完整起见，重述第三稿第 7 节低信息率情形的转移。固定大的二次幂 $A>32$ 和小的 $\zeta>0$。由与上文相同的积分平移，
+\[
+ \PP_*\{\log(J_x((A+10)k)/J_x((A-10)k))>\zeta\}
+ \ll (A\zeta)^{-1}+o(1).
+\]
+这里固定 $A$ 后取极限，上极限中的隐常数与 $A$ 无关。若 $|y-x|\le9k$ 且 $y$ 满足把 \eqref{dilate} 换成该右端点的估计，倍数表含 $16,A$，则在上式事件之外
+$|R_y/R-1|\ll\zeta+1/A+o(1)$。当 $y\le x$ 时用
+$J_x(Ak)-J_x(16k)-O(F)\le J_y(Ak)\le J_x((A+10)k)$，当 $y\ge x$ 时用
+$J_x((A-10)k)\le J_y(Ak)\le J_x(Ak)+J_y(16k)+O(F)$，移项即得。
+
+取小二进分数 $\rho$，再取远小于 $\rho$ 的二进分数 $\nu$，把 $\rho,4\nu,8$ 都放入倍数表。以 $x$ 为基准，在 $[x-8k,x+8k]$ 作步长 $\lfloor\rho k\rfloor$ 的网格。由位置转移，对每个所需端点 $v$，可在 $[v,v+\nu k]$ 选满足上段估计的 $y$。把网格段移到以 $y$ 结束的等长段，两个边缘各可放入以某个好点结束、长 $\lfloor4\nu k\rfloor$ 的段，故两段信息量相差 $O(\nu kR+F)$。所以网格段的信息量为
+\[
+ \rho k R\big(1+O(\zeta+1/A+\nu/\rho)+o(1)\big).
+\]
+任意位于 $[x-2k+1,x+2k]$ 内的段向外取整到网格得上界。下界用一个以 $[x+2k,x+3k]$ 中好点结束、长 $8k$ 的大段，减去两边补段的网格上界。对任意容差先选 $\zeta,\rho,\nu/\rho$ 足够小，再选 $A$ 任意大，便得
+\begin{equation}\label{all}
+ \sup_{B\subseteq[x-2k+1,x+2k]}|I(B)-|B|R|=o(kR),
+\end{equation}
+只取连续段。所有固定网格上的 $O(F)$ 误差均可吸收，因 $kR\gg kg/D\gg F^2$。
+
+\section{使用三条分支}
+在切口 $x$ 给定过去后取三条独立后缀 $W,V_1,V_2$。星号密度 $\alpha_x/g$ 已由过去确定，所以三条边际都满足 \eqref{all}，且以共同过去的长 $k$ 块校准后，三个 $R$ 相对相差 $o(1)$。令 $r=I(W_k)/k$，则 $r=(1+o(1))R=o(1)$，并有 $rk\gg\log_p^2(2k)$。因此满足第三稿第 8 节局部排除引理的第一组要求。
+
+由局部质量结论，右侧长 $k$ 的条件信息量以趋一概率超过 $F^2$。任意两条右块相同的概率趋零，因为给定过去后一条实际右块的概率就是另一条命中它的条件概率。在首个三者不全相同的位置，若单数字最大概率为 $v<1$，给定三者不全相同，恰有两者相同的概率至少 $3v^2(1-v)/(1-v^3)\ge1/p^2$。再由置换对称性，以正概率两处分歧位置 $\lambda_i$ 互异且均不超过 $k$。
+
+记两个差函数的导数为 $d_i$，置 $\mathcal D=d'_1d_2-d'_2d_1$。固定完整三元组和切口后，$\lambda_i$、两差函数及 $\mathcal D$ 在共同前缀处第 $0$ 至 $2p+2$ 阶展开系数的赋值均不随 $T$ 变化。故其中任一量落在 $[\epsilon k,2k)$ 的概率是 $O_{p,\epsilon}(1/D)$，$\epsilon$ 取第三稿局部排除引理的常数。这里 $r<1/2$ 时该引理的门槛正是 $\epsilon k$。于是全部要求同时满足的星号概率有正下界。
+
+然而按均匀切口及相同的条件重抽，该引理的概率上界为 $k^{-2}$。除去 $\max_i\alpha_i\gg F$ 的尾部例外，改为星号分布后至多为
+\[
+ O_p\left(\frac{F}{gk^2}\right)\ll_p\frac{F e^L}{K m^{1/2}}=o(1).
+\]
+极小尾部坏串的整串概率在星号分布下不变。矛盾，定理 \ref{rms} 得证。
+
+\paragraph{还需解决的问题。}
+上述结论对固定零参数的全部 Boyd 解无条件成立。要由此继续降幂，仍须限制全体解中短块的信息量。重抽允许在同一前缀下改变将来，尚不能限制跨不同前缀重复传递同一段历史的全部方式。
+\end{document}
